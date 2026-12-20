@@ -1,0 +1,25 @@
+# 의존성·빌드
+node_modules/
+dist/
+.expo/
+*.log
+
+# 비밀값 (Apple 키, 환경변수)
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# OS
+.DS_Store
+
+# 피그마 MCP 결과 (로컬 전용)
+.figma-cache/
