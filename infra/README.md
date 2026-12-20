@@ -1,0 +1,111 @@
+# infra
+
+Gamical의 AWS 인프라(Terraform)입니다. 환경 구조의 이유는 tech-decisions.md ADR-014, ADR-019에 있습니다.
+
+## 구조
+
+| 폴더 | 내용 | 상태 저장 위치 |
+|---|---|---|
+| `bootstrap/` | Terraform 상태 저장용 S3 버킷 | 로컬(`bootstrap/terraform.tfstate`, 커밋 제외) |
+| `global/` | 계정에 하나만 두는 리소스: GitHub OIDC 공급자, `terraform plan` 역할, CloudTrail, AWS Budgets | S3 `global/terraform.tfstate` |
+| `envs/dev/`, `envs/prod/` | 환경별 리소스: 정적 파일 S3 + CloudFront(OAC), 일정 데이터 배포 역할 | S3 `envs/{env}/terraform.tfstate` |
+| `modules/static-site/` | S3 + CloudFront(OAC) 모듈 | - |
+| `modules/github-oidc-role/` | GitHub Actions OIDC 역할 모듈 | - |
+
+- 잠금: S3 잠금 파일(`use_lockfile`). DynamoDB 테이블 없음
+- 운영 식별값(버킷 이름, 계정 ID, 이메일): 코드에 쓰지 않음. 버킷은 접두사 + 무작위 접미사로 만들고, 값은 커밋 제외 파일(`*.tfvars`)로 전달
+- 리전: `ap-northeast-2`(서울). CloudFront·Budgets·IAM은 전역 서비스
+
+## GitHub Actions 역할
+
+| 역할 | 정의 위치 | 빌릴 수 있는 OIDC sub | 권한 |
+|---|---|---|---|
+| `gamical-ci-terraform-plan` | global | `repo:gixxla/gamical:pull_request` | ReadOnlyAccess + 상태 읽기 + 잠금 파일 쓰기 |
+| `gamical-dev-data-deploy` | envs/dev | `repo:gixxla/gamical-data:pull_request` | dev 정적 파일 버킷 `data/` 읽기·쓰기·삭제 |
+| `gamical-prod-data-deploy` | envs/prod | `repo:gixxla/gamical-data:ref:refs/heads/main` | prod 정적 파일 버킷 `data/` 읽기·쓰기·삭제 |
+
+- sub는 와일드카드 없이 정확히 일치하는 값만 허용
+- `apply` 권한을 가진 CI 역할 없음. `apply`는 로컬에서 직접 실행
+- 정적 파일의 캐시 시간은 객체의 `Cache-Control`을 따르고, 없으면 60초. 배포 단계에서 `manifest.json`·`games.json`·`holiday.json`은 짧게, 해시가 붙은 파일은 길게 지정
+
+## 처음 적용하는 순서
+
+AWS 자격 증명이 있는 Mac에서 실행합니다. 루트 사용자 대신 관리자 권한 IAM Identity Center 사용자(또는 IAM 사용자)로 실행합니다.
+
+### 0. 루트 MFA (콘솔, Terraform 밖)
+
+루트 사용자의 MFA는 Terraform으로 설정할 수 없어 콘솔에서 직접 설정합니다.
+
+1. 루트 사용자로 로그인 → 오른쪽 위 계정 이름 → 보안 자격 증명
+2. 멀티 팩터 인증(MFA) → MFA 디바이스 할당(패스키 또는 인증 앱)
+3. 루트 액세스 키가 있으면 삭제
+4. 이후 루트 사용자는 평소 사용하지 않음(tech-decisions.md ADR-017)
+
+### 1. bootstrap: 상태 버킷
+
+```sh
+cd infra/bootstrap
+terraform init
+terraform apply
+terraform output   # state_bucket_name, aws_region 확인
+```
+
+- `bootstrap/terraform.tfstate`는 로컬에만 있음(`.gitignore` 대상). 잃어버려도 버킷은 남고 `terraform import`로 복구 가능하지만, 안전한 곳에 백업 권장
+- 버킷에는 `prevent_destroy`가 걸려 있어 `destroy`로 지워지지 않음
+
+### 2. backend 설정 파일 만들기
+
+`bootstrap/backend.tfvars.example`을 참고해 아래 세 곳에 `backend.tfvars`를 만듭니다(커밋 제외).
+
+```sh
+cd infra
+for d in global envs/dev envs/prod; do
+  printf 'bucket = "%s"\nregion = "ap-northeast-2"\n' "$(terraform -chdir=bootstrap output -raw state_bucket_name)" > "$d/backend.tfvars"
+done
+```
+
+### 3. global: OIDC, plan 역할, CloudTrail, Budgets
+
+```sh
+cd infra/global
+cp terraform.tfvars.example terraform.tfvars   # state_bucket_name, 예산 금액, 알림 이메일 입력
+terraform init -backend-config=backend.tfvars
+terraform apply
+```
+
+- `terraform_plan_role_arn` 출력값은 GitHub Actions 작업 때 GitHub Secrets에 등록
+
+### 4. envs/dev, envs/prod
+
+global의 OIDC 공급자를 데이터 소스로 읽으므로 global 다음에 적용합니다.
+
+```sh
+cd infra/envs/dev
+terraform init -backend-config=backend.tfvars
+terraform apply
+```
+
+prod도 같은 방법으로 적용합니다. 출력값(`site_bucket_name`, `cloudfront_domain_name`, `data_deploy_role_arn`)은 gamical-data의 배포 워크플로 설정에 사용합니다.
+
+## 비용
+
+모두 켜 두기만 해서 과금되는 리소스는 없습니다(tech-decisions.md ADR-016). 요금은 2026-12 AWS 공식 요금 페이지 기준입니다.
+
+| 리소스 | 비용 |
+|---|---|
+| S3 (상태, 정적 파일, CloudTrail 로그) | 저장량·요청량 비례. 이 규모는 월 몇 센트 수준 |
+| CloudFront | 사용량 비례. 상시 무료 사용량(월 1TB 전송) 범위 예상 |
+| CloudTrail | 관리 이벤트 첫 사본은 무료. 데이터 이벤트·Insights는 켜지 않음. 로그 S3 저장 비용만 |
+| AWS Budgets | 예산 알림 무료. 유료인 예산 액션·리포트는 사용하지 않음 |
+| IAM, OIDC 공급자 | 무료 |
+
+- 암호화는 S3 관리 키(SSE-S3). KMS 고객 관리 키는 키마다 월 요금이 있어 사용하지 않음
+
+## 확인 명령
+
+자격 증명 없이 실행할 수 있습니다.
+
+```sh
+terraform fmt -recursive -check
+terraform -chdir=envs/dev init -backend=false && terraform -chdir=envs/dev validate
+```
