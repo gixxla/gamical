@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · API Spec
 
-v0.6 · 2026-12-21 · 작성 gixxla
+v0.7 · 2026-12-22 · 작성 gixxla
 
 ## 인증
 
@@ -28,6 +28,10 @@ v0.6 · 2026-12-21 · 작성 gixxla
 | GET `/data/games.json`           | Public | 게임 목록(id, 이름, 기본 별명 nickname, 리셋 시각 resetTime, isGlobalSync)                                                                                                                                                     | v0   |
 | GET `/data/{gameId}.{hash}.json` | Public | 그 게임의 ScheduleType, PickupTargetType, Attribute, PickupTarget, Schedule 묶음. 파일 이름에 내용 해시가 붙어 있어 장기 캐시 가능(manifest가 현재 이름을 알려줌)                                                          | v0   |
 | GET `/data/holiday.{hash}.json`  | Public | 공휴일. 파일 이름에 내용 해시가 붙어 있어 장기 캐시 가능(manifest가 현재 이름을 알려줌)                                                                                                                                       | v0   |
+
+- 캐시(객체의 Cache-Control): 해시가 붙은 파일 `public, max-age=31536000, immutable`(이름이 내용을 따라 바뀜), manifest.json·games.json `public, max-age=60`(고정 주소라 새 배포를 바로 반영)
+- 업로드 순서: 해시 파일 → games.json → manifest.json(manifest가 가리키는 파일이 먼저 존재)
+- 이전 해시 파일: 이번 배포에 없고 7일이 지난 파일만 삭제(직전 manifest를 받은 기기가 예전 이름으로 요청할 수 있음)
 
 ### 사용자 (API Gateway)
 
