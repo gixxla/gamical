@@ -1,6 +1,6 @@
-# GitHub Actions가 OIDC 토큰으로 빌려 쓰는 IAM 역할입니다.
-# 장기 액세스 키를 두지 않기 위한 구조입니다(tech-decisions.md ADR-017 비밀 값).
-# sub는 와일드카드 없이 정확히 일치(StringEquals)하는 값만 허용해 저장소·이벤트 범위를 좁힙니다.
+# GitHub Actions가 OIDC 토큰으로 빌려 쓰는 IAM 역할.
+# 장기 액세스 키를 두지 않기 위한 구조(tech-decisions.md ADR-017 비밀 값).
+# sub는 와일드카드 없이 정확히 일치(StringEquals)하는 값만 허용해 저장소·이벤트 범위를 좁힘.
 terraform {
   required_providers {
     aws = {

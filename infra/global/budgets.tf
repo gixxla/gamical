@@ -1,4 +1,4 @@
-# 월 비용 예산 알림입니다(tech-decisions.md ADR-016). 예산 알림 자체는 무료이고, 유료인 예산 액션·리포트는 쓰지 않습니다.
+# 월 비용 예산 알림(tech-decisions.md ADR-016). 예산 알림 자체는 무료, 예산 액션·리포트는 쓰지 않음.
 resource "aws_budgets_budget" "monthly" {
   name         = "${var.project}-monthly-cost"
   budget_type  = "COST"
