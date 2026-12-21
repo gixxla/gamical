@@ -45,7 +45,7 @@ module "data_deploy_role" {
   source = "../../modules/github-oidc-role"
 
   name               = "${local.name_prefix}-data-deploy"
-  description        = "GitHub Actions: gamical-data 일정 데이터를 ${local.env} S3에 배포"
+  description        = "GitHub Actions: deploy gamical-data schedule data to ${local.env} S3"
   oidc_provider_arn  = data.aws_iam_openid_connect_provider.github.arn
   subjects           = var.data_deploy_subjects
   inline_policy_json = data.aws_iam_policy_document.data_deploy.json

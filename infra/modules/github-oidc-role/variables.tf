@@ -4,9 +4,14 @@ variable "name" {
 }
 
 variable "description" {
-  description = "IAM 역할 설명"
+  description = "IAM 역할 설명. IAM은 한글을 받지 않아 영문(ASCII)만"
   type        = string
   default     = ""
+
+  validation {
+    condition     = can(regex("^[\\x20-\\x7E]*$", var.description))
+    error_message = "description은 영문(ASCII)만 쓸 수 있음. IAM이 한글 설명을 거부함."
+  }
 }
 
 variable "oidc_provider_arn" {

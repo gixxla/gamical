@@ -41,9 +41,10 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
   }
 }
 
+# AWS 쪽 설명(description, comment)은 IAM처럼 한글을 받지 않는 서비스가 있어 영문으로 통일
 resource "aws_cloudfront_origin_access_control" "this" {
   name                              = "${var.name_prefix}-site"
-  description                       = "${var.name_prefix} 정적 파일 S3 접근"
+  description                       = "${var.name_prefix} static site S3 access"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
@@ -54,7 +55,7 @@ resource "aws_cloudfront_origin_access_control" "this" {
 # Cache-Control 값은 배포 단계(GitHub Actions)에서 객체마다 지정.
 resource "aws_cloudfront_cache_policy" "this" {
   name        = "${var.name_prefix}-site"
-  comment     = "${var.name_prefix} 정적 파일: 객체 Cache-Control 우선, 없으면 짧게"
+  comment     = "${var.name_prefix} static site: object Cache-Control first, short default"
   min_ttl     = 0
   default_ttl = var.default_ttl_seconds
   max_ttl     = var.max_ttl_seconds
@@ -79,7 +80,7 @@ resource "aws_cloudfront_cache_policy" "this" {
 
 resource "aws_cloudfront_distribution" "this" {
   enabled         = true
-  comment         = "${var.name_prefix} 정적 파일"
+  comment         = "${var.name_prefix} static site"
   is_ipv6_enabled = true
   http_version    = "http2and3"
   price_class     = var.price_class
