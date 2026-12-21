@@ -40,12 +40,18 @@ resource "aws_iam_role" "this" {
   max_session_duration = 3600
 }
 
+# 정책 JSON은 다른 리소스(버킷 ARN 등)에서 만들어져 plan 시점에 값을 모를 수 있음.
+# 값에 따라 개수를 바꾸면(count) plan이 실패하므로 항상 하나를 만듦
 resource "aws_iam_role_policy" "inline" {
-  count = var.inline_policy_json == null ? 0 : 1
-
   name   = "${var.name}-inline"
   role   = aws_iam_role.this.id
   policy = var.inline_policy_json
+}
+
+# global에 이미 적용된 inline[0]을 새 주소로 옮김(삭제·재생성 방지)
+moved {
+  from = aws_iam_role_policy.inline[0]
+  to   = aws_iam_role_policy.inline
 }
 
 resource "aws_iam_role_policy_attachment" "managed" {

@@ -32,7 +32,6 @@ variable "subjects" {
 variable "inline_policy_json" {
   description = "역할에 붙일 인라인 정책 JSON"
   type        = string
-  default     = null
 }
 
 variable "managed_policy_arns" {

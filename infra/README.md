@@ -75,6 +75,14 @@ terraform apply
 
 - `terraform_plan_role_arn` 출력값은 GitHub Actions 작업 때 GitHub Secrets에 등록
 
+#### 예산 알림 이메일 인증
+
+AWS Budgets는 인증을 마친 이메일 주소에만 알림을 보냅니다([AWS 문서](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-email-recipients.html)). apply 후 `budget_alert_emails`의 주소로 인증 메일이 옵니다.
+
+- 메일의 링크를 12시간 안에 클릭. 클릭할 때 이 AWS 계정에 콘솔 로그인이 되어 있어야 함
+- 링크가 만료되면 콘솔 Budgets에서 **Resend verification**으로 재발송
+- 인증 전 상태는 **Pending**이고, 그동안 알림 없음
+
 ### 4. envs/dev, envs/prod
 
 global의 OIDC 공급자를 데이터 소스로 읽으므로 global 다음에 적용합니다.
