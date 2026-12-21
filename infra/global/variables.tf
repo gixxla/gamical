@@ -18,7 +18,7 @@ variable "state_bucket_name" {
 variable "terraform_plan_subjects" {
   description = "terraform plan 역할을 빌릴 수 있는 GitHub OIDC sub"
   type        = list(string)
-  default     = ["repo:gixxla/gamical:pull_request"]
+  default     = ["repo:gixxla@131466335/gamical@1503811491:pull_request"]
 }
 
 variable "budget_limit_usd" {
