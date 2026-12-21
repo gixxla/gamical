@@ -20,7 +20,7 @@ variable "oidc_provider_arn" {
 }
 
 variable "subjects" {
-  description = "허용할 OIDC sub 값 목록. 예: repo:gixxla/gamical:pull_request"
+  description = "허용할 OIDC sub 값 목록. 예: repo:gixxla@131466335/gamical@1503811491:pull_request"
   type        = list(string)
 
   validation {

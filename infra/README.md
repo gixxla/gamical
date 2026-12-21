@@ -20,11 +20,12 @@ Gamical의 AWS 인프라(Terraform)입니다. 환경 구조의 이유는 tech-de
 
 | 역할 | 정의 위치 | 빌릴 수 있는 OIDC sub | 권한 |
 |---|---|---|---|
-| `gamical-ci-terraform-plan` | global | `repo:gixxla/gamical:pull_request` | ReadOnlyAccess + 상태 읽기 + 잠금 파일 쓰기 |
-| `gamical-dev-data-deploy` | envs/dev | `repo:gixxla/gamical-data:pull_request` | dev 정적 파일 버킷 `data/` 읽기·쓰기·삭제 |
-| `gamical-prod-data-deploy` | envs/prod | `repo:gixxla/gamical-data:ref:refs/heads/main` | prod 정적 파일 버킷 `data/` 읽기·쓰기·삭제 |
+| `gamical-ci-terraform-plan` | global | `repo:gixxla@131466335/gamical@1503811491:pull_request` | ReadOnlyAccess + 상태 읽기 + 잠금 파일 쓰기 |
+| `gamical-dev-data-deploy` | envs/dev | `repo:gixxla@131466335/gamical-data@1475346486:pull_request` | dev 정적 파일 버킷 `data/` 읽기·쓰기·삭제 |
+| `gamical-prod-data-deploy` | envs/prod | `repo:gixxla@131466335/gamical-data@1475346486:ref:refs/heads/main` | prod 정적 파일 버킷 `data/` 읽기·쓰기·삭제 |
 
 - sub는 와일드카드 없이 정확히 일치하는 값만 허용
+- sub 형식: `repo:소유자@소유자ID/저장소@저장소ID:…`. 2026-07-15 이후 만든 저장소는 GitHub이 소유자·저장소의 고정 ID를 sub에 넣음([GitHub 변경 공지](https://github.blog/changelog/2026-04-23-immutable-subject-claims-for-github-actions-oidc-tokens/)). 이름을 바꿔도 ID는 그대로라, 같은 이름으로 새로 만든 저장소가 역할을 빌릴 수 없음
 - `apply` 권한을 가진 CI 역할 없음. `apply`는 로컬에서 직접 실행
 - 정적 파일의 캐시 시간은 객체의 `Cache-Control`을 따르고, 없으면 60초. 배포 단계에서 `manifest.json`·`games.json`·`holiday.json`은 짧게, 해시가 붙은 파일은 길게 지정
 
@@ -42,8 +43,13 @@ Gamical의 AWS 인프라(Terraform)입니다. 환경 구조의 이유는 tech-de
 |---|---|
 | `AWS_TERRAFORM_PLAN_ROLE_ARN` | `global`의 `terraform output -raw terraform_plan_role_arn` |
 | `TF_STATE_BUCKET` | `bootstrap`의 `terraform output -raw state_bucket_name` |
-| `TF_BUDGET_LIMIT_USD` | `global/terraform.tfvars`의 `budget_limit_usd` 숫자 |
 | `TF_BUDGET_ALERT_EMAILS` | `global/terraform.tfvars`의 `budget_alert_emails`를 JSON 배열로. 예: `["a@example.com"]` |
+
+같은 화면의 **Variables** 탭 → Repository variables에 등록하는 값(식별값이 아니고, Secret으로 두면 로그의 같은 숫자가 모두 가려짐):
+
+| 이름 | 값 |
+|---|---|
+| `TF_BUDGET_LIMIT_USD` | `global/terraform.tfvars`의 `budget_limit_usd` 숫자 |
 
 ## 처음 적용하는 순서
 
