@@ -153,7 +153,7 @@ erDiagram
 | scheduleTypeId *FK* | string   | ScheduleType.id (필수). 일정의 대분류(픽업·이벤트·주기·버전)는 ScheduleType.kind에서 참조 |
 | name                | string   | 이름(버전은 "3.7" 등)                                                                         |
 | startAt             | ISO8601  | 시작 일시, `YYYY-MM-DDTHH:MM+09:00`(KST, 초 없음)                                             |
-| endAt               | ISO8601 \| null | 종료 일시(필수 키). null이면 "다음 버전 전까지"(버전이 있는 게임만). (키 누락 실수와 구분하기 위해 생략 대신 null) |
+| endAt               | ISO8601 \| null | 종료 일시(필수 키). null이면 "다음 버전 전까지"(버전이 있는 게임만). (키 누락 실수와 구분) |
 | isEstimated         | bool     | 추정 일정인지. isGlobalSync=false인 게임만 true 가능                                          |
 | source              | url      | 출처(필수). 추정이면 추산 근거                                                                |
 
