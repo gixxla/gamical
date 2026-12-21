@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · API Spec
 
-v0.5 · 2026-12-20 · 작성 gixxla
+v0.6 · 2026-12-21 · 작성 gixxla
 
 ## 인증
 
@@ -27,7 +27,7 @@ v0.5 · 2026-12-20 · 작성 gixxla
 | GET `/data/manifest.json`        | Public | 데이터 형식 버전(dataSchemaVersion), 생성 시각, 게임별·공휴일 파일 이름(해시 포함). CloudFront 캐시를 짧게(약 1분) 두어 새 배포를 바로 반영. 앱이 처리할 수 없는 형식 버전이면 기존 캐시를 계속 쓰고 앱 업데이트 안내 | v0   |
 | GET `/data/games.json`           | Public | 게임 목록(id, 이름, 기본 별명 nickname, 리셋 시각 resetTime, isGlobalSync)                                                                                                                                                     | v0   |
 | GET `/data/{gameId}.{hash}.json` | Public | 그 게임의 ScheduleType, PickupTargetType, Attribute, PickupTarget, Schedule 묶음. 파일 이름에 내용 해시가 붙어 있어 장기 캐시 가능(manifest가 현재 이름을 알려줌)                                                          | v0   |
-| GET `/data/holiday.json`         | Public | 공휴일                                                                                                                                                                                                                         | v0   |
+| GET `/data/holiday.{hash}.json`  | Public | 공휴일. 파일 이름에 내용 해시가 붙어 있어 장기 캐시 가능(manifest가 현재 이름을 알려줌)                                                                                                                                       | v0   |
 
 ### 사용자 (API Gateway)
 
@@ -53,6 +53,18 @@ v1 로그인 연결은 Cognito SDK가 처리하므로 별도 엔드포인트가 
 | DELETE `/me/todos/{todoId}`    | IAM  | 투두 삭제               | V2   |
 
 ## 요청 · 응답 바디
+
+### GET /data/manifest.json 응답
+
+```json
+{ "dataSchemaVersion": 1, "generatedAt": "2026-12-21T07:00:00.000Z",
+  "games": { "hsr": "hsr.a1b2c3d4.json", "nikki": "nikki.e5f6a7b8.json" },
+  "holiday": "holiday.c9d0e1f2.json" }
+```
+
+- games: gameId → 그 게임의 묶음 파일 이름. 해시는 내용 sha256의 앞 8자
+- holiday: 공휴일 파일 이름. holiday.json이 없는 저장소면 null
+- games.json은 고정 주소라 manifest에 미포함
 
 ### GET /me 응답
 
