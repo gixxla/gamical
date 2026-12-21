@@ -41,7 +41,7 @@ module "terraform_plan_role" {
   source = "../modules/github-oidc-role"
 
   name               = "${var.project}-ci-terraform-plan"
-  description        = "GitHub Actions: gamical PR에서 terraform plan(읽기 전용)"
+  description        = "GitHub Actions: terraform plan on gamical pull requests (read-only)"
   oidc_provider_arn  = aws_iam_openid_connect_provider.github.arn
   subjects           = var.terraform_plan_subjects
   inline_policy_json = data.aws_iam_policy_document.terraform_plan_state.json
