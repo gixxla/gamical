@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Tech Decisions
 
-v0.3 · 2026-12-20 · 작성 gixxla
+v0.4 · 2026-12-21 · 작성 gixxla
 
 ## 구성 요약
 
@@ -152,8 +152,8 @@ v0.3 · 2026-12-20 · 작성 gixxla
 
 ### ADR-019 · 환경 분리
 
-- **결정**: **dev · prod 두 환경. Terraform `infra/envs/dev`, `infra/envs/prod`로 나누고 공통은 모듈로**
-- **이유**: Cognito, DynamoDB, S3/CloudFront를 환경별로 따로 두어 개발 중 실수가 실제 사용자에게 닿지 않음. 일정 데이터는 PR이면 dev에 미리 배포, main에 합치면 prod에 배포. 앱은 EAS 빌드 프로필로 환경 선택.
+- **결정**: **dev · prod 두 환경(같은 AWS 계정). Terraform `infra/envs/dev`, `infra/envs/prod`로 나누고 공통은 모듈로. 계정에 하나만 두는 리소스(GitHub OIDC 공급자, CloudTrail, Budgets)는 `infra/global`, 상태 저장 버킷은 `infra/bootstrap`**
+- **이유**: Cognito, DynamoDB, S3/CloudFront를 환경별로 따로 두어 개발 중 실수가 실제 사용자에게 닿지 않음. 일정 데이터는 PR이면 dev에 미리 배포, main에 합치면 prod에 배포. 앱은 EAS 빌드 프로필로 환경 선택. 계정 단위 리소스를 한 환경에 두면 다른 환경이 그 환경에 의존하므로 global로 분리. 상태 버킷은 자기 상태를 담을 수 없어 로컬 상태의 bootstrap으로 따로 생성.
 - **대안**: Terraform workspace · 단일 환경
 - **제외 이유**: workspace는 환경 차이가 코드에 드러나지 않아 실수하기 쉬움. 단일 환경은 출시 후 테스트할 곳이 없음.
 
