@@ -28,6 +28,23 @@ Gamical의 AWS 인프라(Terraform)입니다. 환경 구조의 이유는 tech-de
 - `apply` 권한을 가진 CI 역할 없음. `apply`는 로컬에서 직접 실행
 - 정적 파일의 캐시 시간은 객체의 `Cache-Control`을 따르고, 없으면 60초. 배포 단계에서 `manifest.json`·`games.json`·`holiday.json`은 짧게, 해시가 붙은 파일은 길게 지정
 
+## PR의 terraform plan (GitHub Actions)
+
+`infra/`를 바꾸는 PR마다 `.github/workflows/terraform-plan.yml`이 `global`, `envs/dev`, `envs/prod`의 plan을 실행합니다. `bootstrap/`은 상태가 로컬에만 있어 제외합니다.
+
+- 저장소가 공개라 Actions 로그도 공개. plan 전체 출력은 로그에 남기지 않고, 바뀌는 리소스 주소와 동작(create, update, delete)만 작업 요약(Summary)에 표시
+- 계정 ID, 기존 출력값(버킷 이름 등), 예산 알림 이메일은 로그에서 가림
+- 속성 단위의 차이는 로컬 `terraform plan`으로 확인
+
+저장소 Settings → Secrets and variables → Actions → **Repository secrets**에 등록하는 값:
+
+| 이름 | 값 |
+|---|---|
+| `AWS_TERRAFORM_PLAN_ROLE_ARN` | `global`의 `terraform output -raw terraform_plan_role_arn` |
+| `TF_STATE_BUCKET` | `bootstrap`의 `terraform output -raw state_bucket_name` |
+| `TF_BUDGET_LIMIT_USD` | `global/terraform.tfvars`의 `budget_limit_usd` 숫자 |
+| `TF_BUDGET_ALERT_EMAILS` | `global/terraform.tfvars`의 `budget_alert_emails`를 JSON 배열로. 예: `["a@example.com"]` |
+
 ## 처음 적용하는 순서
 
 AWS 자격 증명이 있는 Mac에서 실행합니다. 루트 사용자 대신 관리자 권한 IAM Identity Center 사용자(또는 IAM 사용자)로 실행합니다.
@@ -73,7 +90,7 @@ terraform init -backend-config=backend.tfvars
 terraform apply
 ```
 
-- `terraform_plan_role_arn` 출력값은 GitHub Actions 작업 때 GitHub Secrets에 등록
+- `terraform_plan_role_arn` 출력값은 GitHub Secrets에 등록(위 "PR의 terraform plan" 표)
 
 #### 예산 알림 이메일 인증
 
