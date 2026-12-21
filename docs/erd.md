@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Data Model (ERD)
 
-v0.6 · 2026-12-20 · 작성 gixxla
+v0.7 · 2026-12-21 · 작성 gixxla
 
 ## 개요
 
@@ -135,7 +135,7 @@ erDiagram
 | gameId *FK*             | string | Game.id                                                                                          |
 | pickupTargetTypeId *FK* | string | PickupTargetType.id (필수). 대분류(character·weapon·outfit)는 PickupTargetType.kind에서 참조 |
 | name                    | string | 이름                                                                                             |
-| rarity                  | int    | 등급(예: 5, 6)                                                                                   |
+| rarity                  | int    | 등급(1 이상 정수, 예: 5, 6)                                                                      |
 
 ### TargetAttribute · 대상 속성
 
@@ -152,8 +152,8 @@ erDiagram
 | gameId *FK*         | string   | Game.id                                                                                       |
 | scheduleTypeId *FK* | string   | ScheduleType.id (필수). 일정의 대분류(픽업·이벤트·주기·버전)는 ScheduleType.kind에서 참조 |
 | name                | string   | 이름(버전은 "3.7" 등)                                                                         |
-| startAt             | ISO8601  | 시작 일시, `+09:00`(KST) 포함                                                                 |
-| endAt               | ISO8601? | 종료 일시. 비어 있으면 "다음 버전 전까지"(버전이 있는 게임만)                                 |
+| startAt             | ISO8601  | 시작 일시, `YYYY-MM-DDTHH:MM+09:00`(KST, 초 없음)                                             |
+| endAt               | ISO8601 \| null | 종료 일시(필수 키). null이면 "다음 버전 전까지"(버전이 있는 게임만). (키 누락 실수와 구분) |
 | isEstimated         | bool     | 추정 일정인지. isGlobalSync=false인 게임만 true 가능                                          |
 | source              | url      | 출처(필수). 추정이면 추산 근거                                                                |
 
@@ -189,7 +189,7 @@ erDiagram
 - 일정의 대분류(픽업·이벤트·주기·버전) = ScheduleType.kind
 - 픽업 대상의 대분류(캐릭터·무기·의상) = PickupTargetType.kind, 붙는 속성 규칙 = PickupTargetType.attributeRules
 - 기준선(띠)을 이루는지 = ScheduleType.isBand. 버전이 있는 게임은 버전 유형에, 명일방주는 스테이지 이벤트 유형(메인·사이드 스토리·복각·콜라보)에 설정
-- endAt이 비어 있으면(버전이 있는 게임만): 띠는 다음 버전 시작일까지, 공지 전이면 흐려지게 끝. 화면에는 카운트다운 대신 "다음 업데이트 전"
+- endAt이 null이면(버전이 있는 게임만): 띠는 다음 버전 시작일까지, 공지 전이면 흐려지게 끝. 화면에는 카운트다운 대신 "다음 업데이트 전"
 
 ### 기기에만 두는 값
 
@@ -220,6 +220,14 @@ gameId는 저장소 JSON에 적지 않습니다. 게임 폴더 이름(`hsr/`)이
 
 연결 엔티티는 따로 파일을 두지 않고 배열로 씁니다. TargetAttribute는 픽업 대상의 `attributeIds`, PickupFeature는 픽업의 `pickupTargetIds`입니다. 연결 배열 이름도 FK 규칙({엔티티}Id)을 따라 복수형 `~Ids`로 씁니다. 저장소에서는 편집하기 쉽게 월별 파일(`schedule/연도/월.json`)로 쓰고, 배포할 때 게임별 파일 하나로 합칩니다. 일정은 startAt(KST)이 속한 달의 파일에 둡니다. 두 달에 걸친 일정도 시작 월 파일에 둡니다. 시작일은 종료일보다 잘 바뀌지 않고, 일정 ID의 날짜와도 일치하기 때문입니다.
 
+- 모든 데이터 파일은 객체 배열. 아래 JSON 예시는 배열의 항목 하나
+- 각 엔티티 표에 없는 키 금지(오타 방지)
+- ID는 영문 소문자·숫자·하이픈으로 된 조각을 점(.)으로 연결
+- 이름(name, nickname)은 앞뒤 공백 없음
+- 게임 폴더의 파일은 데이터가 없으면 생략 가능
+- 월 파일 이름은 두 자리(예: `schedule/2026/01.json`)
+- holiday.json이 없으면 공휴일 없이 배포
+
 ```json
 // games.json (일부)
 { "id": "hsr", "name": "붕괴: 스타레일", "nickname": "스타레일", "resetTime": "05:00",
@@ -243,15 +251,15 @@ gameId는 저장소 JSON에 적지 않습니다. 게임 폴더 이름(`hsr/`)이
 
 1.  게임에 속한 데이터(ScheduleType, PickupTargetType, Attribute, PickupTarget, Schedule)의 ID는 그 게임 ID와 점(.)으로 시작(예: `hsr.acheron`), 전체에서 중복 불가. 그 게임 ID는 파일이 있는 폴더 이름과 일치
 2.  모든 FK는 실제로 있는 같은 게임의 ID만 참조
-3.  버전 유형(kind=version)은 버전이 있는 게임에만 허용. 버전 유형이 없는 게임의 일정은 endAt 필수
-4.  endAt이 있으면 startAt \< endAt
+3.  버전 유형(kind=version)은 버전이 있는 게임에만 허용. endAt=null은 버전 유형이 있는 게임의 일정만 허용
+4.  endAt이 null이 아니면 startAt \< endAt
 5.  일정은 startAt(KST)의 연·월 파일(`schedule/연도/월.json`)에 위치
 6.  ScheduleType.kind=pickup인 일정은 pickupTargetIds 1개 이상, 그 밖의 일정은 pickupTargetIds 없음
 7.  PickupTarget의 attributeIds는 그 PickupTargetType의 attributeRules(속성 kind와 개수) 준수
 8.  isEstimated=true는 isGlobalSync=false인 게임(미래시가 있는 게임)의 일정에만 허용
 9.  source는 모든 일정에서 필수
-10. 시각은 `+09:00`(KST)을 붙인 ISO8601. 기기의 시간대 설정과 상관없이 같은 순간으로 읽히기 위한 조건
-11. 통과 시 게임별 묶음 파일을 하나씩 내용 해시가 붙은 이름(예: `hsr.a1b2c3.json`)으로 생성하고, manifest(dataSchemaVersion 포함)·holiday.json과 함께 S3에 업로드
+10. 시각은 `YYYY-MM-DDTHH:MM+09:00` 형식(KST, 초 없음). 기기의 시간대 설정과 상관없이 같은 순간으로 읽히기 위한 조건
+11. 통과 시 게임별 묶음 파일(각 항목에 gameId를 채움)과 공휴일 파일을 내용 sha256의 앞 8자가 붙은 이름(예: `hsr.a1b2c3d4.json`, `holiday.e5f6a7b8.json`)으로 생성하고, manifest·games.json과 함께 S3에 업로드. manifest 모양은 api-spec.md 일정 데이터
 
 ### 공휴일 (정적 데이터)
 
