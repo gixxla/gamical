@@ -11,7 +11,7 @@ variable "aws_region" {
 }
 
 variable "state_bucket_name" {
-  description = "Terraform 상태 버킷 이름(bootstrap 출력값). 운영 식별값이라 terraform.tfvars로 전달"
+  description = "Terraform 상태 버킷 이름(bootstrap 출력값). 운영 식별값이라 terraform.tfvars로 전달합니다"
   type        = string
 }
 
@@ -27,12 +27,12 @@ variable "budget_limit_usd" {
 
   validation {
     condition     = var.budget_limit_usd > 0
-    error_message = "budget_limit_usd는 0보다 큰 값."
+    error_message = "budget_limit_usd는 0보다 커야 합니다."
   }
 }
 
 variable "budget_alert_emails" {
-  description = "예산 알림 받을 이메일 목록. 개인정보라 terraform.tfvars로 전달"
+  description = "예산 알림 받을 이메일 목록. 개인정보라 terraform.tfvars로 전달합니다"
   type        = list(string)
   sensitive   = true
 }

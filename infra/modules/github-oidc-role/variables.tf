@@ -20,7 +20,7 @@ variable "subjects" {
 
   validation {
     condition     = length(var.subjects) > 0 && alltrue([for s in var.subjects : startswith(s, "repo:") && !strcontains(s, "*")])
-    error_message = "subjects는 1개 이상, repo:로 시작, 와일드카드(*) 없이 작성."
+    error_message = "subjects는 1개 이상이어야 하고, 각 값은 repo:로 시작하며 와일드카드(*)를 쓸 수 없습니다."
   }
 }
 

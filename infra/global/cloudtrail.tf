@@ -1,5 +1,5 @@
-# 계정 전체 API 기록(tech-decisions.md ADR-017 계정·운영).
-# 관리 이벤트 첫 사본은 CloudTrail 요금 없음. 데이터 이벤트·Insights·KMS 암호화는 요금이 있어 켜지 않음.
+# 계정 전체 API를 기록합니다(tech-decisions.md ADR-017 계정·운영).
+# 관리 이벤트 첫 사본은 CloudTrail 요금이 없습니다. 데이터 이벤트·Insights·KMS 암호화는 요금이 있어 켜지 않습니다.
 data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "cloudtrail" {

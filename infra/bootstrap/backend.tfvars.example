@@ -1,5 +1,5 @@
-# bootstrap 출력값으로 채운 뒤 global/, envs/dev/, envs/prod/에 backend.tfvars로 복사.
-# *.tfvars는 .gitignore 대상이라 커밋되지 않음.
-# 사용: terraform init -backend-config=backend.tfvars
+# bootstrap 출력값으로 채운 뒤 global/, envs/dev/, envs/prod/에 backend.tfvars로 복사합니다.
+# *.tfvars는 .gitignore 대상이라 커밋되지 않습니다.
+# 사용법: terraform init -backend-config=backend.tfvars
 bucket = "<state_bucket_name 출력값>"
 region = "ap-northeast-2"

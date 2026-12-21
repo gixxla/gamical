@@ -3,7 +3,7 @@ locals {
   name_prefix = "${var.project}-${local.env}"
 }
 
-# global/에서 만든 계정 공용 GitHub OIDC 공급자
+# global/에서 만든 계정 공용 GitHub OIDC 공급자를 조회합니다
 data "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
 }
@@ -14,7 +14,7 @@ module "static_site" {
   name_prefix = local.name_prefix
 }
 
-# 일정 데이터 S3 쓰기는 CI 역할만(tech-decisions.md ADR-017 저장소·배포). data/ 아래만 허용
+# 일정 데이터 S3 쓰기는 CI 역할만 할 수 있고, data/ 아래만 허용합니다(tech-decisions.md ADR-017 저장소·배포)
 data "aws_iam_policy_document" "data_deploy" {
   statement {
     sid       = "ListDataPrefix"

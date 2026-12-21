@@ -1,4 +1,4 @@
-# terraform.tfvars로 복사해 채움. *.tfvars는 .gitignore 대상이라 커밋되지 않음.
+# terraform.tfvars로 복사해 채웁니다. *.tfvars는 .gitignore 대상이라 커밋되지 않습니다.
 state_bucket_name   = "<bootstrap의 state_bucket_name 출력값>"
-budget_limit_usd    = 0 # 월 예산(USD). 0보다 큰 값으로 교체
+budget_limit_usd    = 0 # 월 예산(USD)입니다. 0보다 큰 값으로 바꿔 주세요
 budget_alert_emails = ["<알림 받을 이메일>"]

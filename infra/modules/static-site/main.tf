@@ -1,5 +1,5 @@
-# 일정 데이터(/data/…)와 정적 페이지(/legal/…)를 내보내는 S3 + CloudFront.
-# S3는 공개 접근을 막고 CloudFront OAC로만 읽기, HTTPS만(tech-decisions.md ADR-005, ADR-017 저장소·배포).
+# 일정 데이터(/data/…)와 정적 페이지(/legal/…)를 내보내는 S3 + CloudFront입니다.
+# S3는 공개 접근을 막고 CloudFront OAC로만 읽으며, HTTPS만 씁니다(tech-decisions.md ADR-005, ADR-017 저장소·배포).
 terraform {
   required_providers {
     aws = {
@@ -9,7 +9,7 @@ terraform {
 }
 
 resource "aws_s3_bucket" "this" {
-  # 버킷 이름은 운영 식별값이라 코드에 쓰지 않고 무작위 접미사로 생성
+  # 버킷 이름은 운영 식별값이라 코드에 쓰지 않고 무작위 접미사로 생성합니다
   bucket_prefix = "${var.name_prefix}-site-"
   force_destroy = var.force_destroy
 }
@@ -49,9 +49,9 @@ resource "aws_cloudfront_origin_access_control" "this" {
   signing_protocol                  = "sigv4"
 }
 
-# 캐시 시간은 S3 객체의 Cache-Control을 따르고, 없으면 default_ttl.
-# manifest.json은 짧게(약 1분), 해시가 붙은 파일은 길게(api-spec.md 일정 데이터).
-# Cache-Control 값은 배포 단계(GitHub Actions)에서 객체마다 지정.
+# 캐시 시간은 S3 객체의 Cache-Control을 따르고, 없으면 default_ttl을 씁니다.
+# manifest.json은 짧게(약 1분), 해시가 붙은 파일은 길게 둡니다(api-spec.md 일정 데이터).
+# Cache-Control 값은 배포 단계(GitHub Actions)에서 객체마다 지정합니다.
 resource "aws_cloudfront_cache_policy" "this" {
   name        = "${var.name_prefix}-site"
   comment     = "${var.name_prefix} 정적 파일: 객체 Cache-Control 우선, 없으면 짧게"

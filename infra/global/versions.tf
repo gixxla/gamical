@@ -8,7 +8,7 @@ terraform {
     }
   }
 
-  # bucket·region은 backend.tfvars(커밋 제외)로 전달: terraform init -backend-config=backend.tfvars
+  # bucket·region은 커밋하지 않는 backend.tfvars로 전달합니다: terraform init -backend-config=backend.tfvars
   backend "s3" {
     key          = "global/terraform.tfstate"
     encrypt      = true
