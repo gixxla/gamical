@@ -4,28 +4,35 @@
 export const BAND_HEIGHT = 10;
 export const BAND_END_INSET = 2; // 버전 사이 간격 4px의 절반
 
-// 아래는 모두 임시 값
+// 아래는 시안 캡처와 아이콘에서 잰 값. 시안을 보며 조정
 
-// 달 제목
+// 달 제목(임시 값)
 export const MONTH_LABEL_FONT_SIZE = 24;
 export const MONTH_LABEL_PADDING = 12;
 
 // 날짜 숫자
-export const DAY_NUMBER_FONT_SIZE = 12;
-export const DAY_NUMBER_HEIGHT = 24;
+export const DAY_NUMBER_FONT_SIZE = 14;
+export const DAY_NUMBER_HEIGHT = 17;
+export const DAY_NUMBER_GAP = 3; // 숫자 칸과 첫 레인 사이
 
 // 줄 간격
 export const LANE_HEIGHT = 16; // 레인 하나의 높이. 띠 사이 간격 = LANE_HEIGHT - BAND_HEIGHT
-export const WEEK_GAP = 4; // 마지막 레인과 다음 주 숫자 사이
+export const WEEK_GAP = 9; // 마지막 레인과 다음 주 숫자 사이
 
-// 마커
-export const MARKER_SIZE = 8;
-export const MARKER_GAP = 2;
+// 마커 도형 사이(테두리를 뺀 도형 기준)
+export const MARKER_GAP = 4;
+// 끝 마커의 테두리 바깥선과 시작 마커 사이
+export const END_TO_START_GAP = 2;
 
-// 끝 캡슐
-export const CAPSULE_HEIGHT = 14; // LANE_HEIGHT보다 크면 잘림
-export const CAPSULE_PADDING = 5.5; // 캡슐 바깥선에서 첫 마커까지(테두리 포함)
-export const CAPSULE_BORDER = 1.5;
+// 끝 마커. 도형 바깥으로 흰 바탕 2.5 + 게임 색 테두리 1.5
+export const END_MARKER_OUTLINE = 4;
+export const END_MARKER_BORDER = 1.5;
 
-// 같은 종류가 여러 개 끝날 때의 점
-export const MULTIPLE_DOT_SIZE = 3;
+// 같은 종류가 여러 개 끝날 때의 점. 위치는 도형의 오른쪽 위 모서리 기준
+export const MULTIPLE_DOT_OFFSET_X = 1.5;
+export const MULTIPLE_DOT_OFFSET_Y = -1.5;
+export const MULTIPLE_DOT_RADIUS = 1.5;
+export const MULTIPLE_DOT_WHITE_RADIUS = 3;
+
+// 점이 첫 레인 위로 나가도 잘리지 않게 두는 여유
+export const MARKER_LAYER_OVERFLOW = 2;

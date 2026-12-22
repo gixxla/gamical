@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { BandLayer } from './BandLayer';
-import { MONTH_LABEL_FONT_SIZE, MONTH_LABEL_PADDING, WEEK_GAP } from './calendarMetrics';
+import { MONTH_LABEL_FONT_SIZE, MONTH_LABEL_PADDING, WEEK_GAP, DAY_NUMBER_GAP } from './calendarMetrics';
 import type { DayCell, MonthPageData } from './calendarTypes';
 import { DayNumber } from './DayNumber';
 import { MarkerLayer } from './MarkerLayer';
@@ -39,5 +39,5 @@ export const MonthPage = memo(function MonthPage({ month, width }: Props) {
 const styles = StyleSheet.create({
   monthLabel: { fontSize: MONTH_LABEL_FONT_SIZE, fontWeight: '700', padding: MONTH_LABEL_PADDING },
   week: { paddingBottom: WEEK_GAP },
-  dayNumbers: { flexDirection: 'row' },
+  dayNumbers: { flexDirection: 'row', marginBottom: DAY_NUMBER_GAP },
 });

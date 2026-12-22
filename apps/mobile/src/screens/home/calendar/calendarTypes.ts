@@ -7,7 +7,8 @@ export type LaneCell = {
   band: BandState;
   starts: MarkerKind[];
   ends: MarkerKind[];
-  hasMultipleEnds: boolean;
+  // 그날 두 개 이상 끝나는 종류
+  multipleEnds: MarkerKind[];
 };
 
 export type DayCell = {
