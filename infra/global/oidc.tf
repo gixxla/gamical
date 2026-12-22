@@ -48,3 +48,7 @@ module "terraform_plan_role" {
   # plan은 모든 관리 대상 리소스의 설정을 읽어야 해서 AWS 관리형 ReadOnlyAccess 사용
   managed_policy_arns = ["arn:${data.aws_partition.current.partition}:iam::aws:policy/ReadOnlyAccess"]
 }
+
+locals {
+   ci_failure_check = 1
+}
