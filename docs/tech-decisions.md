@@ -11,7 +11,6 @@ v0.6 · 2026-12-22 · 작성 gixxla
 | 저장소   | 모노레포 gamical(앱·API·인프라) + gamical-data(일정) + gamical-feedback(문의, 비공개) |
 | DB       | DynamoDB (사용자) · Git JSON (일정 원본)             |
 | 스토리지 | S3 + CloudFront                                      |
-| 달력 그리기 | View(띠) + react-native-svg(마커) |
 | 상태관리 | Zustand · TanStack Query · MMKV                      |
 | 인증     | Cognito (익명 → 구글·애플)                           |
 | 외부     | RevenueCat · AdMob · LLM API · 공휴일 API            |
