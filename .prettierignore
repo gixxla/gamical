@@ -1,0 +1,10 @@
+# 문서 형식은 사람이 직접 관리
+*.md
+
+# 워크플로와 Terraform은 각자의 도구로 검사
+.github/
+infra/
+
+package-lock.json
+.expo/
+dist/
