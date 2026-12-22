@@ -1,6 +1,6 @@
 # Gamical 디자인·프론트 규칙서
 
-v0.5 · 2026-12-22 · 작성 gixxla
+v0.6 · 2026-12-23 · 작성 gixxla
 
 ## 개요
 
@@ -380,7 +380,19 @@ v0.5 · 2026-12-22 · 작성 gixxla
 | text-\*                             | 본문·보조 텍스트                                |
 | urgent                              | 급한 카운트다운. 팔레트 레드와 같은 값(#CE615E) |
 | band/…                              | 게임별 색(모드로 관리)                          |
-| text/day-weekday · offday · outside | 날짜 숫자 색(평일·휴일·다른 달)                 |
+| text/day-weekday · offday · outside | 날짜 숫자 색(평일 grays/black, 휴일 grays/gray-2, 다른 달) |
+
+### 회색 변수
+
+| 변수         | 값      |
+| ------------ | ------- |
+| grays/black  | #000000 |
+| grays/white  | #FFFFFF |
+| grays/gray   | #808080 |
+| grays/gray-2 | #A6A6A6 |
+| grays/gray-3 | #BDBDBD |
+| grays/gray-4 | #D8D8D8 |
+| grays/gray-5 | #EEEEEE |
 
 ### 글꼴
 
