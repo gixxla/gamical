@@ -1,66 +1,64 @@
-import { memo } from 'react';
+import { Fragment, memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 import { colors } from '../../theme/colors';
-import type { DayCell, LaneCell, MonthPageData } from './fakeMonths';
-import { MarkerShape } from './MarkerShape';
+import type { DayCell, MonthPageData } from './fakeMonths';
+import { BAND_HEIGHT, CAPSULE_BORDER, LANE_HEIGHT, layoutWeek, type BandSegment } from './weekLayout';
 
-// 띠 두께만 design-rules.md 레인의 값. 나머지 크기와 색은 성능 확인용 임시 값
-const BAND_HEIGHT = 10;
-const LANE_HEIGHT = 16;
-const CAPSULE_HEIGHT = 14;
-const MARKER_SIZE = 8;
+// 성능 확인용 임시 값
 const DAY_NUMBER_HEIGHT = 24;
 const TEMP_TEXT = { weekday: '#1A1A1A', offday: '#8C8C8C', outside: '#D0D0D0' };
 
-function Band({ lane }: { lane: LaneCell }) {
-  if (lane.band === 'none') return null;
-  if (lane.band === 'fade-end') {
-    return (
-      <View style={[styles.band, { backgroundImage: `linear-gradient(to right, ${lane.color}, ${lane.color}00)` }]} />
-    );
-  }
+function Band({ band }: { band: BandSegment }) {
+  const { color, left, top, width } = band;
   return (
     <View
       style={[
         styles.band,
-        { backgroundColor: lane.color },
-        (lane.band === 'start' || lane.band === 'single') && styles.bandStart,
-        (lane.band === 'end' || lane.band === 'single') && styles.bandEnd,
+        { left, top, width },
+        band.isFade
+          ? { backgroundImage: `linear-gradient(to right, ${color}, ${color}00)` }
+          : { backgroundColor: color },
+        band.isStart && styles.bandStart,
+        band.isEnd && styles.bandEnd,
       ]}
     />
   );
 }
 
-function Lane({ lane }: { lane: LaneCell }) {
-  return (
-    <View style={styles.lane}>
-      <Band lane={lane} />
-      <View style={styles.markers}>
-        {lane.starts.map((kind) => (
-          <MarkerShape key={kind} kind={kind} color={colors.surface} size={MARKER_SIZE} />
-        ))}
-        {lane.ends.length > 0 && (
-          <View style={[styles.capsule, { borderColor: lane.color }]}>
-            {lane.ends.map((kind) => (
-              <MarkerShape key={kind} kind={kind} color={lane.color} size={MARKER_SIZE} />
-            ))}
-            {lane.hasMultipleEnds && <View style={[styles.dot, { backgroundColor: lane.color }]} />}
-          </View>
-        )}
-      </View>
-    </View>
-  );
+function dayColor(day: DayCell) {
+  if (day.isOutside) return TEMP_TEXT.outside;
+  return day.isOffday ? TEMP_TEXT.offday : TEMP_TEXT.weekday;
 }
 
-function Day({ day }: { day: DayCell }) {
-  const color = day.isOutside ? TEMP_TEXT.outside : day.isOffday ? TEMP_TEXT.offday : TEMP_TEXT.weekday;
+function Week({ week, width }: { week: DayCell[]; width: number }) {
+  const { bands, startShapes, lanes } = layoutWeek(week, width / week.length);
+  const lanesHeight = week[0].lanes.length * LANE_HEIGHT;
   return (
-    <View style={styles.day}>
-      <Text style={[styles.dayNumber, { color }]}>{day.day}</Text>
-      {day.lanes.map((lane) => (
-        <Lane key={lane.color} lane={lane} />
-      ))}
+    <View style={styles.week}>
+      <View style={styles.dayNumbers}>
+        {week.map((day) => (
+          <Text key={day.key} style={[styles.dayNumber, { color: dayColor(day) }]}>
+            {day.day}
+          </Text>
+        ))}
+      </View>
+      <View style={{ height: lanesHeight }}>
+        {bands.map((band) => (
+          <Band key={band.key} band={band} />
+        ))}
+        {/* 안드로이드의 react-native-svg는 Svg마다 비트맵을 만들므로 한 주에 하나만 사용 */}
+        <Svg style={styles.markers} width={width} height={lanesHeight}>
+          {startShapes !== '' && <Path d={startShapes} fill={colors.surface} />}
+          {lanes.map((lane) => (
+            <Fragment key={lane.color}>
+              <Path d={lane.capsules} fill={colors.surface} stroke={lane.color} strokeWidth={CAPSULE_BORDER} />
+              <Path d={lane.shapes} fill={lane.color} />
+            </Fragment>
+          ))}
+        </Svg>
+      </View>
     </View>
   );
 }
@@ -72,11 +70,7 @@ export const MonthPage = memo(function MonthPage({ month, width }: Props) {
     <View style={{ width }}>
       <Text style={styles.monthLabel}>{month.label}</Text>
       {month.weeks.map((week) => (
-        <View key={week[0].key} style={styles.week}>
-          {week.map((day) => (
-            <Day key={day.key} day={day} />
-          ))}
-        </View>
+        <Week key={week[0].key} week={week} width={width} />
       ))}
     </View>
   );
@@ -84,31 +78,17 @@ export const MonthPage = memo(function MonthPage({ month, width }: Props) {
 
 const styles = StyleSheet.create({
   monthLabel: { fontSize: 24, fontWeight: '700', padding: 12 },
-  week: { flexDirection: 'row' },
-  day: { flex: 1, paddingBottom: 4 },
-  dayNumber: { height: DAY_NUMBER_HEIGHT, lineHeight: DAY_NUMBER_HEIGHT, textAlign: 'center', fontSize: 12 },
-  lane: { height: LANE_HEIGHT, justifyContent: 'center' },
-  band: { position: 'absolute', left: 0, right: 0, height: BAND_HEIGHT },
-  bandStart: {
-    left: 2,
-    borderTopLeftRadius: BAND_HEIGHT / 2,
-    borderBottomLeftRadius: BAND_HEIGHT / 2,
+  week: { paddingBottom: 4 },
+  dayNumbers: { flexDirection: 'row' },
+  dayNumber: {
+    flex: 1,
+    height: DAY_NUMBER_HEIGHT,
+    lineHeight: DAY_NUMBER_HEIGHT,
+    textAlign: 'center',
+    fontSize: 12,
   },
-  bandEnd: {
-    right: 2,
-    borderTopRightRadius: BAND_HEIGHT / 2,
-    borderBottomRightRadius: BAND_HEIGHT / 2,
-  },
-  markers: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 2 },
-  capsule: {
-    height: CAPSULE_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 2,
-    paddingHorizontal: 4,
-    borderWidth: 1.5,
-    borderRadius: CAPSULE_HEIGHT / 2,
-    backgroundColor: colors.surface,
-  },
-  dot: { position: 'absolute', top: 1, right: 2, width: 3, height: 3, borderRadius: 1.5 },
+  markers: { position: 'absolute' },
+  band: { position: 'absolute', height: BAND_HEIGHT },
+  bandStart: { borderTopLeftRadius: BAND_HEIGHT / 2, borderBottomLeftRadius: BAND_HEIGHT / 2 },
+  bandEnd: { borderTopRightRadius: BAND_HEIGHT / 2, borderBottomRightRadius: BAND_HEIGHT / 2 },
 });
