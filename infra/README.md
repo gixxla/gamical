@@ -31,11 +31,12 @@ Gamical의 AWS 인프라(Terraform)입니다. 환경 구조의 이유는 tech-de
 
 ## PR의 terraform plan (GitHub Actions)
 
-`infra/`를 바꾸는 PR마다 `.github/workflows/terraform-plan.yml`이 `global`, `envs/dev`, `envs/prod`의 plan을 실행합니다. `bootstrap/`은 상태가 로컬에만 있어 제외합니다.
+`infra/`나 CI 워크플로(`ci.yml`, `terraform-plan.yml`)를 바꾸는 PR에서는 `.github/workflows/ci.yml`이 `terraform-plan.yml`을 호출해 `global`, `envs/dev`, `envs/prod`의 plan을 실행합니다. `bootstrap/`은 상태가 로컬에만 있어 제외합니다. 그 밖의 PR에서는 plan을 건너뜁니다. 모든 검사 결과는 `ci-result` 하나에 모입니다.
 
 - 저장소가 공개라 Actions 로그도 공개. plan 전체 출력은 로그에 남기지 않고, 바뀌는 리소스 주소와 동작(create, update, delete)만 작업 요약(Summary)에 표시
 - 계정 ID, 기존 출력값(버킷 이름 등), 예산 알림 이메일은 로그에서 가림
 - 속성 단위의 차이는 로컬 `terraform plan`으로 확인
+- 포크에서 온 PR은 OIDC 역할을 빌릴 수 없어 plan이 실패로 처리됨
 
 저장소 Settings → Secrets and variables → Actions → **Repository secrets**에 등록하는 값:
 
