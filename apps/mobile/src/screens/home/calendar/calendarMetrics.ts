@@ -2,7 +2,7 @@
 
 // design-rules.md에 있는 값
 export const BAND_HEIGHT = 10;
-export const BAND_END_INSET = 2; // 버전 사이 간격 4px의 절반
+export const BAND_END_INSET = 4; // 버전 사이 간격 8px의 절반
 
 // 아래는 시안 캡처와 아이콘에서 잰 값. 시안을 보며 조정
 

@@ -14,10 +14,10 @@ describe('띠 합치기(design-rules.md 띠 칸 상태)', () => {
     ]);
   });
 
-  it('일~화, 수~토: 끝과 시작 사이 4px 간격(design-rules.md 버전이 바뀔 때)', () => {
+  it('일~화, 수~토: 끝과 시작 사이 8px 간격(design-rules.md 버전이 바뀔 때)', () => {
     expect(framesOf(['full', 'full', 'end', 'start', 'full', 'full', 'full'])).toEqual([
-      { left: 0, width: 148 },
-      { left: 152, width: 198 },
+      { left: 0, width: 146 },
+      { left: 154, width: 196 },
     ]);
   });
 
