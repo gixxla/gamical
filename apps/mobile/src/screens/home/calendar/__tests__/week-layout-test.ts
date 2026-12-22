@@ -1,4 +1,4 @@
-import type { BandState, DayCell } from '../fakeMonths';
+import type { BandState, DayCell } from '../calendarTypes';
 import { layoutWeek } from '../weekLayout';
 
 const COLOR = '#CE615E';

@@ -2,11 +2,11 @@ import { Fragment, memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { colors } from '../../theme/colors';
-import type { DayCell, MonthPageData } from './fakeMonths';
+import { colors } from '../../../theme/colors';
+import type { DayCell, MonthPageData } from './calendarTypes';
 import { BAND_HEIGHT, CAPSULE_BORDER, LANE_HEIGHT, layoutWeek, type BandSegment } from './weekLayout';
 
-// 성능 확인용 임시 값
+// 달력 본 구현에서 정할 임시 값
 const DAY_NUMBER_HEIGHT = 24;
 const TEMP_TEXT = { weekday: '#1A1A1A', offday: '#8C8C8C', outside: '#D0D0D0' };
 
@@ -48,7 +48,7 @@ function Week({ week, width }: { week: DayCell[]; width: number }) {
         {bands.map((band) => (
           <Band key={band.key} band={band} />
         ))}
-        {/* 안드로이드의 react-native-svg는 Svg마다 비트맵을 만들므로 한 주에 하나만 사용 */}
+        {/* 안드로이드의 react-native-svg는 Svg마다 비트맵을 만들므로 한 주에 하나만 사용(tech-decisions.md ADR-023) */}
         <Svg style={styles.markers} width={width} height={lanesHeight}>
           {startShapes !== '' && <Path d={startShapes} fill={colors.surface} />}
           {lanes.map((lane) => (

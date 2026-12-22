@@ -1,11 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 
-import { CalendarScrollCheckScreen } from './spike/calendar-scroll/CalendarScrollCheckScreen';
+import { HomeScreen } from './screens/home/HomeScreen';
 
 export default function App() {
   return (
     <>
-      <CalendarScrollCheckScreen />
+      <HomeScreen />
       <StatusBar style="dark" />
     </>
   );

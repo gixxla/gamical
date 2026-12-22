@@ -1,7 +1,7 @@
-import type { BandState, DayCell } from './fakeMonths';
+import type { BandState, DayCell } from './calendarTypes';
 import { capsulePath, circlePath, markerPath } from './markerPaths';
 
-// 띠 두께와 버전 사이 간격(양쪽 2 + 2)만 design-rules.md의 값. 나머지 크기는 성능 확인용 임시 값
+// 띠 두께와 버전 사이 간격(양쪽 2 + 2)만 design-rules.md의 값. 나머지 크기는 달력 본 구현에서 정할 임시 값
 export const BAND_HEIGHT = 10;
 export const LANE_HEIGHT = 16;
 const BAND_INSET = 2;

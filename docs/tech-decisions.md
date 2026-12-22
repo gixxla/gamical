@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Tech Decisions
 
-v0.5 · 2026-12-22 · 작성 gixxla
+v0.6 · 2026-12-22 · 작성 gixxla
 
 ## 구성 요약
 
@@ -11,6 +11,7 @@ v0.5 · 2026-12-22 · 작성 gixxla
 | 저장소   | 모노레포 gamical(앱·API·인프라) + gamical-data(일정) + gamical-feedback(문의, 비공개) |
 | DB       | DynamoDB (사용자) · Git JSON (일정 원본)             |
 | 스토리지 | S3 + CloudFront                                      |
+| 달력 그리기 | View(띠) + react-native-svg(마커) |
 | 상태관리 | Zustand · TanStack Query · MMKV                      |
 | 인증     | Cognito (익명 → 구글·애플)                           |
 | 외부     | RevenueCat · AdMob · LLM API · 공휴일 API            |
@@ -179,3 +180,10 @@ v0.5 · 2026-12-22 · 작성 gixxla
 - **이유**: Node 24는 타입 표기를 지우고 TypeScript 파일을 바로 실행하므로 빌드 단계와 빌드 도구 불필요. 테스트 도구도 Node에 내장되어 의존성은 zod 하나. zod는 API 스키마(ADR-018)와 같은 도구. Node 24는 개발 기기와 같은 버전이고 2028년 4월까지 지원.
 - **대안**: tsc로 빌드 후 실행 · tsx · Vitest
 - **제외 이유**: 검사 스크립트 몇 개에 빌드 단계나 추가 의존성은 과함.
+
+### ADR-023 · 달력 그리기
+
+- **결정**: **띠는 View, 마커는 react-native-svg. 한 주 단위로 묶어서 그리기(이어지는 띠는 View 하나, 마커는 한 주에 Svg 하나에 모으고 같은 색끼리 Path 하나). 월 이동은 가로 FlatList로 한 달씩 넘기고 앞뒤 두 달을 미리 그리기**
+- **이유**: 안드로이드의 react-native-svg는 Svg마다 비트맵을 만들어, 조각 수가 곧 월 스크롤의 끊김으로 이어짐. 묶어 그리면 갤럭시 A31(안드로이드 12)에서 보통 일정량은 끊김 없음, 모든 칸에 마커를 넣은 최악의 경우도 조금 끊길 뿐 빈 화면 없음. 띠 끝 흐림은 React Native의 선형 그라데이션으로 가능해 추가 패키지 불필요.
+- **대안**: 날짜 칸마다 View와 Svg를 따로 배치 · Skia(@shopify/react-native-skia)
+- **제외 이유**: 칸마다 배치하면 같은 기기에서 빠르게 넘길 때 끊기고, 마커가 많으면 빈 화면이 보임. Skia는 앱 용량이 늘고 날짜 누르기와 접근성을 따로 만들어야 하는데, 지금 일정량에서는 얻는 이점이 작음. 달력에 움직이는 효과가 필요하거나 실제 데이터에서 끊기면 재검토.

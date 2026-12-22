@@ -1,4 +1,4 @@
-import type { MarkerKind } from './fakeMonths';
+import type { MarkerKind } from './calendarTypes';
 
 // 여러 마커를 Path 하나로 합치려면 시작점만 절대 좌표이고 나머지는 상대 좌표여야 함.
 // 임시 도형이며, 실제 아이콘도 같은 형태로 변환 필요
