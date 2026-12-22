@@ -1,0 +1,27 @@
+import { StyleSheet, Text } from 'react-native';
+
+import { colors } from '../../../theme/colors';
+import { DAY_NUMBER_FONT_SIZE, DAY_NUMBER_HEIGHT } from './calendarMetrics';
+import type { DayCell } from './calendarTypes';
+
+// outside는 정해지기 전까지 쓰는 임시 색
+const TEXT_COLOR = { weekday: colors.black, offday: colors.gray2, outside: colors.gray4 };
+
+function textColor(day: DayCell) {
+  if (day.isOutside) return TEXT_COLOR.outside;
+  return day.isOffday ? TEXT_COLOR.offday : TEXT_COLOR.weekday;
+}
+
+export function DayNumber({ day }: { day: DayCell }) {
+  return <Text style={[styles.number, { color: textColor(day) }]}>{day.day}</Text>;
+}
+
+const styles = StyleSheet.create({
+  number: {
+    flex: 1,
+    height: DAY_NUMBER_HEIGHT,
+    lineHeight: DAY_NUMBER_HEIGHT,
+    textAlign: 'center',
+    fontSize: DAY_NUMBER_FONT_SIZE,
+  },
+});
