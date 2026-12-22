@@ -1,0 +1,43 @@
+import { StyleSheet, View } from 'react-native';
+
+import { bandFrame, mergeBandStates, type BandSegment } from './bandSegments';
+import { BAND_HEIGHT, LANE_HEIGHT } from './calendarMetrics';
+import type { DayCell } from './calendarTypes';
+
+type BandProps = { segment: BandSegment; color: string; cellWidth: number };
+
+function Band({ segment, color, cellWidth }: BandProps) {
+  const fill = segment.isFade
+    ? { backgroundImage: `linear-gradient(to right, ${color}, ${color}00)` }
+    : { backgroundColor: color };
+  return (
+    <View
+      style={[
+        styles.band,
+        bandFrame(segment, cellWidth),
+        fill,
+        segment.hasRoundStart && styles.roundStart,
+        segment.hasRoundEnd && styles.roundEnd,
+      ]}
+    />
+  );
+}
+
+type Props = { week: DayCell[]; cellWidth: number };
+
+export function BandLayer({ week, cellWidth }: Props) {
+  return week[0].lanes.map(({ color }, laneIndex) => (
+    <View key={color} style={styles.lane}>
+      {mergeBandStates(week.map((day) => day.lanes[laneIndex].band)).map((segment) => (
+        <Band key={segment.firstColumn} segment={segment} color={color} cellWidth={cellWidth} />
+      ))}
+    </View>
+  ));
+}
+
+const styles = StyleSheet.create({
+  lane: { height: LANE_HEIGHT, justifyContent: 'center' },
+  band: { position: 'absolute', height: BAND_HEIGHT },
+  roundStart: { borderTopLeftRadius: BAND_HEIGHT / 2, borderBottomLeftRadius: BAND_HEIGHT / 2 },
+  roundEnd: { borderTopRightRadius: BAND_HEIGHT / 2, borderBottomRightRadius: BAND_HEIGHT / 2 },
+});
