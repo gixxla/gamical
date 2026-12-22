@@ -30,7 +30,7 @@ jobs:
         run: |
           # --no-renames: infra/ 밖으로 옮긴 파일도 infra/의 삭제로 잡음
           files=$(git diff --name-only --no-renames HEAD^1 HEAD -- \
-            infra .github/workflows/terraform-plan.yml .github/workflows/ci.yml)
+            infra)
           if [[ -n "$files" ]]; then infra=true; else infra=false; fi
           echo "infra=$infra" | tee -a "$GITHUB_OUTPUT"
 
