@@ -1,20 +1,14 @@
-# infra/를 바꾸는 PR에서 terraform plan을 실행하고, 바뀌는 리소스 목록만 작업 요약에 남김.
+# terraform plan을 실행하고, 바뀌는 리소스 목록만 작업 요약에 남김.
+# ci.yml이 infra/를 바꾸는 PR에서 호출. 실행 조건과 중복 실행 취소는 ci.yml에서 관리.
 # 이 저장소는 공개라 Actions 로그도 공개. plan 전체 출력에는 버킷 이름·계정 ID 같은 운영 식별값이
 # 들어가므로 로그에 출력하지 않음(CLAUDE.md 보안). 자세한 차이는 로컬 plan으로 확인.
 name: terraform-plan
 
 on:
-  pull_request:
-    paths:
-      - "infra/**"
-      - ".github/workflows/terraform-plan.yml"
+  workflow_call:
 
 permissions:
   contents: read
-
-concurrency:
-  group: terraform-plan-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 
 env:
   TERRAFORM_VERSION: "1.17.3"
@@ -36,8 +30,6 @@ jobs:
       - run: terraform fmt -check -recursive -diff infra
 
   plan:
-    # 외부 저장소(포크)의 PR은 OIDC 역할을 빌릴 수 없으므로 건너뜀
-    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     # environment를 지정하면 OIDC sub가 바뀌어 역할 신뢰 정책(repo:gixxla/gamical:pull_request)과 어긋남
     permissions:
@@ -58,6 +50,14 @@ jobs:
       TF_VAR_budget_limit_usd: ${{ vars.TF_BUDGET_LIMIT_USD }}
       TF_VAR_budget_alert_emails: ${{ secrets.TF_BUDGET_ALERT_EMAILS }}
     steps:
+      - name: 외부 저장소 PR 확인
+        # 포크의 PR은 OIDC 역할을 빌릴 수 없음. 건너뛰면 plan 없이 필수 검사를 통과하므로 실패로 처리
+        if: github.event.pull_request.head.repo.full_name != github.repository
+        working-directory: .
+        run: |
+          echo "::error::외부 저장소의 PR에서는 terraform plan을 실행할 수 없습니다. 이 저장소의 브랜치에서 PR을 만들어야 합니다"
+          exit 1
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
