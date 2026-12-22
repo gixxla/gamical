@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Data Model (ERD)
 
-v0.7 · 2026-12-21 · 작성 gixxla
+v0.8 · 2026-12-22 · 작성 gixxla
 
 ## 개요
 
@@ -188,7 +188,7 @@ erDiagram
 
 - 일정의 대분류(픽업·이벤트·주기·버전) = ScheduleType.kind
 - 픽업 대상의 대분류(캐릭터·무기·의상) = PickupTargetType.kind, 붙는 속성 규칙 = PickupTargetType.attributeRules
-- 기준선(띠)을 이루는지 = ScheduleType.isBand. 버전이 있는 게임은 버전 유형에, 명일방주는 스테이지 이벤트 유형(메인·사이드 스토리·복각·콜라보)에 설정
+- 기준선(띠)을 이루는지 = ScheduleType.isBand. 버전이 있는 게임은 버전 유형에, 명일방주는 스테이지가 있는 이벤트 유형에 설정
 - endAt이 null이면(버전이 있는 게임만): 띠는 다음 버전 시작일까지, 공지 전이면 흐려지게 끝. 화면에는 카운트다운 대신 "다음 업데이트 전"
 
 ### 기기에만 두는 값
