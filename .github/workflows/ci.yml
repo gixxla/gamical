@@ -1,0 +1,93 @@
+# 모든 PR의 검사를 실행하고 결과를 ci-result 하나로 모음(docs/roadmap.md M1 "CI 필수 검사").
+# main 규칙 세트의 필수 검사로는 ci-result만 지정.
+name: ci
+
+# paths 조건을 쓰면 실행되지 않은 PR에서 필수 검사가 대기 상태로 남아 병합이 막힘
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      infra: ${{ steps.filter.outputs.infra }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # PR의 체크아웃은 main과 합친 커밋이라, 첫 번째 부모와 비교하면 PR이 바꾼 파일만 나옴
+          fetch-depth: 2
+      - id: filter
+        name: infra 변경 여부 판단
+        shell: bash
+        run: |
+          # --no-renames: infra/ 밖으로 옮긴 파일도 infra/의 삭제로 잡음
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD -- \
+            infra .github/workflows/terraform-plan.yml .github/workflows/ci.yml)
+          if [[ -n "$files" ]]; then infra=true; else infra=false; fi
+          echo "infra=$infra" | tee -a "$GITHUB_OUTPUT"
+
+  app:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  terraform:
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    # 호출된 워크플로는 여기서 준 권한보다 많은 권한을 가질 수 없음
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/terraform-plan.yml
+    secrets: inherit
+
+  ci-result:
+    needs: [changes, app, terraform]
+    # 건너뛴 작업은 필수 검사에서 성공으로 처리되므로, 앞 작업이 실패·취소돼도 항상 실행해 직접 판정
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 결과 판정
+        shell: bash
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          INFRA: ${{ needs.changes.outputs.infra }}
+          APP: ${{ needs.app.result }}
+          TERRAFORM: ${{ needs.terraform.result }}
+        run: |
+          failed=0
+          check() {
+            if [[ "$2" == "$3" ]]; then
+              echo "통과: $1 ($2)"
+            else
+              echo "::error::$1 결과가 $2입니다. 필요한 결과: $3"
+              failed=1
+            fi
+          }
+          check changes "$CHANGES" success
+          check app "$APP" success
+          # 건너뜀은 infra 변경이 없다고 판단된 경우에만 허용
+          if [[ "$INFRA" == "false" ]]; then
+            check terraform "$TERRAFORM" skipped
+          else
+            check terraform "$TERRAFORM" success
+          fi
+          exit "$failed"
