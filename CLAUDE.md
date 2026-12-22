@@ -132,7 +132,7 @@ type: 제목
 - 주석은 지금 코드만 봐서는 알 수 없는 이유가 있을 때만 작성, 근거 문서 위치 함께 기록(예: 종료 시각에서 1분을 빼는 이유 → design-rules.md 게임일)
 - 테스트 설명 문자열에 지키려는 명세 위치 기록
 - 패키지 매니저는 모든 저장소에서 npm 사용(tech-decisions.md ADR-021)
-- 린트, 테스트 명령은 M1에서 앱을 만들 때 정해서 이곳에 기록
+- 명령(저장소 루트에서 실행): `npm run lint` 린트·코드 모양 검사, `npm run format` 코드 모양 자동 정리, `npm run typecheck` 타입 검사, `npm test` 테스트, `npm run mobile` 앱 개발 서버
 
 ## 보안
 
