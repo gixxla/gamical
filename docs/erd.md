@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Data Model (ERD)
 
-v0.11 · 2026-12-28 · 작성 gixxla
+v0.12 · 2026-12-28 · 작성 gixxla
 
 ## 개요
 
@@ -227,7 +227,7 @@ gameId는 저장소 JSON에 적지 않습니다. 게임 폴더 이름(`hsr/`)이
 - 이름(name, nickname)은 앞뒤 공백 없음
 - 게임 폴더의 파일은 데이터가 없으면 생략 가능
 - 월 파일 이름은 두 자리(예: `schedule/2026/01.json`)
-- holiday.json이 없으면 공휴일 없이 배포
+- holiday.json이 없으면 검사 실패
 
 ```json
 // games.json (일부)

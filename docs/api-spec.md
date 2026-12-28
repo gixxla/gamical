@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · API Spec
 
-v0.7 · 2026-12-22 · 작성 gixxla
+v0.8 · 2026-12-28 · 작성 gixxla
 
 ## 인증
 
@@ -67,7 +67,7 @@ v1 로그인 연결은 Cognito SDK가 처리하므로 별도 엔드포인트가 
 ```
 
 - games: gameId → 그 게임의 묶음 파일 이름. 해시는 내용 sha256의 앞 8자
-- holiday: 공휴일 파일 이름. holiday.json이 없는 저장소면 null
+- holiday: 공휴일 파일 이름
 - games.json은 고정 주소라 manifest에 미포함
 
 ### GET /me 응답
