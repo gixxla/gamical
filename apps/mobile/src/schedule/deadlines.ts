@@ -1,18 +1,20 @@
-import { endGameDay } from './gameDay';
+import type { GameDay } from './gameDay';
 import type { GameTimeline, TimelineItem } from './gameTimeline';
 
-// 한 게임에서 가장 빨리 끝나는 게임일의 일정들. endTime은 그중 가장 이른 종료 시각이고 종료일이 없으면 null
-export type Deadline = { gameId: string; endTime: number | null; items: TimelineItem[] };
+// 한 게임의 마감 묶음. 달력의 끝 칸(endDay)이 같은 일정들이며, 카운트다운은 일정마다 자기 endTime으로 계산.
+// endTime은 묶음에서 가장 이른 종료 시각. 종료일이 없으면 endDay와 endTime 모두 null
+export type Deadline = { gameId: string; endDay: GameDay | null; endTime: number | null; items: TimelineItem[] };
 
 function isOngoing({ startTime, endTime }: TimelineItem, now: number) {
   return startTime <= now && (endTime === null || endTime > now);
 }
 
-// 다음 버전 시작이 공지됐어도 endAt이 없으면 "다음 업데이트 전"으로 표시하므로 종료일 없음으로 취급
+// 다음 버전 시작이 공지됐어도 endAt이 없으면 "미정"으로 표시하므로 종료일 없음으로 취급
 const announcedEnd = ({ schedule, endTime }: TimelineItem) => (schedule.endAt === null ? null : endTime);
 
-export function findDeadline({ gameId, resetTime, items }: GameTimeline, now: number): Deadline {
-  const ongoing = items.filter((item) => isOngoing(item, now));
+export function findDeadline(timeline: GameTimeline, now: number): Deadline {
+  const { gameId } = timeline;
+  const ongoing = timeline.items.filter((item) => isOngoing(item, now));
   const dated = ongoing
     .flatMap((item) => {
       const endTime = announcedEnd(item);
@@ -20,13 +22,12 @@ export function findDeadline({ gameId, resetTime, items }: GameTimeline, now: nu
     })
     .sort((a, b) => a.endTime - b.endTime);
 
-  if (dated.length === 0) return { gameId, endTime: null, items: ongoing };
+  if (dated.length === 0) return { gameId, endDay: null, endTime: null, items: ongoing };
 
-  // 띠를 당긴 칸(endDay)이 아니라 실제 종료 게임일로 묶음
-  const [{ endTime }] = dated;
-  const firstDay = endGameDay(endTime, resetTime);
-  const sameDay = dated.filter((entry) => endGameDay(entry.endTime, resetTime) === firstDay);
-  return { gameId, endTime, items: sameDay.map(({ item }) => item) };
+  // 끝난 일정은 이미 빠졌으므로, 묶음의 일정이 모두 끝나야 다음 묶음으로 넘어감(design-rules.md 역 표지 카드)
+  const [{ endTime, item: first }] = dated;
+  const items = dated.map(({ item }) => item).filter(({ endDay }) => endDay === first.endDay);
+  return { gameId, endDay: first.endDay, endTime, items };
 }
 
 // 종료일이 있는 게임 → 종료일 없는 일정만 있는 게임 → 진행 중인 일정이 없는 게임

@@ -1,5 +1,5 @@
 import { findDeadline, sortByDeadline } from '../deadlines';
-import { schedule, timelineOf, timeOf } from '../testing/sampleGame';
+import { dateOf, schedule, timelineOf, timeOf } from '../testing/sampleGame';
 
 const NOW = timeOf('2026-11-05 12:00');
 
@@ -11,7 +11,7 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
   const dawn = schedule('pickup', '2026-11-01 12:00', '2026-11-09 03:00', '새벽 종료');
   const later = schedule('cycle', '2026-11-01 12:00', '2026-11-09 13:00', '다음 날 종료');
 
-  it('가장 빨리 끝나는 게임일의 일정을 모두, 끝나는 순서로', () => {
+  it('끝 칸이 가장 빠른 일정을 모두, 끝나는 순서로', () => {
     expect(namesOf([later, dawn, early])).toEqual(['낮 종료', '새벽 종료']);
   });
 
@@ -35,14 +35,32 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
     expect(namesOf([open, schedule('version', '2026-11-04 12:00', null)])).toEqual([]);
   });
 
-  it('버전 교체로 끝 칸을 당겨도 실제 종료 게임일로 묶음', () => {
-    const schedules = [
-      schedule('version', '2026-11-01 12:00', '2026-11-11 07:00'),
-      schedule('version', '2026-11-11 12:00', null),
-      schedule('pickup', '2026-11-01 12:00', '2026-11-10 16:00', '전날 종료'),
-      schedule('cycle', '2026-11-01 12:00', '2026-11-11 07:00', '버전과 함께 종료'),
-    ];
-    expect(namesOf(schedules)).toEqual(['전날 종료']);
+  describe('새 버전이 11/18 12:00에 시작하고 11/18 07:00에 끝나는 이벤트가 있을 때', () => {
+    const timeline = timelineOf([
+      schedule('version', '2026-10-07 12:00', '2026-11-18 07:00'),
+      schedule('version', '2026-11-18 12:00', null),
+      schedule('pickup', '2026-11-01 12:00', '2026-11-17 16:00', '16시 종료'),
+      schedule('cycle', '2026-11-01 12:00', '2026-11-18 04:00', '04시 종료'),
+      schedule('event', '2026-11-01 12:00', '2026-11-18 07:00', '07시 종료'),
+      schedule('pickup', '2026-11-01 12:00', '2026-11-18 22:00', '22시 종료'),
+    ]);
+
+    it.each([
+      ['2026-11-17 12:00', '2026-11-17', ['16시 종료', '04시 종료', '07시 종료']],
+      ['2026-11-17 16:00', '2026-11-17', ['04시 종료', '07시 종료']],
+      ['2026-11-18 06:00', '2026-11-17', ['07시 종료']],
+      ['2026-11-18 07:00', '2026-11-18', ['22시 종료']],
+    ])('%s에는 %s 묶음의 남은 일정', (now, endDay, names) => {
+      const deadline = findDeadline(timeline, timeOf(now));
+      expect(dateOf(deadline.endDay)).toBe(endDay);
+      expect(deadline.items.map((item) => item.schedule.name)).toEqual(names);
+    });
+
+    it('카운트다운의 기준은 당긴 날짜가 아니라 실제 종료 시각', () => {
+      const { endTime, items } = findDeadline(timeline, timeOf('2026-11-18 06:00'));
+      expect(endTime).toBe(timeOf('2026-11-18 07:00'));
+      expect(items[0].endTime).toBe(timeOf('2026-11-18 07:00'));
+    });
   });
 });
 
