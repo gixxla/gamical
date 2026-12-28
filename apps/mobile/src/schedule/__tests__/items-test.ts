@@ -17,6 +17,20 @@ describe('일정의 끝 칸(design-rules.md 버전이 바뀔 때)', () => {
     expect(item.schedule.endAt).toBe('2026-12-23T07:00+09:00');
   });
 
+  // 이전 버전이 리셋 전에 끝나 띠를 당기지 않는 경우에도 일정의 끝 칸은 같아야 함
+  it.each(['2027-05-18 04:00', '2027-05-18 07:00'])(
+    '새 버전이 5/18 12:00에 시작하면 그 전에 끝나는 일정은 모두 5/17 칸(이전 버전 종료 %s)',
+    (versionEnd) => {
+      const ends = ['2027-05-18 01:00', '2027-05-18 04:00', '2027-05-18 07:00'];
+      const events = ends.map((end) => schedule('event', '2027-05-01 12:00', end, end));
+      const changing = [
+        schedule('version', '2027-04-06 12:00', versionEnd),
+        schedule('version', '2027-05-18 12:00', '2027-06-29 07:00'),
+      ];
+      expect(itemsOf([...changing, ...events])).toEqual(ends.map((end) => [end, '2027-05-17']));
+    },
+  );
+
   it('새 버전이 시작된 뒤에 끝나는 일정은 당기지 않음', () => {
     const event = schedule('event', '2026-12-01 12:00', '2026-12-23 22:00');
     expect(itemsOf([...versions, event])).toEqual([['event', '2026-12-23']]);
