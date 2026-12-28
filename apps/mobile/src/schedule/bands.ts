@@ -14,25 +14,7 @@ function toBand({ startDay, endDay, schedule }: Period, openEndDay: GameDay): Ba
   return { startDay, endDay, isFade: schedule.isEstimated };
 }
 
-function mergePair(a: Band, b: Band): Band {
-  const startDay = Math.min(a.startDay, b.startDay);
-  if (a.endDay === b.endDay) return { startDay, endDay: a.endDay, isFade: a.isFade && b.isFade };
-  const later = a.endDay > b.endDay ? a : b;
-  return { startDay, endDay: later.endDay, isFade: later.isFade };
-}
-
-// 기간이 겹치는 기준 이벤트는 띠 하나(design-rules.md 기준이 되는 기간). 버전은 끝을 당겨 두어 겹치지 않음
-function mergeOverlaps(bands: Band[]): Band[] {
-  const merged: Band[] = [];
-  for (const band of [...bands].sort((a, b) => a.startDay - b.startDay)) {
-    const last = merged.at(-1);
-    if (last !== undefined && band.startDay <= last.endDay) merged[merged.length - 1] = mergePair(last, band);
-    else merged.push(band);
-  }
-  return merged;
-}
-
 export function createBands(periods: Period[], today: GameDay): Band[] {
   const openEndDay = findOpenEndDay(periods, today);
-  return mergeOverlaps(periods.filter(({ isBand }) => isBand).map((period) => toBand(period, openEndDay)));
+  return periods.filter(({ isBand }) => isBand).map((period) => toBand(period, openEndDay));
 }
