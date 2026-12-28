@@ -15,6 +15,15 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
     expect(namesOf([later, dawn, early])).toEqual(['낮 종료', '새벽 종료']);
   });
 
+  it('같은 시각에 끝나면 픽업 → 이벤트 → 주기 콘텐츠', () => {
+    const kinds = ['cycle', 'event', 'pickup'] as const;
+    expect(namesOf(kinds.map((kind) => schedule(kind, '2026-11-01 12:00', '2026-11-08 13:00')))).toEqual([
+      'pickup',
+      'event',
+      'cycle',
+    ]);
+  });
+
   it('이미 끝난 일정은 제외', () => {
     expect(namesOf([later, dawn, early], timeOf('2026-11-08 13:00'))).toEqual(['새벽 종료']);
   });

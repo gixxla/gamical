@@ -1,9 +1,13 @@
 import type { GameDay } from './gameDay';
-import type { GameTimeline, TimelineItem } from './gameTimeline';
+import type { GameTimeline, ItemKind, TimelineItem } from './gameTimeline';
 
 // 한 게임의 마감 묶음. 달력의 끝 칸(endDay)이 같은 일정들이며, 카운트다운은 일정마다 자기 endTime으로 계산.
 // endTime은 묶음에서 가장 이른 종료 시각. 종료일이 없으면 endDay와 endTime 모두 null
 export type Deadline = { gameId: string; endDay: GameDay | null; endTime: number | null; items: TimelineItem[] };
+
+// 같은 시각에 끝나는 일정을 넘기는 순서(design-rules.md 역 표지 카드)
+const KIND_ORDER: ItemKind[] = ['pickup', 'event', 'cycle'];
+const kindRank = ({ kind }: TimelineItem) => KIND_ORDER.indexOf(kind);
 
 function isOngoing({ startTime, endTime }: TimelineItem, now: number) {
   return startTime <= now && (endTime === null || endTime > now);
@@ -14,7 +18,7 @@ const announcedEnd = ({ schedule, endTime }: TimelineItem) => (schedule.endAt ==
 
 export function findDeadline(timeline: GameTimeline, now: number): Deadline {
   const { gameId } = timeline;
-  const ongoing = timeline.items.filter((item) => isOngoing(item, now));
+  const ongoing = timeline.items.filter((item) => isOngoing(item, now)).sort((a, b) => kindRank(a) - kindRank(b));
   const dated = ongoing
     .flatMap((item) => {
       const endTime = announcedEnd(item);
