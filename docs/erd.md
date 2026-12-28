@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Data Model (ERD)
 
-v0.9 · 2026-12-22 · 작성 gixxla
+v0.10 · 2026-12-28 · 작성 gixxla
 
 ## 개요
 
@@ -105,7 +105,7 @@ erDiagram
 | id **PK**   | string | 예: `hsr.type.limited`, `hsr.type.version`                                 |
 | gameId *FK* | string | Game.id                                                                    |
 | kind        | enum   | pickup \| event \| cycle \| version                                        |
-| name        | string | 게임별 공식 용어(예: 한정 워프, 복각 헤드헌팅, 출석 체크, 이상 중재, 버전) |
+| name        | string | 게임별 공식 용어(예: 캐릭터 이벤트 워프, 복각 헤드헌팅, 출석 체크, 이상 중재, 버전) |
 | isBand      | bool   | 이 유형의 일정이 기준선(띠)을 이루는지                                     |
 
 ### Attribute · 속성
@@ -242,7 +242,7 @@ gameId는 저장소 JSON에 적지 않습니다. 게임 폴더 이름(`hsr/`)이
   "attributeIds": ["hsr.element.lightning", "hsr.class.nihility"] }
 
 // hsr/schedule/2026/11.json
-{ "id": "hsr.p.2026-11-05.acheron", "scheduleTypeId": "hsr.type.rerun",
+{ "id": "hsr.p.2026-11-05.acheron", "scheduleTypeId": "hsr.type.limited",
   "name": "…", "startAt": "2026-11-05T12:00+09:00", "endAt": "2026-11-26T14:59+09:00",
   "pickupTargetIds": ["hsr.acheron"], "isEstimated": false, "source": "https://…" }
 ```
