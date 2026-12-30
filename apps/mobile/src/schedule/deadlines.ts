@@ -10,9 +10,12 @@ interface Deadline {
   items: TimelineItem[];
 }
 
-// 같은 시각에 끝나는 일정을 넘기는 순서(design-rules.md 역 표지 카드)
-function getKindRank({ kind }: TimelineItem) {
-  return ITEM_KIND_ORDER.indexOf(kind);
+// 같은 시각에 끝나거나 시작하는 일정의 순서. 픽업끼리는 캐릭터가 먼저이고, 0이면 데이터에 적힌 공지 순서(design-rules.md 역 표지 카드)
+function compareItems(a: TimelineItem, b: TimelineItem) {
+  return (
+    ITEM_KIND_ORDER.indexOf(a.kind) - ITEM_KIND_ORDER.indexOf(b.kind) ||
+    Number(b.isCharacterPickup) - Number(a.isCharacterPickup)
+  );
 }
 
 function isOngoing({ startTimestamp, endTimestamp }: TimelineItem, now: number) {
@@ -30,7 +33,7 @@ export function getAnnouncedEndTimestamp({ schedule, endTimestamp }: TimelineIte
 
 export function findDeadline(timeline: GameTimeline, now: number): Deadline {
   const { gameId } = timeline;
-  const ongoing = timeline.items.filter((item) => isOngoing(item, now)).sort((a, b) => getKindRank(a) - getKindRank(b));
+  const ongoing = timeline.items.filter((item) => isOngoing(item, now)).sort(compareItems);
   const dated = ongoing
     .flatMap((item) => {
       const endTimestamp = getAnnouncedEndTimestamp(item);
@@ -50,7 +53,7 @@ export function findDeadline(timeline: GameTimeline, now: number): Deadline {
 export function findNextItems({ items }: GameTimeline, now: number): TimelineItem[] {
   const upcoming = items
     .filter((item) => isUpcoming(item, now))
-    .sort((a, b) => a.startTimestamp - b.startTimestamp || getKindRank(a) - getKindRank(b));
+    .sort((a, b) => a.startTimestamp - b.startTimestamp || compareItems(a, b));
   return upcoming.filter(({ startDay }) => startDay === upcoming[0].startDay);
 }
 

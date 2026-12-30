@@ -19,7 +19,7 @@ export const CAPSULE_PADDING = 11; // 테두리 안쪽부터 내용까지
 export const CAPSULE_CONTENT_GAP = 6; // 게임 이름, 제목, 카운트다운 사이
 
 // 게임 이름 알약
-export const PILL_WIDTH = 63;
+export const PILL_PADDING = 8; // 게임 이름과 알약 양 끝 사이. 알약 너비는 별명 길이에 따라 달라짐
 export const PILL_HEIGHT = 19;
 export const PILL_FONT_SIZE = 10;
 export const PILL_FONT_WEIGHT = '600';

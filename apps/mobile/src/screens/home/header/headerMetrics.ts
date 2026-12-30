@@ -1,0 +1,6 @@
+// 헤더의 크기와 간격은 모두 이 파일에서 조정. 단위는 px(글자 크기 포함). 글자 굵기도 여기서 조정
+
+// 달 제목. 여백은 임시 값
+export const MONTH_TITLE_FONT_SIZE = 40;
+export const MONTH_TITLE_FONT_WEIGHT = '700';
+export const MONTH_TITLE_PADDING = 12;

@@ -6,11 +6,6 @@ export const BAND_END_INSET = 4; // 버전 사이 간격 8px의 절반
 
 // 아래는 시안 캡처와 아이콘에서 잰 값. 시안을 보며 조정
 
-// 달 제목. 여백은 임시 값
-export const MONTH_LABEL_FONT_SIZE = 40;
-export const MONTH_LABEL_FONT_WEIGHT = '700';
-export const MONTH_LABEL_PADDING = 12;
-
 // 요일 줄. 간격은 임시 값
 export const WEEKDAY_FONT_SIZE = 8;
 export const WEEKDAY_FONT_WEIGHT = '700';

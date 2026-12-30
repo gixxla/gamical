@@ -13,7 +13,7 @@ import {
   PILL_FONT_SIZE,
   PILL_FONT_WEIGHT,
   PILL_HEIGHT,
-  PILL_WIDTH,
+  PILL_PADDING,
 } from './stationCardMetrics';
 
 // 화면 안에서 알약의 왼쪽 아래 위치
@@ -66,12 +66,11 @@ export function GameNamePill({ name, color, onPress }: Props) {
 
 const styles = StyleSheet.create({
   pill: {
-    width: PILL_WIDTH,
     height: PILL_HEIGHT,
+    paddingHorizontal: PILL_PADDING,
     borderRadius: PILL_HEIGHT / 2,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     gap: PILL_CARET_GAP,
   },
   name: {

@@ -1,6 +1,6 @@
 import { findDeadline, findNextItems, sortByDeadline } from '../deadlines';
 import type { Schedule } from '../scheduleData';
-import { createSchedule, createTimeline, formatDay, kstToTimestamp } from '../testing/sampleGame';
+import { createSchedule, createTimeline, formatDay, kstToTimestamp, setPickupTarget } from '../testing/sampleGame';
 
 const NOW = kstToTimestamp('2026-11-05 12:00');
 
@@ -22,6 +22,29 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
     expect(
       findDeadlineNames(kinds.map((kind) => createSchedule(kind, '2026-11-01 12:00', '2026-11-08 13:00'))),
     ).toEqual(['pickup', 'event', 'cycle']);
+  });
+
+  it('같은 시각에 끝나는 픽업은 캐릭터가 무기보다 먼저', () => {
+    const [weapon, character] = (['weapon', 'character'] as const).map((target) =>
+      setPickupTarget(createSchedule('pickup', '2026-11-01 12:00', '2026-11-08 13:00', target), target),
+    );
+    expect(findDeadlineNames([weapon, character])).toEqual(['character', 'weapon']);
+  });
+
+  it('무기가 먼저 끝나면 무기부터', () => {
+    const weapon = createSchedule('pickup', '2026-11-01 12:00', '2026-11-08 13:00', '무기');
+    const character = createSchedule('pickup', '2026-11-01 12:00', '2026-11-08 14:00', '캐릭터');
+    expect(findDeadlineNames([setPickupTarget(character, 'character'), setPickupTarget(weapon, 'weapon')])).toEqual([
+      '무기',
+      '캐릭터',
+    ]);
+  });
+
+  it('같은 시각에 끝나는 의상 픽업은 데이터에 적힌 공지 순서', () => {
+    const outfits = ['공지 첫째', '공지 둘째'].map((name) =>
+      setPickupTarget(createSchedule('pickup', '2026-11-01 12:00', '2026-11-08 13:00', name), 'outfit'),
+    );
+    expect(findDeadlineNames(outfits)).toEqual(['공지 첫째', '공지 둘째']);
   });
 
   it('이미 끝난 일정은 제외', () => {

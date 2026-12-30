@@ -6,6 +6,7 @@ export interface Period {
   schedule: Schedule;
   kind: ScheduleKind;
   isBand: boolean;
+  isCharacterPickup: boolean;
   startTimestamp: number;
   // null이면 종료일도 다음 버전도 공지되지 않음
   endTimestamp: number | null;
@@ -19,6 +20,13 @@ function findVersionStarts({ scheduleTypes, schedules }: GameBundle) {
     .filter(({ scheduleTypeId }) => versionTypeIds.includes(scheduleTypeId))
     .map(({ startAt }) => Date.parse(startAt))
     .sort((a, b) => a - b);
+}
+
+function findCharacterIds({ pickupTargetTypes, pickupTargets }: GameBundle) {
+  const characterTypeIds = pickupTargetTypes.filter(({ kind }) => kind === 'character').map(({ id }) => id);
+  return pickupTargets
+    .filter(({ pickupTargetTypeId }) => characterTypeIds.includes(pickupTargetTypeId))
+    .map(({ id }) => id);
 }
 
 // 종료일이 없으면 다음 버전 시작까지(design-rules.md 종료가 확정되지 않았을 때)
@@ -41,6 +49,7 @@ function pullEndDay(period: Period, versions: Period[]): Period {
 export function createPeriods(bundle: GameBundle, resetTime: string): Period[] {
   const typesById = new Map(bundle.scheduleTypes.map((type) => [type.id, type]));
   const versionStarts = findVersionStarts(bundle);
+  const characterIds = findCharacterIds(bundle);
 
   const periods = bundle.schedules.flatMap((schedule): Period[] => {
     const type = typesById.get(schedule.scheduleTypeId);
@@ -52,6 +61,7 @@ export function createPeriods(bundle: GameBundle, resetTime: string): Period[] {
         schedule,
         kind: type.kind,
         isBand: type.isBand,
+        isCharacterPickup: schedule.pickupTargetIds?.some((id) => characterIds.includes(id)) ?? false,
         startTimestamp,
         endTimestamp,
         startDay: getStartDay(startTimestamp, resetTime),

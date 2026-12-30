@@ -3,7 +3,7 @@ import { parseDay } from '../../../../schedule/testing/sampleGame';
 import { createLanes, type GameSetting } from '../lanes';
 
 function createBundle(gameId: string) {
-  return { gameId, scheduleTypes: [], schedules: [] };
+  return { gameId, scheduleTypes: [], pickupTargetTypes: [], pickupTargets: [], schedules: [] };
 }
 
 const data: ScheduleData = {
