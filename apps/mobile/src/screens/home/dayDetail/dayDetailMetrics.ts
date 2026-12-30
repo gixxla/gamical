@@ -1,5 +1,3 @@
-import { Platform } from 'react-native';
-
 // 날짜 상세 목록의 크기와 간격은 모두 이 파일에서 조정. 단위는 px(글자 크기 포함). 글자 굵기도 여기서 조정
 // 시안 캡처에서 잰 값. "임시 값"은 시안에 없어 임의로 정한 값
 
@@ -26,13 +24,8 @@ export const SECTION_ROWS_GAP = 8; // 섹션 제목과 첫 일정 사이
 export const BADGE_PADDING_HORIZONTAL = 6;
 export const BADGE_PADDING_VERTICAL = 4;
 export const BADGE_NUMBER_HEIGHT = 7; // 글꼴의 위아래 빈 공간을 뺀 숫자의 키
-export const BADGE_LINE_HEIGHT = 13; // 글꼴의 빈 공간까지 포함한 높이. 배지 높이와의 차이가 짝수여야 숫자가 정가운데에 옴
-// 배지 숫자를 좌우로 옮기는 값(양수면 오른쪽). 안드로이드는 숫자가 왼쪽으로 0.3 치우쳐 그려짐(갤럭시 A31 사진에서 잰 값)
-export const BADGE_NUMBER_SHIFT = Platform.OS === 'android' ? 0.3 : 0;
-// 숫자 1만은 치우친 갤럭시의 모양이 기준이라, 아이폰을 갤럭시에 맞춤
-export const BADGE_ONE_SHIFT = Platform.OS === 'ios' ? -0.3 : 0;
-export const BADGE_FONT_SIZE = 10;
-export const BADGE_FONT_WEIGHT = '500';
+export const BADGE_ONE_SHIFT = -0.5; // 숫자 1만 가운데에서 옮기는 거리(음수면 왼쪽). 갤럭시 사진에서 잰 값
+export const BADGE_FONT_SIZE = 10; // 굵기는 Medium 고정(digitShapes.ts)
 
 // 일정 한 줄
 export const ROW_HEIGHT = 40;
