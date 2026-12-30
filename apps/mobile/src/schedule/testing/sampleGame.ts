@@ -1,6 +1,6 @@
 import { calendarDayToDate, dateToCalendarDay, type CalendarDay } from '../calendarDay';
 import { createGameTimeline } from '../gameTimeline';
-import type { PickupTarget, PickupTargetType, Schedule, ScheduleType } from '../scheduleData';
+import type { Attribute, PickupTarget, PickupTargetType, Schedule, ScheduleType } from '../scheduleData';
 
 type SampleType = 'version' | 'story' | 'pickup' | 'event' | 'cycle';
 
@@ -12,11 +12,11 @@ interface TimelineOptions {
 
 // 테스트용 가상 게임. 버전이 있는 게임은 version, 없는 게임(명일방주 방식)은 story가 띠를 이룸
 const SCHEDULE_TYPES: ScheduleType[] = [
-  { id: 'version', kind: 'version', isBand: true },
-  { id: 'story', kind: 'event', isBand: true },
-  { id: 'pickup', kind: 'pickup', isBand: false },
-  { id: 'event', kind: 'event', isBand: false },
-  { id: 'cycle', kind: 'cycle', isBand: false },
+  { id: 'version', kind: 'version', name: '버전', isBand: true },
+  { id: 'story', kind: 'event', name: '사이드 스토리', isBand: true },
+  { id: 'pickup', kind: 'pickup', name: '한정 헤드헌팅', isBand: false },
+  { id: 'event', kind: 'event', name: '기간 한정 이벤트', isBand: false },
+  { id: 'cycle', kind: 'cycle', name: '주기 도전', isBand: false },
 ];
 
 const PICKUP_TARGET_TYPES: PickupTargetType[] = [
@@ -25,8 +25,19 @@ const PICKUP_TARGET_TYPES: PickupTargetType[] = [
   { id: 'outfit', kind: 'outfit' },
 ];
 
+const ATTRIBUTES: Attribute[] = [
+  { id: 'fire', name: '불' },
+  { id: 'guard', name: '가드' },
+  { id: 'sword', name: '한손검' },
+  { id: 'elegant', name: '우아' },
+];
+
 // 유형마다 픽업 대상 하나. ID는 유형과 같음
-const PICKUP_TARGETS: PickupTarget[] = PICKUP_TARGET_TYPES.map(({ id }) => ({ id, pickupTargetTypeId: id }));
+const PICKUP_TARGETS: PickupTarget[] = [
+  { id: 'character', pickupTargetTypeId: 'character', name: '가상 인물', rarity: 6, attributeIds: ['fire', 'guard'] },
+  { id: 'weapon', pickupTargetTypeId: 'weapon', name: '가상 검', rarity: 6, attributeIds: ['sword'] },
+  { id: 'outfit', pickupTargetTypeId: 'outfit', name: '가상 의상', rarity: 5, attributeIds: ['elegant'] },
+];
 
 // 시각은 KST '2026-11-05 13:00' 형식
 function kstToIso(kst: string) {
@@ -75,6 +86,7 @@ export function createTimeline(
       gameId,
       scheduleTypes: SCHEDULE_TYPES,
       pickupTargetTypes: PICKUP_TARGET_TYPES,
+      attributes: ATTRIBUTES,
       pickupTargets: PICKUP_TARGETS,
       schedules,
     },

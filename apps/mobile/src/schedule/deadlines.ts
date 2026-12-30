@@ -1,5 +1,5 @@
 import type { CalendarDay } from './calendarDay';
-import { ITEM_KIND_ORDER, type GameTimeline, type TimelineItem } from './gameTimeline';
+import { compareItems, type GameTimeline, type TimelineItem } from './gameTimeline';
 
 // 한 게임의 마감 묶음. 달력의 끝 칸(endDay)이 같은 일정들이며, 카운트다운은 일정마다 자기 endTimestamp로 계산.
 // endTimestamp는 묶음에서 가장 이른 종료 시각. 종료일이 없으면 endDay와 endTimestamp 모두 null
@@ -8,14 +8,6 @@ interface Deadline {
   endDay: CalendarDay | null;
   endTimestamp: number | null;
   items: TimelineItem[];
-}
-
-// 같은 시각에 끝나거나 시작하는 일정의 순서. 픽업끼리는 캐릭터가 먼저이고, 0이면 데이터에 적힌 공지 순서(design-rules.md 역 표지 카드)
-function compareItems(a: TimelineItem, b: TimelineItem) {
-  return (
-    ITEM_KIND_ORDER.indexOf(a.kind) - ITEM_KIND_ORDER.indexOf(b.kind) ||
-    Number(b.isCharacterPickup) - Number(a.isCharacterPickup)
-  );
 }
 
 function isOngoing({ startTimestamp, endTimestamp }: TimelineItem, now: number) {

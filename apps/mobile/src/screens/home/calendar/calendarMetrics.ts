@@ -16,7 +16,7 @@ export const WEEKDAY_GAP = 8; // 요일 줄과 첫 주 숫자 사이
 export const DAY_NUMBER_FONT_SIZE = 14;
 export const DAY_NUMBER_FONT_WEIGHT = '500';
 export const DAY_NUMBER_HEIGHT = 17;
-export const TODAY_PILL_RADIUS = 8;
+export const DAY_PILL_RADIUS = 8; // 오늘과 선택한 날의 알약
 
 // 레인. 위쪽 여백과 띠로 이루어져, 숫자 칸과 첫 띠 사이도 띠 사이와 같은 간격
 export const LANE_GAP = 6; // 띠 위의 여백
@@ -46,3 +46,9 @@ export const MULTIPLE_DOT_WHITE_RADIUS = 3;
 
 // 마지막 레인의 마커가 띠 아래로 나가도 잘리지 않게 두는 여유
 export const MARKER_LAYER_OVERFLOW = 5;
+
+// 요일 줄부터 마지막 주 아래 여백까지. 달력을 세로로 스크롤되는 화면에 넣으려면 높이를 미리 알아야 함
+export function getMonthHeight(weekCount: number, laneCount: number) {
+  const weekHeight = Math.max(DAY_CELL_MIN_HEIGHT, DAY_NUMBER_HEIGHT + laneCount * LANE_HEIGHT);
+  return WEEKDAY_HEIGHT + WEEKDAY_GAP + weekCount * (weekHeight + WEEK_GAP);
+}

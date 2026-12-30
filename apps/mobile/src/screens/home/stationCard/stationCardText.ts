@@ -1,20 +1,13 @@
-import { calendarDayToDate, timestampToKstDateTime, type CalendarDay } from '../../../schedule/calendarDay';
+import { calendarDayToDate, type CalendarDay } from '../../../schedule/calendarDay';
+import { formatDateTime } from '../../../schedule/dateText';
 import { getAnnouncedEndTimestamp, isUpcoming } from '../../../schedule/deadlines';
 import type { ItemKind, TimelineItem } from '../../../schedule/gameTimeline';
 
 const KIND_LABELS: Record<ItemKind, string> = { pickup: '픽업', event: '이벤트', cycle: '주기 콘텐츠' };
-const WEEKDAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 
 function formatDay(calendarDay: CalendarDay) {
   const { month, day } = calendarDayToDate(calendarDay);
   return `${month}/${day}`;
-}
-
-// 예: 11/5(목) 13:00
-function formatDateTime(timestamp: number) {
-  const { month, day, weekday, hours, minutes } = timestampToKstDateTime(timestamp);
-  const time = [hours, minutes].map((value) => String(value).padStart(2, '0')).join(':');
-  return `${month}/${day}(${WEEKDAY_NAMES[weekday]}) ${time}`;
 }
 
 function formatPeriod(item: TimelineItem, now: number) {
