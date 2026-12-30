@@ -6,8 +6,14 @@ import { Caret } from '../../../components/Caret';
 import { COLORS } from '../../../theme/colors';
 import { FONTS } from '../../../theme/fonts';
 
-import { CountBadge } from './CountBadge';
 import {
+  BADGE_FONT_SIZE,
+  BADGE_FONT_WEIGHT,
+  BADGE_LINE_HEIGHT,
+  BADGE_NUMBER_HEIGHT,
+  BADGE_ONE_SHIFT,
+  BADGE_PADDING_HORIZONTAL,
+  BADGE_PADDING_VERTICAL,
   GAME_GAP,
   SECTION_CARET_HEIGHT,
   SECTION_CARET_WIDTH,
@@ -63,7 +69,6 @@ export function DetailSection({ title, groups, variant }: Props) {
       <Pressable
         style={styles.header}
         accessibilityRole="button"
-        accessibilityLabel={`${title} ${itemCount}`}
         accessibilityState={{ expanded: isOpen }}
         hitSlop={SECTION_ROWS_GAP}
         onPress={() => setIsOpen(!isOpen)}
@@ -76,7 +81,9 @@ export function DetailSection({ title, groups, variant }: Props) {
         />
         <AppText style={styles.title}>{title}</AppText>
         <View style={styles.line} />
-        <CountBadge count={itemCount} />
+        <View style={styles.badge}>
+          <AppText style={[styles.count, itemCount === 1 && styles.one]}>{itemCount}</AppText>
+        </View>
       </Pressable>
       {isOpen && (
         <View style={styles.games}>
@@ -88,6 +95,8 @@ export function DetailSection({ title, groups, variant }: Props) {
     </View>
   );
 }
+
+const BADGE_HEIGHT = BADGE_NUMBER_HEIGHT + BADGE_PADDING_VERTICAL * 2;
 
 const styles = StyleSheet.create({
   section: { gap: SECTION_ROWS_GAP },
@@ -106,5 +115,23 @@ const styles = StyleSheet.create({
     color: COLORS.gray,
   },
   line: { flex: 1, height: SECTION_LINE_HEIGHT, backgroundColor: COLORS.gray },
+  badge: {
+    minWidth: BADGE_HEIGHT, // 숫자 1처럼 좁아도 세로로 긴 모양이 되지 않게 함
+    height: BADGE_HEIGHT,
+    paddingHorizontal: BADGE_PADDING_HORIZONTAL,
+    borderRadius: BADGE_HEIGHT / 2,
+    backgroundColor: COLORS.gray,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  count: {
+    includeFontPadding: false,
+    fontFamily: FONTS.rubik,
+    fontSize: BADGE_FONT_SIZE,
+    fontWeight: BADGE_FONT_WEIGHT,
+    lineHeight: BADGE_LINE_HEIGHT,
+    color: COLORS.white,
+  },
+  one: { transform: [{ translateX: BADGE_ONE_SHIFT }] },
   games: { gap: GAME_GAP },
 });
