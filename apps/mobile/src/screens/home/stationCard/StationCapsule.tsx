@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { AppText } from '../../../components/AppText';
 import { COLORS } from '../../../theme/colors';
+import { FONTS } from '../../../theme/fonts';
 
 import type { Countdown } from './countdown';
 import { CountdownText } from './CountdownText';
@@ -13,7 +15,9 @@ import {
   CAPSULE_PADDING,
   COUNTDOWN_FONT_SIZE,
   SUBTITLE_FONT_SIZE,
+  SUBTITLE_FONT_WEIGHT,
   TITLE_FONT_SIZE,
+  TITLE_FONT_WEIGHT,
   TITLE_SUBTITLE_GAP,
 } from './stationCardMetrics';
 
@@ -30,12 +34,12 @@ export function StationCapsule({ color, pill, title, subtitle, countdown }: Prop
     <View style={[styles.capsule, { borderColor: color }]}>
       {pill}
       <View style={styles.texts}>
-        <Text style={styles.title} numberOfLines={1}>
+        <AppText style={styles.title} numberOfLines={1}>
           {title}
-        </Text>
-        <Text style={styles.subtitle} numberOfLines={1}>
+        </AppText>
+        <AppText style={styles.subtitle} numberOfLines={1}>
           {subtitle}
-        </Text>
+        </AppText>
       </View>
       {countdown && <CountdownText countdown={countdown} fontSize={COUNTDOWN_FONT_SIZE} />}
     </View>
@@ -55,6 +59,18 @@ const styles = StyleSheet.create({
     gap: CAPSULE_CONTENT_GAP,
   },
   texts: { flex: 1, gap: TITLE_SUBTITLE_GAP },
-  title: { fontSize: TITLE_FONT_SIZE, fontWeight: '600', color: COLORS.black },
-  subtitle: { fontSize: SUBTITLE_FONT_SIZE, color: COLORS.gray2 },
+  title: {
+    includeFontPadding: false,
+    fontFamily: FONTS.wantedSans,
+    fontSize: TITLE_FONT_SIZE,
+    fontWeight: TITLE_FONT_WEIGHT,
+    color: COLORS.black,
+  },
+  subtitle: {
+    includeFontPadding: false,
+    fontFamily: FONTS.wantedSans,
+    fontSize: SUBTITLE_FONT_SIZE,
+    fontWeight: SUBTITLE_FONT_WEIGHT,
+    color: COLORS.gray2,
+  },
 });

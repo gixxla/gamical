@@ -1,14 +1,17 @@
 import { useRef } from 'react';
-import { Pressable, StyleSheet, Text, type HostInstance } from 'react-native';
+import { Pressable, StyleSheet, type HostInstance } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { AppText } from '../../../components/AppText';
 import { COLORS } from '../../../theme/colors';
+import { FONTS } from '../../../theme/fonts';
 
 import {
   PILL_CARET_GAP,
   PILL_CARET_HEIGHT,
   PILL_CARET_WIDTH,
   PILL_FONT_SIZE,
+  PILL_FONT_WEIGHT,
   PILL_HEIGHT,
   PILL_WIDTH,
 } from './stationCardMetrics';
@@ -53,9 +56,9 @@ export function GameNamePill({ name, color, onPress }: Props) {
       hitSlop={(PILL_HEIGHT * 2) / 3}
       onPress={handlePress}
     >
-      <Text style={styles.name} numberOfLines={1}>
+      <AppText style={styles.name} numberOfLines={1}>
         {name}
-      </Text>
+      </AppText>
       {onPress && <CaretDown />}
     </Pressable>
   );
@@ -71,5 +74,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: PILL_CARET_GAP,
   },
-  name: { fontSize: PILL_FONT_SIZE, fontWeight: '600', color: COLORS.white },
+  name: {
+    includeFontPadding: false,
+    fontFamily: FONTS.wantedSans,
+    fontSize: PILL_FONT_SIZE,
+    fontWeight: PILL_FONT_WEIGHT,
+    color: COLORS.white,
+  },
 });

@@ -1,7 +1,9 @@
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
+import { AppText } from '../../../components/AppText';
 import type { CalendarDay } from '../../../schedule/calendarDay';
 import { COLORS } from '../../../theme/colors';
+import { FONTS } from '../../../theme/fonts';
 
 import { getCountdown } from './countdown';
 import { CountdownText } from './CountdownText';
@@ -11,6 +13,7 @@ import {
   SWITCHER_COUNTDOWN_FONT_SIZE,
   SWITCHER_GAP,
   SWITCHER_NICKNAME_FONT_SIZE,
+  SWITCHER_NICKNAME_FONT_WEIGHT,
   SWITCHER_PADDING,
   SWITCHER_RADIUS,
   SWITCHER_ROW_GAP,
@@ -19,6 +22,7 @@ import {
   SWITCHER_ROW_RADIUS,
   SWITCHER_SHADOW,
   SWITCHER_SUMMARY_FONT_SIZE,
+  SWITCHER_SUMMARY_FONT_WEIGHT,
   SWITCHER_SWATCH_HEIGHT,
   SWITCHER_SWATCH_WIDTH,
   SWITCHER_WIDTH,
@@ -41,12 +45,12 @@ function GameRow({ card, isSelected, today, now, onPress }: RowProps) {
     <Pressable style={[styles.row, isSelected && styles.selectedRow]} accessibilityRole="button" onPress={onPress}>
       <View style={[styles.swatch, { backgroundColor: color }]} />
       <View style={styles.texts}>
-        <Text style={styles.nickname} numberOfLines={1}>
+        <AppText style={styles.nickname} numberOfLines={1}>
           {nickname}
-        </Text>
-        <Text style={styles.summary} numberOfLines={1}>
+        </AppText>
+        <AppText style={styles.summary} numberOfLines={1}>
           {formatGroupSummary(items, now)}
-        </Text>
+        </AppText>
       </View>
       {countdown && <CountdownText countdown={countdown} fontSize={SWITCHER_COUNTDOWN_FONT_SIZE} />}
     </Pressable>
@@ -109,6 +113,18 @@ const styles = StyleSheet.create({
     borderRadius: SWITCHER_SWATCH_HEIGHT / 2,
   },
   texts: { flex: 1 },
-  nickname: { fontSize: SWITCHER_NICKNAME_FONT_SIZE, fontWeight: '600', color: COLORS.black },
-  summary: { fontSize: SWITCHER_SUMMARY_FONT_SIZE, color: COLORS.gray2 },
+  nickname: {
+    includeFontPadding: false,
+    fontFamily: FONTS.wantedSans,
+    fontSize: SWITCHER_NICKNAME_FONT_SIZE,
+    fontWeight: SWITCHER_NICKNAME_FONT_WEIGHT,
+    color: COLORS.black,
+  },
+  summary: {
+    includeFontPadding: false,
+    fontFamily: FONTS.wantedSans,
+    fontSize: SWITCHER_SUMMARY_FONT_SIZE,
+    fontWeight: SWITCHER_SUMMARY_FONT_WEIGHT,
+    color: COLORS.gray2,
+  },
 });

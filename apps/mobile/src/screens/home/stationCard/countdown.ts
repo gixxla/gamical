@@ -2,8 +2,8 @@ import type { CalendarDay } from '../../../schedule/calendarDay';
 import { getAnnouncedEndTimestamp, isUpcoming } from '../../../schedule/deadlines';
 import type { TimelineItem } from '../../../schedule/gameTimeline';
 
-// urgent는 24시간 미만, soon은 24~72시간, later는 72시간 이상이거나 종료일 없음
-type CountdownStage = 'urgent' | 'soon' | 'later';
+// urgent는 24시간 미만, soon은 24~72시간, later는 72시간 이상, undecided는 종료일 없음
+type CountdownStage = 'urgent' | 'soon' | 'later' | 'undecided';
 
 export interface Countdown {
   text: string;
@@ -25,7 +25,7 @@ function formatRemainingTime(remainingMs: number) {
 export function getCountdown(item: TimelineItem, today: CalendarDay, now: number): Countdown | null {
   if (isUpcoming(item, now)) return null;
   const endTimestamp = getAnnouncedEndTimestamp(item);
-  if (endTimestamp === null || item.endDay === null) return { text: '미정', stage: 'later' };
+  if (endTimestamp === null || item.endDay === null) return { text: '미정', stage: 'undecided' };
 
   const remainingMs = endTimestamp - now;
   if (remainingMs >= 72 * MS_PER_HOUR) return { text: `D-${item.endDay - today}`, stage: 'later' };
