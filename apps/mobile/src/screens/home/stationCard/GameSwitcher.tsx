@@ -1,4 +1,5 @@
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '../../../components/AppText';
 import type { CalendarDay } from '../../../schedule/calendarDay';
@@ -8,8 +9,12 @@ import { FONTS } from '../../../theme/fonts';
 import { getCountdown } from './countdown';
 import { CountdownText } from './CountdownText';
 import type { GameCard } from './gameCards';
-import type { PillPosition } from './GameNamePill';
 import {
+  CAPSULE_BORDER,
+  CAPSULE_HEIGHT,
+  CAPSULE_MARGIN,
+  CAPSULE_PADDING,
+  PILL_HEIGHT,
   SUBTITLE_FONT_WEIGHT,
   SWITCHER_COUNTDOWN_FONT_SIZE,
   SWITCHER_GAP,
@@ -28,6 +33,9 @@ import {
   TITLE_FONT_WEIGHT,
 } from './stationCardMetrics';
 import { formatGroupSummary } from './stationCardText';
+
+// 카드의 위쪽 끝부터 알약의 아래쪽 끝까지
+const PILL_BOTTOM = (CAPSULE_HEIGHT + PILL_HEIGHT) / 2;
 
 interface RowProps {
   card: GameCard;
@@ -60,20 +68,29 @@ function GameRow({ card, isSelected, today, now, onPress }: RowProps) {
 interface Props {
   cards: GameCard[];
   selectedGameId: string;
-  pillPosition: PillPosition;
+  // 홈 화면 안에서 카드가 시작하는 높이
+  cardTop: number;
   today: CalendarDay;
   now: number;
   onSelect: (gameId: string) => void;
   onClose: () => void;
 }
 
-export function GameSwitcher({ cards, selectedGameId, pillPosition, today, now, onSelect, onClose }: Props) {
-  const position = { left: pillPosition.left, top: pillPosition.bottom + SWITCHER_GAP };
+export function GameSwitcher({ cards, selectedGameId, cardTop, today, now, onSelect, onClose }: Props) {
+  // 안드로이드의 뒤로 버튼으로도 닫기
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [onClose]);
+
   return (
-    // 알약 위치를 화면 맨 위부터 쟀으므로 상태 표시줄 아래까지 덮어야 위치가 맞음
-    <Modal transparent statusBarTranslucent navigationBarTranslucent animationType="fade" onRequestClose={onClose}>
+    // Modal은 안드로이드에서 상태 표시줄 높이만큼 위치가 어긋날 수 있어, 카드와 같은 화면 안에 겹쳐 그림
+    <View style={styles.overlay} accessibilityViewIsModal>
       <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="닫기" onPress={onClose} />
-      <View style={[styles.popup, position]}>
+      <View style={[styles.popup, { top: cardTop + PILL_BOTTOM + SWITCHER_GAP }]}>
         {cards.map((card) => (
           <GameRow
             key={card.gameId}
@@ -85,13 +102,15 @@ export function GameSwitcher({ cards, selectedGameId, pillPosition, today, now, 
           />
         ))}
       </View>
-    </Modal>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  overlay: { ...StyleSheet.absoluteFill, zIndex: 1 }, // 뒤에 오는 달력보다 위에 표시
   popup: {
     position: 'absolute',
+    left: CAPSULE_MARGIN + CAPSULE_BORDER + CAPSULE_PADDING, // 알약의 왼쪽 끝
     width: SWITCHER_WIDTH,
     padding: SWITCHER_PADDING,
     borderRadius: SWITCHER_RADIUS,

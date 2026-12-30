@@ -13,7 +13,7 @@ import type { CalendarDay } from '../../../schedule/calendarDay';
 
 import { getCountdown } from './countdown';
 import type { GameCard } from './gameCards';
-import { GameNamePill, type PillPosition } from './GameNamePill';
+import { GameNamePill } from './GameNamePill';
 import { PageArrow } from './PageArrow';
 import { PageIndicator } from './PageIndicator';
 import { StationCapsule } from './StationCapsule';
@@ -24,7 +24,7 @@ interface Props {
   card: GameCard;
   today: CalendarDay;
   now: number;
-  onPressPill: (position: PillPosition) => void;
+  onPressPill: () => void;
 }
 
 // 한 게임의 일정을 좌우로 넘겨 보는 부분. 띠는 그대로 있고 캡슐만 움직임

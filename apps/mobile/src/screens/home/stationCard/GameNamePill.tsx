@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { Pressable, StyleSheet, type HostInstance } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { AppText } from '../../../components/AppText';
@@ -16,17 +15,11 @@ import {
   PILL_PADDING,
 } from './stationCardMetrics';
 
-// 화면 안에서 알약의 왼쪽 아래 위치
-export interface PillPosition {
-  left: number;
-  bottom: number;
-}
-
 interface Props {
   name: string;
   color: string;
   // 없으면 누를 수 없고 아래 삼각형도 없음(design-rules.md 빈 화면)
-  onPress?: (position: PillPosition) => void;
+  onPress?: () => void;
 }
 
 // ic-caret-down
@@ -42,19 +35,12 @@ function CaretDown() {
 }
 
 export function GameNamePill({ name, color, onPress }: Props) {
-  const pillRef = useRef<HostInstance>(null);
-
-  function handlePress() {
-    pillRef.current?.measureInWindow((left, top, _width, height) => onPress?.({ left, bottom: top + height }));
-  }
-
   return (
     <Pressable
-      ref={pillRef}
       style={[styles.pill, { backgroundColor: color }]}
       disabled={onPress === undefined}
       hitSlop={(PILL_HEIGHT * 2) / 3}
-      onPress={handlePress}
+      onPress={onPress}
     >
       <AppText style={styles.name} numberOfLines={1}>
         {name}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { CalendarDay } from '../../../schedule/calendarDay';
@@ -7,7 +7,7 @@ import { COLORS } from '../../../theme/colors';
 import type { Lane } from '../calendar/lanes';
 
 import { createGameCards } from './gameCards';
-import { GameNamePill, type PillPosition } from './GameNamePill';
+import { GameNamePill } from './GameNamePill';
 import { GameSwitcher } from './GameSwitcher';
 import { ItemPager } from './ItemPager';
 import { StationCapsule } from './StationCapsule';
@@ -26,14 +26,20 @@ export function StationCard({ lanes, today }: Props) {
   const cards = createGameCards(lanes, now);
   // 처음에는 마감이 가장 가까운 게임. 그날은 다른 게임의 마감이 더 가까워져도 보던 게임 유지
   const [selectedGameId, setSelectedGameId] = useState(cards[0]?.gameId);
-  // null이면 게임 전환 팝업이 닫힌 상태
-  const [pillPosition, setPillPosition] = useState<PillPosition | null>(null);
+  const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
+  const [cardTop, setCardTop] = useState(0);
 
   const card = cards.find(({ gameId }) => gameId === selectedGameId) ?? cards[0];
 
+  const closeSwitcher = useCallback(() => setIsSwitcherOpen(false), []);
+
+  function openSwitcher() {
+    setIsSwitcherOpen(true);
+  }
+
   function handleSelect(gameId: string) {
     setSelectedGameId(gameId);
-    setPillPosition(null);
+    closeSwitcher();
   }
 
   if (card === undefined) {
@@ -52,37 +58,39 @@ export function StationCard({ lanes, today }: Props) {
 
   const { gameId, nickname, color, items } = card;
   return (
-    <View style={styles.container}>
-      <View style={[styles.band, { backgroundColor: color }]} />
-      {items.length === 0 ? (
-        <StationCapsule
-          color={color}
-          pill={<GameNamePill name={nickname} color={color} onPress={setPillPosition} />}
-          title="예정된 일정이 없어요"
-          subtitle="새 일정이 공지되면 여기에 표시돼요."
-        />
-      ) : (
-        // 게임을 바꾸거나 일정이 끝나 목록이 달라지면 첫 일정부터 다시 표시
-        <ItemPager
-          key={items.map(({ schedule }) => schedule.id).join()}
-          card={card}
-          today={today}
-          now={now}
-          onPressPill={setPillPosition}
-        />
-      )}
-      {pillPosition && (
+    <>
+      <View style={styles.container} onLayout={({ nativeEvent }) => setCardTop(nativeEvent.layout.y)}>
+        <View style={[styles.band, { backgroundColor: color }]} />
+        {items.length === 0 ? (
+          <StationCapsule
+            color={color}
+            pill={<GameNamePill name={nickname} color={color} onPress={openSwitcher} />}
+            title="예정된 일정이 없어요"
+            subtitle="새 일정이 공지되면 여기에 표시돼요."
+          />
+        ) : (
+          // 게임을 바꾸거나 일정이 끝나 목록이 달라지면 첫 일정부터 다시 표시
+          <ItemPager
+            key={items.map(({ schedule }) => schedule.id).join()}
+            card={card}
+            today={today}
+            now={now}
+            onPressPill={openSwitcher}
+          />
+        )}
+      </View>
+      {isSwitcherOpen && (
         <GameSwitcher
           cards={cards}
           selectedGameId={gameId}
-          pillPosition={pillPosition}
+          cardTop={cardTop}
           today={today}
           now={now}
           onSelect={handleSelect}
-          onClose={() => setPillPosition(null)}
+          onClose={closeSwitcher}
         />
       )}
-    </View>
+    </>
   );
 }
 
