@@ -8,10 +8,15 @@ export function formatTime(timestamp: number) {
   return [hours, minutes].map((value) => String(value).padStart(2, '0')).join(':');
 }
 
-// 달력 칸이 아니라 실제 날짜와 시각. 예: 11/5(목) 13:00
-export function formatDateTime(timestamp: number) {
+// 달력 칸이 아니라 실제 날짜. 예: 11/5(목)
+export function formatDate(timestamp: number) {
   const { month, day, weekday } = timestampToKstDateTime(timestamp);
-  return `${month}/${day}(${WEEKDAY_NAMES[weekday]}) ${formatTime(timestamp)}`;
+  return `${month}/${day}(${WEEKDAY_NAMES[weekday]})`;
+}
+
+// 예: 11/5(목) 13:00
+export function formatDateTime(timestamp: number) {
+  return `${formatDate(timestamp)} ${formatTime(timestamp)}`;
 }
 
 // 예: 2026년 11월 5일 (목)

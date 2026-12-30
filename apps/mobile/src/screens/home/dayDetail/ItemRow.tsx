@@ -5,6 +5,7 @@ import { COLORS } from '../../../theme/colors';
 import { FONTS } from '../../../theme/fonts';
 
 import {
+  HANGUL_TIME_FONT_WEIGHT,
   NAME_FONT_SIZE,
   NAME_FONT_WEIGHT,
   NAME_SUBTITLE_GAP,
@@ -17,20 +18,18 @@ import {
   TIME_FONT_SIZE,
   TIME_FONT_WEIGHT,
   TIME_LABEL_GAP,
-  TIME_WITH_DATE_FONT_WEIGHT,
 } from './dayDetailMetrics';
-import type { RailVariant } from './GameRail';
 
 const HANGUL_PATTERN = /[가-힣]/;
 
 interface Props {
-  variant: RailVariant;
   name: string;
   subtitle: string;
   time: string;
+  label: string;
 }
 
-export function ItemRow({ variant, name, subtitle, time }: Props) {
+export function ItemRow({ name, subtitle, time, label }: Props) {
   return (
     <View style={styles.row} accessible>
       <View style={styles.texts}>
@@ -42,9 +41,9 @@ export function ItemRow({ variant, name, subtitle, time }: Props) {
         </AppText>
       </View>
       <View style={styles.timeColumn}>
-        {/* 날짜가 붙으면 한글이 섞여 Wanted Sans(design-rules.md 글꼴) */}
-        <AppText style={[styles.time, HANGUL_PATTERN.test(time) && styles.timeWithDate]}>{time}</AppText>
-        <AppText style={styles.subtitle}>{variant === 'end' ? '종료' : '시작'}</AppText>
+        {/* 시각 대신 "업데이트 전"이 오면 한글이라 Wanted Sans(design-rules.md 글꼴) */}
+        <AppText style={[styles.time, HANGUL_PATTERN.test(time) && styles.hangulTime]}>{time}</AppText>
+        <AppText style={styles.subtitle}>{label}</AppText>
       </View>
     </View>
   );
@@ -75,5 +74,5 @@ const styles = StyleSheet.create({
     fontWeight: TIME_FONT_WEIGHT,
     color: COLORS.black,
   },
-  timeWithDate: { fontFamily: FONTS.wantedSans, fontWeight: TIME_WITH_DATE_FONT_WEIGHT },
+  hangulTime: { fontFamily: FONTS.wantedSans, fontWeight: HANGUL_TIME_FONT_WEIGHT },
 });

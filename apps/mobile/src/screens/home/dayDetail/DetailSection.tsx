@@ -24,7 +24,7 @@ import {
   SECTION_LINE_HEIGHT,
   SECTION_ROWS_GAP,
 } from './dayDetailMetrics';
-import { formatEndTime, formatItemSubtitle, formatStartTime } from './dayDetailText';
+import { createEndTimeText, createStartTimeText, formatItemSubtitle } from './dayDetailText';
 import type { DayItemGroup } from './dayItems';
 import { GameRail, type RailVariant } from './GameRail';
 import { ItemRow } from './ItemRow';
@@ -35,17 +35,16 @@ interface GameItemsProps {
 }
 
 function GameItems({ group: { color, items }, variant }: GameItemsProps) {
-  const formatItemTime = variant === 'end' ? formatEndTime : formatStartTime;
+  const createItemTimeText = variant === 'end' ? createEndTimeText : createStartTimeText;
   return (
     <View>
       <GameRail kinds={items.map(({ kind }) => kind)} variant={variant} color={color} />
       {items.map((item) => (
         <ItemRow
           key={item.schedule.id}
-          variant={variant}
           name={item.schedule.name}
           subtitle={formatItemSubtitle(item)}
-          time={formatItemTime(item)}
+          {...createItemTimeText(item)}
         />
       ))}
     </View>

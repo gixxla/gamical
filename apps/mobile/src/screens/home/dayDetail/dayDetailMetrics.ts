@@ -43,7 +43,7 @@ export const SUBTITLE_FONT_SIZE = 10;
 export const SUBTITLE_FONT_WEIGHT = '600';
 export const TIME_FONT_SIZE = 10;
 export const TIME_FONT_WEIGHT = '500';
-export const TIME_WITH_DATE_FONT_WEIGHT = '600'; // 11/6(금) 03:00처럼 날짜가 붙으면 글꼴이 달라져 굵기도 따로 둠(임시 값)
+export const HANGUL_TIME_FONT_WEIGHT = '600'; // 시각 대신 "업데이트 전"이 오면 글꼴이 달라져 굵기도 따로 둠(임시 값)
 
 // 일정이 없을 때의 안내 문구
 export const EMPTY_FONT_SIZE = 12; // 임시 값
