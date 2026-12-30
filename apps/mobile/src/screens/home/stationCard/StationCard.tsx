@@ -11,7 +11,7 @@ import { GameNamePill } from './GameNamePill';
 import { GameSwitcher } from './GameSwitcher';
 import { ItemPager } from './ItemPager';
 import { StationCapsule } from './StationCapsule';
-import { CAPSULE_HEIGHT, CARD_BAND_HEIGHT, CARD_MARGIN_BOTTOM, DOT_SIZE, DOTS_MARGIN_TOP } from './stationCardMetrics';
+import { CAPSULE_HEIGHT, CARD_BAND_HEIGHT, DOT_SIZE, DOTS_MARGIN_TOP } from './stationCardMetrics';
 
 // 게임 색이 없는 빈 화면의 띠와 캡슐 색
 const NO_GAME_COLOR = COLORS.gray3;
@@ -91,7 +91,7 @@ export function StationCard({ lanes, today }: Props) {
 
 const styles = StyleSheet.create({
   // 화살표와 점이 없는 카드도 같은 높이
-  container: { height: CAPSULE_HEIGHT + DOTS_MARGIN_TOP + DOT_SIZE, marginBottom: CARD_MARGIN_BOTTOM },
+  container: { height: CAPSULE_HEIGHT + DOTS_MARGIN_TOP + DOT_SIZE },
   band: {
     position: 'absolute',
     top: (CAPSULE_HEIGHT - CARD_BAND_HEIGHT) / 2,

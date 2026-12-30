@@ -13,9 +13,9 @@ export const ARROW_TOUCH_PADDING = 12; // 화살표를 누르기 쉽게 카드 �
 
 // 흰 캡슐
 export const CAPSULE_HEIGHT = 46;
-export const CAPSULE_BORDER = 3;
-export const CAPSULE_MARGIN = 21; // 화면 가장자리와 캡슐 사이. 화살표가 놓이는 자리
-export const CAPSULE_PADDING = 11; // 테두리 안쪽부터 내용까지
+export const CAPSULE_BORDER = 3; // 캡슐 높이 안쪽에 그림
+export const CAPSULE_MARGIN = 20; // 화면 가장자리와 캡슐 사이. 화살표가 놓이는 자리
+export const CAPSULE_PADDING = 12; // 테두리 안쪽부터 내용까지
 export const CAPSULE_CONTENT_GAP = 6; // 게임 이름, 제목, 카운트다운 사이
 
 // 게임 이름 알약
@@ -23,7 +23,7 @@ export const PILL_PADDING = 8; // 게임 이름과 알약 양 끝 사이. 알약
 export const PILL_HEIGHT = 19;
 export const PILL_FONT_SIZE = 10;
 export const PILL_FONT_WEIGHT = '700';
-export const PILL_CARET_GAP = 5; // 게임 이름과 아래 삼각형 사이
+export const PILL_CARET_GAP = 4; // 게임 이름과 아래 삼각형 사이
 export const PILL_CARET_WIDTH = 8;
 export const PILL_CARET_HEIGHT = 6;
 
@@ -40,7 +40,6 @@ export const COUNTDOWN_FONT_WEIGHT = '500';
 export const DOT_SIZE = 4;
 export const DOT_GAP = 2;
 export const DOTS_MARGIN_TOP = 6; // 캡슐과 점 사이
-export const CARD_MARGIN_BOTTOM = 16; // 점과 달력 사이(임시 값)
 
 // 게임 전환 팝업
 export const SWITCHER_WIDTH = 176;
@@ -57,4 +56,5 @@ export const SWITCHER_SWATCH_WIDTH = 16;
 export const SWITCHER_SWATCH_HEIGHT = 6;
 export const SWITCHER_NICKNAME_FONT_SIZE = 10;
 export const SWITCHER_SUMMARY_FONT_SIZE = 8;
+export const SWITCHER_TEXT_GAP = 2; // 별명과 일정 요약 사이
 export const SWITCHER_COUNTDOWN_FONT_SIZE = 10;

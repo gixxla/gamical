@@ -30,6 +30,7 @@ import {
   SWITCHER_SUMMARY_FONT_SIZE,
   SWITCHER_SWATCH_HEIGHT,
   SWITCHER_SWATCH_WIDTH,
+  SWITCHER_TEXT_GAP,
   SWITCHER_WIDTH,
   TITLE_FONT_WEIGHT,
 } from './stationCardMetrics';
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     height: SWITCHER_SWATCH_HEIGHT,
     borderRadius: SWITCHER_SWATCH_HEIGHT / 2,
   },
-  texts: { flex: 1 },
+  texts: { flex: 1, gap: SWITCHER_TEXT_GAP },
   nickname: {
     includeFontPadding: false,
     fontFamily: FONTS.wantedSans,
