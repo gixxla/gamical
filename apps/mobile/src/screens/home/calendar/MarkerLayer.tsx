@@ -16,7 +16,7 @@ export function MarkerLayer({ week, cellWidth }: Props) {
     <Svg
       style={styles.layer}
       width={cellWidth * week.length}
-      height={LANE_HEIGHT * week[0].lanes.length + MARKER_LAYER_OVERFLOW * 2}
+      height={LANE_HEIGHT * week[0].lanes.length + MARKER_LAYER_OVERFLOW}
     >
       {week.map((day, column) =>
         day.lanes.map((lane, laneIndex) => (
@@ -24,7 +24,7 @@ export function MarkerLayer({ week, cellWidth }: Props) {
             key={`${day.key}-${lane.color}`}
             lane={lane}
             centerX={(column + 0.5) * cellWidth}
-            top={laneIndex * LANE_HEIGHT + MARKER_LAYER_OVERFLOW}
+            top={laneIndex * LANE_HEIGHT}
           />
         )),
       )}
@@ -33,5 +33,5 @@ export function MarkerLayer({ week, cellWidth }: Props) {
 }
 
 const styles = StyleSheet.create({
-  layer: { position: 'absolute', top: -MARKER_LAYER_OVERFLOW },
+  layer: { position: 'absolute', top: 0 },
 });

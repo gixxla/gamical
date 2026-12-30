@@ -10,23 +10,30 @@ interface Deadline {
   items: TimelineItem[];
 }
 
-// 같은 시각에 끝나는 일정을 넘기는 순서(design-rules.md 역 표지 카드)
-function getKindRank({ kind }: TimelineItem) {
-  return ITEM_KIND_ORDER.indexOf(kind);
+// 같은 시각에 끝나거나 시작하는 일정의 순서. 픽업끼리는 캐릭터가 먼저이고, 0이면 데이터에 적힌 공지 순서(design-rules.md 역 표지 카드)
+function compareItems(a: TimelineItem, b: TimelineItem) {
+  return (
+    ITEM_KIND_ORDER.indexOf(a.kind) - ITEM_KIND_ORDER.indexOf(b.kind) ||
+    Number(b.isCharacterPickup) - Number(a.isCharacterPickup)
+  );
 }
 
 function isOngoing({ startTimestamp, endTimestamp }: TimelineItem, now: number) {
   return startTimestamp <= now && (endTimestamp === null || endTimestamp > now);
 }
 
-// 다음 버전 시작이 공지됐어도 endAt이 없으면 "미정"으로 표시하므로 종료일 없음으로 취급
-function getAnnouncedEndTimestamp({ schedule, endTimestamp }: TimelineItem) {
+export function isUpcoming({ startTimestamp }: TimelineItem, now: number) {
+  return startTimestamp > now;
+}
+
+// 다음 버전 시작이 공지됐어도 endAt이 없으면 카운트다운을 표시하지 않으므로 종료일 없음으로 취급
+export function getAnnouncedEndTimestamp({ schedule, endTimestamp }: TimelineItem) {
   return schedule.endAt === null ? null : endTimestamp;
 }
 
 export function findDeadline(timeline: GameTimeline, now: number): Deadline {
   const { gameId } = timeline;
-  const ongoing = timeline.items.filter((item) => isOngoing(item, now)).sort((a, b) => getKindRank(a) - getKindRank(b));
+  const ongoing = timeline.items.filter((item) => isOngoing(item, now)).sort(compareItems);
   const dated = ongoing
     .flatMap((item) => {
       const endTimestamp = getAnnouncedEndTimestamp(item);
@@ -40,6 +47,14 @@ export function findDeadline(timeline: GameTimeline, now: number): Deadline {
   const [{ endTimestamp, item: first }] = dated;
   const items = dated.map(({ item }) => item).filter(({ endDay }) => endDay === first.endDay);
   return { gameId, endDay: first.endDay, endTimestamp, items };
+}
+
+// 시작 칸이 가장 빠른 날의 예정 일정. 진행 중인 일정이 없을 때 카드에 표시(design-rules.md 역 표지 카드)
+export function findNextItems({ items }: GameTimeline, now: number): TimelineItem[] {
+  const upcoming = items
+    .filter((item) => isUpcoming(item, now))
+    .sort((a, b) => a.startTimestamp - b.startTimestamp || compareItems(a, b));
+  return upcoming.filter(({ startDay }) => startDay === upcoming[0].startDay);
 }
 
 // 종료일이 있는 게임 → 종료일 없는 일정만 있는 게임 → 진행 중인 일정이 없는 게임

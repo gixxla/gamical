@@ -43,7 +43,7 @@ export function BandLayer({ week, cellWidth }: Props) {
 }
 
 const styles = StyleSheet.create({
-  lane: { height: LANE_HEIGHT, justifyContent: 'center' },
+  lane: { height: LANE_HEIGHT, justifyContent: 'flex-end' },
   band: { position: 'absolute', height: BAND_HEIGHT },
   roundStart: { borderTopLeftRadius: BAND_HEIGHT / 2, borderBottomLeftRadius: BAND_HEIGHT / 2 },
   roundEnd: { borderTopRightRadius: BAND_HEIGHT / 2, borderBottomRightRadius: BAND_HEIGHT / 2 },

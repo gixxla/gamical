@@ -11,11 +11,17 @@ interface CalendarDate {
   key: string;
 }
 
+interface KstDateTime extends CalendarDate {
+  hours: number;
+  minutes: number;
+}
+
 type HasResetTime = Pick<Game, 'resetTime'>;
 
 const MS_PER_MINUTE = 60 * 1000;
-const MS_PER_DAY = 24 * 60 * MS_PER_MINUTE;
-const KST_OFFSET_MS = 9 * 60 * MS_PER_MINUTE;
+const MS_PER_HOUR = 60 * MS_PER_MINUTE;
+const MS_PER_DAY = 24 * MS_PER_HOUR;
+const KST_OFFSET_MS = 9 * MS_PER_HOUR;
 
 function getResetOffsetMs(resetTime: string) {
   const [hours, minutes] = resetTime.split(':').map(Number);
@@ -62,5 +68,15 @@ export function calendarDayToDate(calendarDay: CalendarDay): CalendarDate {
     day: date.getUTCDate(),
     weekday: date.getUTCDay(),
     key: date.toISOString().slice(0, 10),
+  };
+}
+
+// 달력 칸이 아니라 실제 날짜와 시각. 휴대폰의 시간대와 상관없이 KST(design-rules.md 표시 시간대)
+export function timestampToKstDateTime(timestamp: number): KstDateTime {
+  const msInDay = (timestamp + KST_OFFSET_MS) % MS_PER_DAY;
+  return {
+    ...calendarDayToDate(timestampToCalendarDay(timestamp, '00:00')),
+    hours: Math.floor(msInDay / MS_PER_HOUR),
+    minutes: Math.floor((msInDay % MS_PER_HOUR) / MS_PER_MINUTE),
   };
 }

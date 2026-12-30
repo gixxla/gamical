@@ -4,9 +4,10 @@ import type { ItemKind } from '../../../schedule/gameTimeline';
 import { COLORS } from '../../../theme/colors';
 
 import {
+  BAND_HEIGHT,
   END_MARKER_BORDER,
   END_MARKER_OUTLINE,
-  LANE_HEIGHT,
+  LANE_GAP,
   MULTIPLE_DOT_OFFSET_X,
   MULTIPLE_DOT_OFFSET_Y,
   MULTIPLE_DOT_RADIUS,
@@ -18,7 +19,7 @@ import { Marker } from './Marker';
 import { placeDayMarkers, type PlacedMarker } from './markerRow';
 import { MARKER_HEIGHT, MARKER_SHAPES } from './markerShapes';
 
-const CENTER_Y = LANE_HEIGHT / 2;
+const CENTER_Y = LANE_GAP + BAND_HEIGHT / 2;
 const MARKER_Y = CENTER_Y - MARKER_HEIGHT / 2;
 
 // 흰 도형이 묻히지 않도록 배경이 게임 색으로 차 있지 않은 칸에서는 게임 색 테두리를 두름

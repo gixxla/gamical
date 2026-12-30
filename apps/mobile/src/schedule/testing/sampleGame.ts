@@ -1,6 +1,6 @@
 import { calendarDayToDate, dateToCalendarDay, type CalendarDay } from '../calendarDay';
 import { createGameTimeline } from '../gameTimeline';
-import type { Schedule, ScheduleType } from '../scheduleData';
+import type { PickupTarget, PickupTargetType, Schedule, ScheduleType } from '../scheduleData';
 
 type SampleType = 'version' | 'story' | 'pickup' | 'event' | 'cycle';
 
@@ -18,6 +18,15 @@ const SCHEDULE_TYPES: ScheduleType[] = [
   { id: 'event', kind: 'event', isBand: false },
   { id: 'cycle', kind: 'cycle', isBand: false },
 ];
+
+const PICKUP_TARGET_TYPES: PickupTargetType[] = [
+  { id: 'character', kind: 'character' },
+  { id: 'weapon', kind: 'weapon' },
+  { id: 'outfit', kind: 'outfit' },
+];
+
+// 유형마다 픽업 대상 하나. ID는 유형과 같음
+const PICKUP_TARGETS: PickupTarget[] = PICKUP_TARGET_TYPES.map(({ id }) => ({ id, pickupTargetTypeId: id }));
 
 // 시각은 KST '2026-11-05 13:00' 형식
 function kstToIso(kst: string) {
@@ -48,6 +57,10 @@ export function createSchedule(type: SampleType, start: string, end: string | nu
   };
 }
 
+export function setPickupTarget(item: Schedule, targetId: 'character' | 'weapon' | 'outfit'): Schedule {
+  return { ...item, pickupTargetIds: [targetId] };
+}
+
 export function markEstimated(item: Schedule): Schedule {
   return { ...item, isEstimated: true };
 }
@@ -58,7 +71,13 @@ export function createTimeline(
 ) {
   return createGameTimeline(
     { id: gameId, resetTime },
-    { gameId, scheduleTypes: SCHEDULE_TYPES, schedules },
+    {
+      gameId,
+      scheduleTypes: SCHEDULE_TYPES,
+      pickupTargetTypes: PICKUP_TARGET_TYPES,
+      pickupTargets: PICKUP_TARGETS,
+      schedules,
+    },
     parseDay(today),
   );
 }

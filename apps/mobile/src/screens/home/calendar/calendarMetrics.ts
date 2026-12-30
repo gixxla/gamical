@@ -6,26 +6,25 @@ export const BAND_END_INSET = 4; // 버전 사이 간격 8px의 절반
 
 // 아래는 시안 캡처와 아이콘에서 잰 값. 시안을 보며 조정
 
-// 달 제목. 여백은 임시 값
-export const MONTH_LABEL_FONT_SIZE = 40;
-export const MONTH_LABEL_FONT_WEIGHT = '700';
-export const MONTH_LABEL_PADDING = 12;
-
-// 요일 줄. 간격은 임시 값
+// 요일 줄. 글자는 세로 가운데
+export const WEEKDAY_HEIGHT = 12;
 export const WEEKDAY_FONT_SIZE = 8;
 export const WEEKDAY_FONT_WEIGHT = '700';
-export const WEEKDAY_GAP = 9; // 요일과 첫 주 숫자 사이
+export const WEEKDAY_GAP = 8; // 요일 줄과 첫 주 숫자 사이
 
 // 날짜 숫자
 export const DAY_NUMBER_FONT_SIZE = 14;
 export const DAY_NUMBER_FONT_WEIGHT = '500';
 export const DAY_NUMBER_HEIGHT = 17;
-export const DAY_NUMBER_GAP = 3; // 숫자 칸과 첫 레인 사이
-export const TODAY_PILL_RADIUS = DAY_NUMBER_HEIGHT / 2;
+export const TODAY_PILL_RADIUS = 8;
 
-// 줄 간격
-export const LANE_HEIGHT = 16; // 레인 하나의 높이. 띠 사이 간격 = LANE_HEIGHT - BAND_HEIGHT
-export const WEEK_GAP = 9; // 마지막 레인과 다음 주 숫자 사이
+// 레인. 위쪽 여백과 띠로 이루어져, 숫자 칸과 첫 띠 사이도 띠 사이와 같은 간격
+export const LANE_GAP = 6; // 띠 위의 여백
+export const LANE_HEIGHT = LANE_GAP + BAND_HEIGHT;
+
+// 날짜 칸
+export const DAY_CELL_MIN_HEIGHT = 48; // 날짜 숫자부터 마지막 레인까지. 레인이 없거나 적어도 유지
+export const WEEK_GAP = 12; // 날짜 칸과 다음 주 숫자 사이
 
 // 마커 사이. 모두 테두리를 뺀 도형 기준
 export const END_MARKER_GAP = 4; // 끝 마커끼리
@@ -45,5 +44,5 @@ export const MULTIPLE_DOT_OFFSET_Y = -1.5;
 export const MULTIPLE_DOT_RADIUS = 1.5;
 export const MULTIPLE_DOT_WHITE_RADIUS = 3;
 
-// 점이 첫 레인 위로 나가도 잘리지 않게 두는 여유
-export const MARKER_LAYER_OVERFLOW = 2;
+// 마지막 레인의 마커가 띠 아래로 나가도 잘리지 않게 두는 여유
+export const MARKER_LAYER_OVERFLOW = 5;

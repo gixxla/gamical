@@ -2,7 +2,7 @@
 export const COLORS = {
   accent: '#000000',
   surface: '#FFFFFF',
-  urgent: '#CE615E',
+  urgent: '#D70015',
   black: '#000000',
   white: '#FFFFFF',
   gray: '#808080',
