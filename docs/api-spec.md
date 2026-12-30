@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · API Spec
 
-v0.8 · 2026-12-28 · 작성 gixxla
+v0.9 · 2026-12-30 · 작성 gixxla
 
 ## 인증
 
@@ -38,7 +38,7 @@ v0.8 · 2026-12-28 · 작성 gixxla
 | 엔드포인트                  | 인증 | 설명                                                   | 버전 |
 |-----------------------------|------|--------------------------------------------------------|------|
 | GET `/me`                   | IAM  | profile + games 전부(접근 패턴 1)                      | v0   |
-| PATCH `/me/profile`         | IAM  | 알림 설정(당일·3일 전 켜짐과 시각) 변경               | v0   |
+| PATCH `/me/profile`         | IAM  | 알림 설정(당일·3일 전 켜짐과 시각), 카드에 주기 콘텐츠 표시 변경 | v0   |
 | PUT `/me/games/{gameId}`    | IAM  | 게임 추가 또는 색·별명 변경(없으면 만들고 있으면 바꿈) | v0   |
 | DELETE `/me/games/{gameId}` | IAM  | 게임 삭제                                              | v0   |
 | PUT `/me/games/order`       | IAM  | 우선순위(레인 순서) 한 번에 바꾸기                     | v0   |
@@ -75,6 +75,7 @@ v1 로그인 연결은 Cognito SDK가 처리하므로 별도 엔드포인트가 
 ```json
 { "profile": { "schemaVersion": 1,
                "notify": { "dDay": { "isOn": true, "time": "09:00" }, "d3": { "isOn": false, "time": "09:00" } },
+               "isCycleOnCard": true,
                "updatedAt": "…" },
   "games": [ { "gameId": "hsr", "priority": 1, "color": "#7094C4",
                "nickname": "스타레일", "updatedAt": "…" } ] }
@@ -103,10 +104,11 @@ v1 로그인 연결은 Cognito SDK가 처리하므로 별도 엔드포인트가 
 
 ### PATCH /me/profile
 
-PROFILE 항목이 없으면 새로 만듭니다(첫 저장). GET /me는 PROFILE이 없으면 기본값(당일 켜짐 09:00, 3일 전 꺼짐 09:00)을 돌려줍니다. 보낸 항목만 바꿉니다(예: d3만 보내면 dDay는 그대로).
+PROFILE 항목이 없으면 새로 만듭니다(첫 저장). GET /me는 PROFILE이 없으면 기본값(당일 켜짐 09:00, 3일 전 꺼짐 09:00, 카드에 주기 콘텐츠 표시 켜짐)을 돌려줍니다. 보낸 항목만 바꿉니다(예: d3만 보내면 dDay와 isCycleOnCard는 그대로).
 
 ```json
-{ "notify": { "dDay": { "isOn": true, "time": "HH:MM" }, "d3": { "isOn": false, "time": "HH:MM" } } }
+{ "notify": { "dDay": { "isOn": true, "time": "HH:MM" }, "d3": { "isOn": false, "time": "HH:MM" } },
+  "isCycleOnCard": true }
 ```
 
 ### POST /me/feedback

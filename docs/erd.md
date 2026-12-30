@@ -1,6 +1,6 @@
 # Gamical(게이미컬) · Data Model (ERD)
 
-v0.13 · 2026-12-30 · 작성 gixxla
+v0.14 · 2026-12-30 · 작성 gixxla
 
 ## 개요
 
@@ -317,7 +317,7 @@ gameId는 저장소 JSON에 적지 않습니다. 게임 폴더 이름(`hsr/`)이
 
 | PK | SK | 속성 | 설명 |
 |---|---|---|---|
-| `USER#<id>` | `PROFILE` | schemaVersion, notify, games, createdAt, updatedAt | 사용자 단위 값. schemaVersion은 설정 데이터의 형식 버전(형식이 바뀔 때 변환 판단에 사용).<br>`notify`는 알림 설정 맵: `dDay`(당일)·`d3`(3일 전) 각각 { isOn, time }. 기본값 dDay 켜짐 09:00, d3 꺼짐 09:00.<br>`games`는 게임별 설정 맵: 키 gameId → { priority, color, nickname, updatedAt }. priority=레인 순서. 최대 5개 |
+| `USER#<id>` | `PROFILE` | schemaVersion, notify, isCycleOnCard, games, createdAt, updatedAt | 사용자 단위 값. schemaVersion은 설정 데이터의 형식 버전(형식이 바뀔 때 변환 판단에 사용).<br>`notify`는 알림 설정 맵: `dDay`(당일)·`d3`(3일 전) 각각 { isOn, time }. 기본값 dDay 켜짐 09:00, d3 꺼짐 09:00.<br>`isCycleOnCard`는 역 표지 카드와 게임 전환 팝업에 주기 콘텐츠를 표시할지 여부(모든 게임 공통). 기본값 true.<br>`games`는 게임별 설정 맵: 키 gameId → { priority, color, nickname, updatedAt }. priority=레인 순서. 최대 5개 |
 | `USER#<id>` | `TODO#<todoId>` | (v2에서 정함) | v2에서 추가 |
 
 게임 설정을 PROFILE 한 항목에 묶는 이유는, 항상 함께 읽고 최대 5개로 작으며, 5개 제한·색 중복 금지·순서처럼 목록 전체에 걸린 규칙을 한 항목에서 지킬 수 있기 때문입니다. 개수 제한이 없는 v2 투두는 따로 둡니다.
@@ -333,6 +333,7 @@ gameId는 저장소 JSON에 적지 않습니다. 게임 폴더 이름(`hsr/`)이
 | 3   | 우선순위(순서) 바꾸기            | PROFILE 조건부 쓰기(games 맵의 priority) |
 | 4   | 게임 삭제                        | PROFILE 조건부 쓰기(games 맵에서 제거)   |
 | 5   | 알림 설정 변경                   | UpdateItem SK=PROFILE(notify 맵)         |
-| 6   | v2 투두 목록                     | Query PK=USER#id, SK begins_with TODO#   |
+| 6   | 카드에 주기 콘텐츠 표시 변경     | UpdateItem SK=PROFILE(isCycleOnCard)     |
+| 7   | v2 투두 목록                     | Query PK=USER#id, SK begins_with TODO#   |
 
 v1에서 로그인하면 Cognito가 익명 ID를 계정에 연결해 같은 ID가 유지되므로, PK를 옮기는 작업이 없습니다.
