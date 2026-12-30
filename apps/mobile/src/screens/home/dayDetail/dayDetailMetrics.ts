@@ -30,7 +30,7 @@ export const BADGE_FONT_WEIGHT = '500';
 
 // 일정 한 줄
 export const ROW_HEIGHT = 40;
-export const GAME_GAP = 8; // 게임과 게임 사이(임시 값)
+export const GAME_GAP = 4; // 게임과 게임 사이
 export const RAIL_WIDTH = 24; // 아이콘과 연결선이 놓이는 칸. 아이콘은 가운데
 export const RAIL_LINE_WIDTH = 6;
 export const RAIL_TEXT_GAP = 8; // 아이콘 칸과 일정 이름 사이
