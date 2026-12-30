@@ -1,10 +1,14 @@
 import { StyleSheet, View } from 'react-native';
 
-import { bandFrame, mergeBandStates, type BandSegment } from './bandSegments';
+import { getBandFrame, mergeBandStates, type BandSegment } from './bandSegments';
 import { BAND_HEIGHT, LANE_HEIGHT } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 
-type BandProps = { segment: BandSegment; color: string; cellWidth: number };
+interface BandProps {
+  segment: BandSegment;
+  color: string;
+  cellWidth: number;
+}
 
 function Band({ segment, color, cellWidth }: BandProps) {
   const fill = segment.isFade
@@ -14,7 +18,7 @@ function Band({ segment, color, cellWidth }: BandProps) {
     <View
       style={[
         styles.band,
-        bandFrame(segment, cellWidth),
+        getBandFrame(segment, cellWidth),
         fill,
         segment.hasRoundStart && styles.roundStart,
         segment.hasRoundEnd && styles.roundEnd,
@@ -23,12 +27,15 @@ function Band({ segment, color, cellWidth }: BandProps) {
   );
 }
 
-type Props = { week: DayCell[]; cellWidth: number };
+interface Props {
+  week: DayCell[];
+  cellWidth: number;
+}
 
 export function BandLayer({ week, cellWidth }: Props) {
   return week[0].lanes.map(({ color }, laneIndex) => (
     <View key={color} style={styles.lane}>
-      {mergeBandStates(week.map((day) => day.lanes[laneIndex].band)).map((segment) => (
+      {mergeBandStates(week.map((day) => day.lanes[laneIndex].bandState)).map((segment) => (
         <Band key={segment.firstColumn} segment={segment} color={color} cellWidth={cellWidth} />
       ))}
     </View>

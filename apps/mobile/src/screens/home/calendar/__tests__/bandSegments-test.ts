@@ -1,10 +1,10 @@
-import { bandFrame, mergeBandStates } from '../bandSegments';
+import { getBandFrame, mergeBandStates } from '../bandSegments';
 import type { BandState } from '../calendarTypes';
 
 const CELL_WIDTH = 50;
 
-function framesOf(states: BandState[]) {
-  return mergeBandStates(states).map((segment) => bandFrame(segment, CELL_WIDTH));
+function getFrames(states: BandState[]) {
+  return mergeBandStates(states).map((segment) => getBandFrame(segment, CELL_WIDTH));
 }
 
 describe('띠 합치기(design-rules.md 띠 칸 상태)', () => {
@@ -15,7 +15,7 @@ describe('띠 합치기(design-rules.md 띠 칸 상태)', () => {
   });
 
   it('일~화, 수~토: 끝과 시작 사이 8px 간격(design-rules.md 버전이 바뀔 때)', () => {
-    expect(framesOf(['full', 'full', 'end', 'start', 'full', 'full', 'full'])).toEqual([
+    expect(getFrames(['full', 'full', 'end', 'start', 'full', 'full', 'full'])).toEqual([
       { left: 0, width: 146 },
       { left: 154, width: 196 },
     ]);

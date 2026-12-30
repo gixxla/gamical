@@ -2,15 +2,20 @@ import { memo, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { BandLayer } from './BandLayer';
-import { MONTH_LABEL_FONT_SIZE, MONTH_LABEL_PADDING, WEEK_GAP, DAY_NUMBER_GAP } from './calendarMetrics';
+import { DAY_NUMBER_GAP, MONTH_LABEL_FONT_SIZE, MONTH_LABEL_PADDING, WEEK_GAP } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 import { DayNumber } from './DayNumber';
 import { MarkerLayer } from './MarkerLayer';
-import { createMonthPage, type CalendarData } from './monthPageData';
 import type { Month } from './months';
+import { createMonthWeeks, type CalendarData } from './monthWeeks';
 import { WeekdayRow } from './WeekdayRow';
 
-function Week({ week, cellWidth }: { week: DayCell[]; cellWidth: number }) {
+interface WeekProps {
+  week: DayCell[];
+  cellWidth: number;
+}
+
+function Week({ week, cellWidth }: WeekProps) {
   return (
     <View style={styles.week}>
       <View style={styles.dayNumbers}>
@@ -26,16 +31,18 @@ function Week({ week, cellWidth }: { week: DayCell[]; cellWidth: number }) {
   );
 }
 
-type Props = Month & CalendarData & { width: number };
+interface Props extends Month, CalendarData {
+  width: number;
+}
 
 export const MonthPage = memo(function MonthPage({ year, month, lanes, holidays, today, width }: Props) {
-  const { label, weeks } = useMemo(
-    () => createMonthPage({ year, month, lanes, holidays, today }),
+  const weeks = useMemo(
+    () => createMonthWeeks({ year, month, lanes, holidays, today }),
     [year, month, lanes, holidays, today],
   );
   return (
     <View style={{ width }}>
-      <Text style={styles.monthLabel}>{label}</Text>
+      <Text style={styles.monthLabel}>{month}</Text>
       <WeekdayRow />
       {weeks.map((week) => (
         <Week key={week[0].key} week={week} cellWidth={width / week.length} />

@@ -1,6 +1,6 @@
 import { GAME_COLORS, MAX_GAMES_PER_USER, NICKNAME_MAX_LENGTH, NICKNAME_MIN_LENGTH } from '@gamical/shared';
 
-function contrastWithWhite(hex: string) {
+function getContrastWithWhite(hex: string) {
   const [r, g, b] = [1, 3, 5].map((start) => {
     const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
@@ -14,7 +14,7 @@ describe('게임 색 견본(design-rules.md 게임 색 견본)', () => {
   });
 
   it.each(GAME_COLORS)('$name: 흰색 대비 2.0:1 이상(design-rules.md 색)', ({ value }) => {
-    expect(contrastWithWhite(value)).toBeGreaterThanOrEqual(2);
+    expect(getContrastWithWhite(value)).toBeGreaterThanOrEqual(2);
   });
 });
 
