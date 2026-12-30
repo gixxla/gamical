@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: WEEKDAY_HEIGHT,
     marginBottom: WEEKDAY_GAP,
-    WEEKDAY_HEIGHT,
   },
   weekday: {
     flex: 1,
