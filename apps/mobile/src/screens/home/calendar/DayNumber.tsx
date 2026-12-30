@@ -33,7 +33,8 @@ export const DayNumber = memo(function DayNumber({ day, isSelected, onPress }: P
       accessibilityState={{ selected: isSelected }}
       onPress={() => onPress(day)}
     >
-      <View style={[styles.pill, day.isToday && styles.today, isSelected && styles.selected]}>
+      {/* 안드로이드는 배경 없는 View를 생략했다가 배경색이 생길 때 모서리 값 없이 새로 만듦. collapsable로 생략을 막음(react-native#52415) */}
+      <View collapsable={false} style={[styles.pill, day.isToday && styles.today, isSelected && styles.selected]}>
         <AppText style={[styles.number, { color: getTextColor(day, isSelected) }]}>{day.day}</AppText>
       </View>
     </Pressable>

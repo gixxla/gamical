@@ -21,7 +21,7 @@ export const SECTION_LINE_HEIGHT = 1;
 export const SECTION_ROWS_GAP = 8; // 섹션 제목과 첫 일정 사이
 
 // 개수 배지
-export const BADGE_PADDING_HORIZONTAL = 5;
+export const BADGE_PADDING_HORIZONTAL = 6;
 export const BADGE_PADDING_VERTICAL = 4;
 export const BADGE_NUMBER_HEIGHT = 7; // 글꼴의 위아래 빈 공간을 뺀 숫자의 키
 export const BADGE_LINE_HEIGHT = 13; // 글꼴의 빈 공간까지 포함한 높이. 배지 높이와의 차이가 짝수여야 숫자가 정가운데에 옴
