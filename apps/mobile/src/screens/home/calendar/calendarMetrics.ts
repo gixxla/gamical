@@ -29,7 +29,7 @@ export const END_MARKER_GAP = 4; // 끝 마커끼리
 export const START_MARKER_GAP = 3; // 시작 마커끼리
 export const END_TO_START_GAP = 6; // 끝 마커 묶음과 시작 마커 묶음 사이
 
-// 띠가 없는 날의 시작 마커. 도형 바깥으로 게임 색 테두리(ic-*-outline-start). 확정 전 임시 모양
+// 띠가 없는 날의 시작 마커. 도형 바깥으로 게임 색 테두리(끝 마커와 같은 두께)
 export const START_MARKER_BORDER = 1.5;
 
 // 끝 마커. 도형 바깥으로 흰 바탕 2.5 + 게임 색 테두리 1.5
