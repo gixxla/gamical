@@ -1,17 +1,16 @@
 import { calendarDateOf, gameDayOf, type GameDay } from '../../../schedule/gameDay';
-import type { GameTimeline } from '../../../schedule/gameTimeline';
 import type { Holiday } from '../../../schedule/scheduleData';
 import type { DayCell, MonthPageData } from './calendarTypes';
 import { createLaneCell } from './laneCell';
+import type { Lane } from './lanes';
+import { monthKey, type Month } from './months';
+import { isWeekend } from './weekdays';
 
 const DAYS_PER_WEEK = 7;
-const SUNDAY = 0;
-const SATURDAY = 6;
 
-// 배열 순서가 레인 순서(사용자가 정한 게임 우선순위)
-export type Lane = { timeline: GameTimeline; color: string };
+export type CalendarData = { lanes: Lane[]; holidays: Holiday[]; today: GameDay };
 
-type MonthInput = { year: number; month: number; lanes: Lane[]; holidays: Holiday[] };
+type MonthInput = CalendarData & Month;
 
 // 그 달의 날짜가 있는 주의 일요일들(design-rules.md 달력: 달마다 4~6주)
 function findWeekStarts(year: number, month: number): GameDay[] {
@@ -24,22 +23,24 @@ function findWeekStarts(year: number, month: number): GameDay[] {
   return weekStarts;
 }
 
-function createDayCell(gameDay: GameDay, month: number, lanes: Lane[], holidayKeys: Set<string>): DayCell {
+function createDayCell(gameDay: GameDay, { month, lanes, today }: MonthInput, holidayKeys: Set<string>): DayCell {
   const date = calendarDateOf(gameDay);
-  const isWeekend = date.weekday === SUNDAY || date.weekday === SATURDAY;
+  const isOutside = date.month !== month;
   return {
     key: date.key,
     day: date.day,
-    isOutside: date.month !== month,
-    isOffday: isWeekend || holidayKeys.has(date.key),
+    isOutside,
+    isOffday: isWeekend(date.weekday) || holidayKeys.has(date.key),
+    isToday: gameDay === today && !isOutside,
     lanes: lanes.map(({ timeline, color }) => createLaneCell(timeline, color, gameDay)),
   };
 }
 
-export function createMonthPage({ year, month, lanes, holidays }: MonthInput): MonthPageData {
-  const holidayKeys = new Set(holidays.map(({ date }) => date));
+export function createMonthPage(input: MonthInput): MonthPageData {
+  const { year, month } = input;
+  const holidayKeys = new Set(input.holidays.map(({ date }) => date));
   const weeks = findWeekStarts(year, month).map((weekStart) =>
-    Array.from({ length: DAYS_PER_WEEK }, (_, offset) => createDayCell(weekStart + offset, month, lanes, holidayKeys)),
+    Array.from({ length: DAYS_PER_WEEK }, (_, offset) => createDayCell(weekStart + offset, input, holidayKeys)),
   );
-  return { key: `${year}-${String(month).padStart(2, '0')}`, label: String(month), weeks };
+  return { key: monthKey(input), label: String(month), weeks };
 }

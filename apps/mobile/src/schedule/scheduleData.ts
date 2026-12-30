@@ -18,3 +18,5 @@ export type Schedule = {
 export type GameBundle = { gameId: string; scheduleTypes: ScheduleType[]; schedules: Schedule[] };
 
 export type Holiday = { date: string };
+
+export type ScheduleData = { games: Game[]; bundles: GameBundle[]; holidays: Holiday[] };

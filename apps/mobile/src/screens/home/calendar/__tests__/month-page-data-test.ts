@@ -1,5 +1,6 @@
-import { schedule, timelineOf } from '../../../../schedule/testing/sampleGame';
-import { createMonthPage, type Lane } from '../monthPageData';
+import { dayOf, schedule, timelineOf } from '../../../../schedule/testing/sampleGame';
+import type { Lane } from '../lanes';
+import { createMonthPage } from '../monthPageData';
 
 const lanes: Lane[] = [
   { timeline: timelineOf([schedule('version', '2026-11-05 12:00', '2026-12-17 07:00')]), color: '#7094C4' },
@@ -10,7 +11,8 @@ const lanes: Lane[] = [
   },
 ];
 
-const pageOf = (year: number, month: number) => createMonthPage({ year, month, lanes, holidays: [] });
+const pageOf = (year: number, month: number) =>
+  createMonthPage({ year, month, lanes, holidays: [], today: dayOf('2026-11-15') });
 
 describe('한 달의 주(design-rules.md 달력: 그 달의 날짜가 있는 주만)', () => {
   it.each([
@@ -33,9 +35,27 @@ describe('한 달의 주(design-rules.md 달력: 그 달의 날짜가 있는 주
 });
 
 it('휴일은 주말과 공휴일(design-rules.md 달력)', () => {
-  const page = createMonthPage({ year: 2026, month: 12, lanes, holidays: [{ date: '2026-12-25' }] });
+  const holidays = [{ date: '2026-12-25' }];
+  const page = createMonthPage({ year: 2026, month: 12, lanes, holidays, today: dayOf('2026-11-15') });
   const christmasWeek = page.weeks[3];
   expect(christmasWeek.map(({ isOffday }) => isOffday)).toEqual([true, false, false, false, false, true, true]);
+});
+
+describe('오늘(design-rules.md 달력)', () => {
+  const todayKeys = (month: number, today: string) =>
+    createMonthPage({ year: 2026, month, lanes, holidays: [], today: dayOf(today) })
+      .weeks.flat()
+      .filter(({ isToday }) => isToday)
+      .map(({ key }) => key);
+
+  it('오늘 칸은 하나', () => {
+    expect(todayKeys(11, '2026-11-15')).toEqual(['2026-11-15']);
+  });
+
+  it('다른 달 칸으로 보이는 날에는 오늘 표시 없음', () => {
+    expect(todayKeys(11, '2026-12-01')).toEqual([]);
+    expect(todayKeys(12, '2026-12-01')).toEqual(['2026-12-01']);
+  });
 });
 
 describe('레인(design-rules.md 레인)', () => {

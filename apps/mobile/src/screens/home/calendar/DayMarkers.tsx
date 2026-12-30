@@ -9,8 +9,9 @@ import {
   MULTIPLE_DOT_OFFSET_Y,
   MULTIPLE_DOT_RADIUS,
   MULTIPLE_DOT_WHITE_RADIUS,
+  START_MARKER_BORDER,
 } from './calendarMetrics';
-import type { LaneCell, MarkerKind } from './calendarTypes';
+import type { BandState, LaneCell, MarkerKind } from './calendarTypes';
 import { Marker } from './Marker';
 import { placeDayMarkers, type PlacedMarker } from './markerRow';
 import { MARKER_HEIGHT, MARKER_SHAPES } from './markerShapes';
@@ -55,6 +56,20 @@ function EndMarkers({ markers, color, multipleEnds }: EndMarkersProps) {
   );
 }
 
+// 흰 도형이 묻히지 않도록 배경이 게임 색으로 차 있지 않은 칸에서는 게임 색 테두리를 두름
+const needsBorder = (band: BandState) => band === 'none' || band === 'fade-end';
+
+type StartMarkersProps = { markers: PlacedMarker[]; color: string; band: BandState };
+
+function StartMarkers({ markers, color, band }: StartMarkersProps) {
+  return (
+    <>
+      {needsBorder(band) && <MarkerRow markers={markers} color={color} outline={START_MARKER_BORDER} />}
+      <MarkerRow markers={markers} color={colors.surface} />
+    </>
+  );
+}
+
 type Props = { lane: LaneCell; centerX: number; top: number };
 
 export function DayMarkers({ lane, centerX, top }: Props) {
@@ -64,7 +79,7 @@ export function DayMarkers({ lane, centerX, top }: Props) {
   return (
     <G transform={`translate(${centerX - width / 2} ${top})`}>
       <EndMarkers markers={ends} color={lane.color} multipleEnds={lane.multipleEnds} />
-      <MarkerRow markers={starts} color={colors.surface} />
+      <StartMarkers markers={starts} color={lane.color} band={lane.band} />
     </G>
   );
 }

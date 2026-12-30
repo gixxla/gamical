@@ -24,10 +24,19 @@ export function endGameDay(time: number, resetTime: string): GameDay {
   return startGameDay(time - MS_PER_MINUTE, resetTime);
 }
 
+type GameReset = Pick<Game, 'resetTime'>;
+
+const latestResetTime = (games: GameReset[]) =>
+  games.map(({ resetTime }) => resetTime).reduce((a, b) => (a > b ? a : b), '00:00');
+
 // '오늘'은 모든 게임 중 가장 늦은 리셋 시각에 바뀜(design-rules.md 달력)
-export function todayGameDay(now: number, games: Pick<Game, 'resetTime'>[]): GameDay {
-  const latestReset = games.map(({ resetTime }) => resetTime).reduce((a, b) => (a > b ? a : b), '00:00');
-  return startGameDay(now, latestReset);
+export function todayGameDay(now: number, games: GameReset[]): GameDay {
+  return startGameDay(now, latestResetTime(games));
+}
+
+// '오늘'이 다음 날로 바뀌는 시각
+export function nextTodayTime(now: number, games: GameReset[]): number {
+  return (todayGameDay(now, games) + 1) * MS_PER_DAY - KST_OFFSET_MS + resetOffset(latestResetTime(games));
 }
 
 // month는 1~12. 범위를 넘으면 앞뒤 해로 넘어감(13월 = 다음 해 1월)

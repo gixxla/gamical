@@ -10,10 +10,15 @@ export const BAND_END_INSET = 4; // 버전 사이 간격 8px의 절반
 export const MONTH_LABEL_FONT_SIZE = 24;
 export const MONTH_LABEL_PADDING = 12;
 
+// 요일 줄(임시 값)
+export const WEEKDAY_FONT_SIZE = 8;
+export const WEEKDAY_GAP = 9; // 요일과 첫 주 숫자 사이
+
 // 날짜 숫자
 export const DAY_NUMBER_FONT_SIZE = 14;
 export const DAY_NUMBER_HEIGHT = 17;
 export const DAY_NUMBER_GAP = 3; // 숫자 칸과 첫 레인 사이
+export const TODAY_PILL_RADIUS = DAY_NUMBER_HEIGHT / 2;
 
 // 줄 간격
 export const LANE_HEIGHT = 16; // 레인 하나의 높이. 띠 사이 간격 = LANE_HEIGHT - BAND_HEIGHT
@@ -23,6 +28,9 @@ export const WEEK_GAP = 9; // 마지막 레인과 다음 주 숫자 사이
 export const END_MARKER_GAP = 4; // 끝 마커끼리
 export const START_MARKER_GAP = 3; // 시작 마커끼리
 export const END_TO_START_GAP = 6; // 끝 마커 묶음과 시작 마커 묶음 사이
+
+// 띠가 없는 날의 시작 마커. 도형 바깥으로 게임 색 테두리(ic-*-outline-start). 확정 전 임시 모양
+export const START_MARKER_BORDER = 1.5;
 
 // 끝 마커. 도형 바깥으로 흰 바탕 2.5 + 게임 색 테두리 1.5
 export const END_MARKER_OUTLINE = 4;
