@@ -11,6 +11,7 @@ import {
   BADGE_FONT_WEIGHT,
   BADGE_LINE_HEIGHT,
   BADGE_NUMBER_HEIGHT,
+  BADGE_ONE_TRIM,
   BADGE_PADDING_HORIZONTAL,
   BADGE_PADDING_VERTICAL,
   GAME_GAP,
@@ -81,7 +82,7 @@ export function DetailSection({ title, groups, variant }: Props) {
         <AppText style={styles.title}>{title}</AppText>
         <View style={styles.line} />
         <View style={styles.badge}>
-          <AppText style={styles.count}>{itemCount}</AppText>
+          <AppText style={[styles.count, itemCount % 10 === 1 && styles.countEndingInOne]}>{itemCount}</AppText>
         </View>
       </Pressable>
       {isOpen && (
@@ -131,5 +132,6 @@ const styles = StyleSheet.create({
     lineHeight: BADGE_LINE_HEIGHT,
     color: COLORS.white,
   },
+  countEndingInOne: { marginRight: -BADGE_ONE_TRIM },
   games: { gap: GAME_GAP },
 });

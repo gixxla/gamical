@@ -25,6 +25,7 @@ export const BADGE_PADDING_HORIZONTAL = 6;
 export const BADGE_PADDING_VERTICAL = 4;
 export const BADGE_NUMBER_HEIGHT = 7; // 글꼴의 위아래 빈 공간을 뺀 숫자의 키
 export const BADGE_LINE_HEIGHT = 13; // 글꼴의 빈 공간까지 포함한 높이. 배지 높이와의 차이가 짝수여야 숫자가 정가운데에 옴
+export const BADGE_ONE_TRIM = 0.5; // Rubik의 숫자 1은 글자 오른쪽의 빈 공간이 왼쪽보다 0.5 넓어, 1로 끝나면 그만큼 빼야 가운데에 옴
 export const BADGE_FONT_SIZE = 10;
 export const BADGE_FONT_WEIGHT = '500';
 
