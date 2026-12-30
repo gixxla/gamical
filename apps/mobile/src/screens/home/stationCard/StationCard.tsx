@@ -37,11 +37,6 @@ export function StationCard({ lanes, today }: Props) {
     setIsSwitcherOpen(true);
   }
 
-  function handleSelect(gameId: string) {
-    setSelectedGameId(gameId);
-    closeSwitcher();
-  }
-
   if (card === undefined) {
     return (
       <View style={styles.container}>
@@ -86,7 +81,7 @@ export function StationCard({ lanes, today }: Props) {
           cardTop={cardTop}
           today={today}
           now={now}
-          onSelect={handleSelect}
+          onSelect={setSelectedGameId}
           onClose={closeSwitcher}
         />
       )}

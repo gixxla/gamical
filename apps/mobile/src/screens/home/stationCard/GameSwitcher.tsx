@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect } from 'react';
+import { Animated, BackHandler, Pressable, StyleSheet, useAnimatedValue, View } from 'react-native';
 
 import { AppText } from '../../../components/AppText';
 import type { CalendarDay } from '../../../schedule/calendarDay';
@@ -17,6 +17,7 @@ import {
   PILL_HEIGHT,
   SUBTITLE_FONT_WEIGHT,
   SWITCHER_COUNTDOWN_FONT_SIZE,
+  SWITCHER_FADE_MS,
   SWITCHER_GAP,
   SWITCHER_NICKNAME_FONT_SIZE,
   SWITCHER_PADDING,
@@ -77,20 +78,39 @@ interface Props {
 }
 
 export function GameSwitcher({ cards, selectedGameId, cardTop, today, now, onSelect, onClose }: Props) {
+  const opacity = useAnimatedValue(0);
+
+  useEffect(() => {
+    Animated.timing(opacity, { toValue: 1, duration: SWITCHER_FADE_MS, useNativeDriver: true }).start();
+  }, [opacity]);
+
+  // 다 사라진 뒤에 화면에서 제거
+  const fadeOut = useCallback(() => {
+    Animated.timing(opacity, { toValue: 0, duration: SWITCHER_FADE_MS, useNativeDriver: true }).start(onClose);
+  }, [opacity, onClose]);
+
   // 안드로이드의 뒤로 버튼으로도 닫기
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
+      fadeOut();
       return true;
     });
     return () => subscription.remove();
-  }, [onClose]);
+  }, [fadeOut]);
+
+  function handleSelect(gameId: string) {
+    onSelect(gameId);
+    fadeOut();
+  }
 
   return (
     // Modal은 안드로이드에서 상태 표시줄 높이만큼 위치가 어긋날 수 있어, 카드와 같은 화면 안에 겹쳐 그림
     <View style={styles.overlay} accessibilityViewIsModal>
-      <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="닫기" onPress={onClose} />
-      <View style={[styles.popup, { top: cardTop + PILL_BOTTOM + SWITCHER_GAP }]}>
+      <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="닫기" onPress={fadeOut} />
+      <Animated.View
+        needsOffscreenAlphaCompositing // 안드로이드에서 겹친 부분이 비치지 않게 팝업 전체를 한 장으로 흐리게 함
+        style={[styles.popup, { top: cardTop + PILL_BOTTOM + SWITCHER_GAP, opacity }]}
+      >
         {cards.map((card) => (
           <GameRow
             key={card.gameId}
@@ -98,10 +118,10 @@ export function GameSwitcher({ cards, selectedGameId, cardTop, today, now, onSel
             isSelected={card.gameId === selectedGameId}
             today={today}
             now={now}
-            onPress={() => onSelect(card.gameId)}
+            onPress={() => handleSelect(card.gameId)}
           />
         ))}
-      </View>
+      </Animated.View>
     </View>
   );
 }

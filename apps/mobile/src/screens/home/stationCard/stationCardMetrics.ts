@@ -48,6 +48,7 @@ export const SWITCHER_GAP = 6; // 게임 이름 알약과 팝업 사이(임시 �
 export const SWITCHER_PADDING = 8;
 export const SWITCHER_RADIUS = 16;
 export const SWITCHER_SHADOW = '0 2px 16px rgba(0, 0, 0, 0.2)'; // 임시 값
+export const SWITCHER_FADE_MS = 200; // 나타나고 사라지는 시간(밀리초, 임시 값)
 export const SWITCHER_ROW_HEIGHT = 36;
 export const SWITCHER_ROW_PADDING = 12;
 export const SWITCHER_ROW_RADIUS = 8;
