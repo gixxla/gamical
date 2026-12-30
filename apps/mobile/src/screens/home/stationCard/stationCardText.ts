@@ -30,11 +30,11 @@ export function formatSubtitle(item: TimelineItem, now: number) {
 
 function formatGroupDay(item: TimelineItem, now: number) {
   if (isUpcoming(item, now)) return `${formatDay(item.startDay)} 시작`;
-  if (getAnnouncedEndTimestamp(item) === null || item.endDay === null) return '다음 업데이트 전';
-  return formatDay(item.endDay);
+  if (getAnnouncedEndTimestamp(item) === null || item.endDay === null) return '다음 업데이트 전 종료';
+  return `${formatDay(item.endDay)} 종료`;
 }
 
-// 게임 전환 팝업의 "11/5 · 5개". 날짜는 달력 칸 기준이고 묶음 안에서 모두 같음
+// 게임 전환 팝업의 "11/5 종료 · 5개". 날짜는 달력 칸 기준이고 묶음 안에서 모두 같음
 export function formatGroupSummary(items: TimelineItem[], now: number) {
   if (items.length === 0) return '예정된 일정 없음';
   return `${formatGroupDay(items[0], now)} · ${items.length}개`;
