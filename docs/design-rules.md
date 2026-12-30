@@ -402,7 +402,7 @@ v0.12 · 2026-12-30 · 작성 gixxla
 | accent                              | 선택·강조(검정)                                 |
 | surface                             | 배경·카드                                       |
 | text-\*                             | 본문·보조 텍스트                                |
-| urgent                              | 급한 카운트다운. 팔레트 레드와 같은 값(#CE615E) |
+| urgent                              | 급한 카운트다운(#D70015). 게임 색 레드와 구분 |
 | band/…                              | 게임별 색(모드로 관리)                          |
 | text/day-weekday · offday · outside | 날짜 숫자 색(평일 grays/black, 휴일 grays/gray-2, 다른 달 grays/gray-4) |
 
