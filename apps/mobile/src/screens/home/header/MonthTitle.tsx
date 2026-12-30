@@ -8,6 +8,7 @@ import {
   MONTH_TITLE_FONT_SIZE,
   MONTH_TITLE_FONT_WEIGHT,
   MONTH_TITLE_HEIGHT,
+  MONTH_TITLE_LINE_HEIGHT,
 } from './headerMetrics';
 
 interface Props {
@@ -23,11 +24,13 @@ export function MonthTitle({ month }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { height: MONTH_TITLE_HEIGHT, justifyContent: 'center', paddingHorizontal: HEADER_PADDING_HORIZONTAL },
+  container: { paddingHorizontal: HEADER_PADDING_HORIZONTAL },
   title: {
     includeFontPadding: false,
     fontFamily: FONTS.rubik,
     fontSize: MONTH_TITLE_FONT_SIZE,
     fontWeight: MONTH_TITLE_FONT_WEIGHT,
+    lineHeight: MONTH_TITLE_LINE_HEIGHT,
+    marginVertical: (MONTH_TITLE_HEIGHT - MONTH_TITLE_LINE_HEIGHT) / 2, // 글자 칸은 그대로 두고 빈 공간만 앞뒤 간격과 겹침
   },
 });
