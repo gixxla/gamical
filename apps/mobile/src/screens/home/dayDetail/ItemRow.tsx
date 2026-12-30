@@ -6,9 +6,9 @@ import { COLORS } from '../../../theme/colors';
 import { FONTS } from '../../../theme/fonts';
 
 import {
-  LINE_GAP,
   NAME_FONT_SIZE,
   NAME_FONT_WEIGHT,
+  NAME_SUBTITLE_GAP,
   RAIL_TEXT_GAP,
   RAIL_WIDTH,
   ROW_HEIGHT,
@@ -17,6 +17,7 @@ import {
   TEXT_TIME_GAP,
   TIME_FONT_SIZE,
   TIME_FONT_WEIGHT,
+  TIME_LABEL_GAP,
   TIME_WITH_DATE_FONT_WEIGHT,
 } from './dayDetailMetrics';
 import { RailIcon, type RailIconVariant } from './RailIcon';
@@ -64,8 +65,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  texts: { flex: 1, gap: LINE_GAP },
-  timeColumn: { marginLeft: TEXT_TIME_GAP, alignItems: 'flex-end', gap: LINE_GAP },
+  texts: { flex: 1, gap: NAME_SUBTITLE_GAP },
+  timeColumn: { marginLeft: TEXT_TIME_GAP, alignItems: 'flex-end', gap: TIME_LABEL_GAP },
   name: {
     includeFontPadding: false,
     fontFamily: FONTS.wantedSans,

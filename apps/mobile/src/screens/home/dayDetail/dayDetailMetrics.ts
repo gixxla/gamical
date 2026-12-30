@@ -21,11 +21,11 @@ export const SECTION_LINE_HEIGHT = 1;
 export const SECTION_ROWS_GAP = 8; // 섹션 제목과 첫 일정 사이
 
 // 개수 배지
-export const BADGE_MIN_WIDTH = 17;
-export const BADGE_HEIGHT = 15;
-export const BADGE_PADDING = 4; // 두 자리 수일 때 숫자와 배지 양 끝 사이
+export const BADGE_PADDING_HORIZONTAL = 5;
+export const BADGE_PADDING_VERTICAL = 4;
+export const BADGE_NUMBER_HEIGHT = 7; // 글꼴의 위아래 빈 공간을 뺀 숫자의 키
 export const BADGE_FONT_SIZE = 10;
-export const BADGE_FONT_WEIGHT = '600';
+export const BADGE_FONT_WEIGHT = '500';
 
 // 일정 한 줄
 export const ROW_HEIGHT = 40;
@@ -33,8 +33,9 @@ export const GAME_GAP = 8; // 게임과 게임 사이(임시 값)
 export const RAIL_WIDTH = 24; // 아이콘과 연결선이 놓이는 칸. 아이콘은 가운데
 export const RAIL_LINE_WIDTH = 6;
 export const RAIL_TEXT_GAP = 8; // 아이콘 칸과 일정 이름 사이
-export const TEXT_TIME_GAP = 8; // 일정 이름과 시각 사이(임시 값)
-export const LINE_GAP = 2; // 이름과 부제 사이, 시각과 종료·시작 사이
+export const TEXT_TIME_GAP = 16; // 일정 이름·부제와 시각 사이
+export const NAME_SUBTITLE_GAP = 2;
+export const TIME_LABEL_GAP = 1; // 시각과 종료·시작 사이
 export const NAME_FONT_SIZE = 12;
 export const NAME_FONT_WEIGHT = '600';
 export const SUBTITLE_FONT_SIZE = 10;

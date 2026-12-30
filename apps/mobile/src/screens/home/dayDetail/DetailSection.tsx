@@ -9,9 +9,9 @@ import { FONTS } from '../../../theme/fonts';
 import {
   BADGE_FONT_SIZE,
   BADGE_FONT_WEIGHT,
-  BADGE_HEIGHT,
-  BADGE_MIN_WIDTH,
-  BADGE_PADDING,
+  BADGE_NUMBER_HEIGHT,
+  BADGE_PADDING_HORIZONTAL,
+  BADGE_PADDING_VERTICAL,
   GAME_GAP,
   RAIL_LINE_WIDTH,
   RAIL_WIDTH,
@@ -100,6 +100,8 @@ export function DetailSection({ title, groups, variant }: Props) {
   );
 }
 
+const BADGE_HEIGHT = BADGE_NUMBER_HEIGHT + BADGE_PADDING_VERTICAL * 2;
+
 const styles = StyleSheet.create({
   section: { gap: SECTION_ROWS_GAP },
   header: {
@@ -118,9 +120,9 @@ const styles = StyleSheet.create({
   },
   line: { flex: 1, height: SECTION_LINE_HEIGHT, backgroundColor: COLORS.gray },
   badge: {
-    minWidth: BADGE_MIN_WIDTH,
+    minWidth: BADGE_HEIGHT, // 숫자 1처럼 좁아도 세로로 긴 모양이 되지 않게 함
     height: BADGE_HEIGHT,
-    paddingHorizontal: BADGE_PADDING,
+    paddingHorizontal: BADGE_PADDING_HORIZONTAL,
     borderRadius: BADGE_HEIGHT / 2,
     backgroundColor: COLORS.gray,
     alignItems: 'center',
