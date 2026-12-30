@@ -1,5 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { AppText } from '../../../components/AppText';
 import { COLORS } from '../../../theme/colors';
 import { FONTS } from '../../../theme/fonts';
 
@@ -20,13 +21,12 @@ interface Props {
 export function DayNumber({ day }: Props) {
   return (
     <View style={[styles.cell, day.isToday && styles.today]}>
-      <Text style={[styles.number, { color: getTextColor(day) }]}>{day.day}</Text>
+      <AppText style={[styles.number, { color: getTextColor(day) }]}>{day.day}</AppText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // 휴대폰의 글자 크기 설정이 달라도 숫자가 가운데에 오도록, lineHeight 대신 칸에서 가운데 정렬
   cell: { flex: 1, height: DAY_NUMBER_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   number: {
     includeFontPadding: false, // 안드로이드가 글자 위아래에 넣는 여백이 달라 숫자가 치우침

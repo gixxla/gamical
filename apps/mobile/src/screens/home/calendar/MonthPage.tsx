@@ -1,6 +1,7 @@
 import { memo, useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { AppText } from '../../../components/AppText';
 import { FONTS } from '../../../theme/fonts';
 
 import { BandLayer } from './BandLayer';
@@ -50,7 +51,7 @@ export const MonthPage = memo(function MonthPage({ year, month, lanes, holidays,
   );
   return (
     <View style={{ width }}>
-      <Text style={styles.monthLabel}>{month}</Text>
+      <AppText style={styles.monthLabel}>{month}</AppText>
       <WeekdayRow />
       {weeks.map((week) => (
         <Week key={week[0].key} week={week} cellWidth={width / week.length} />

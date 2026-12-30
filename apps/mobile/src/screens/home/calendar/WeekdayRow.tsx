@@ -1,5 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { AppText } from '../../../components/AppText';
 import { COLORS } from '../../../theme/colors';
 import { FONTS } from '../../../theme/fonts';
 
@@ -10,9 +11,9 @@ export function WeekdayRow() {
   return (
     <View style={styles.row}>
       {WEEKDAY_LABELS.map((label, weekday) => (
-        <Text key={weekday} style={[styles.weekday, isWeekend(weekday) && styles.weekend]}>
+        <AppText key={weekday} style={[styles.weekday, isWeekend(weekday) && styles.weekend]}>
           {label}
-        </Text>
+        </AppText>
       ))}
     </View>
   );
