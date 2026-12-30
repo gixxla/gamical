@@ -1,20 +1,26 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { ScheduleData } from '../../schedule/scheduleData';
+import { useToday } from '../../schedule/useToday';
 import { colors } from '../../theme/colors';
+import { Calendar } from './calendar/Calendar';
+import { createLanes, type GameSetting } from './calendar/lanes';
 
-export function HomeScreen() {
+type Props = { data: ScheduleData; gameSettings: GameSetting[] };
+
+export function HomeScreen({ data, gameSettings }: Props) {
+  const today = useToday(data.games);
+  const lanes = useMemo(() => createLanes(data, gameSettings, today), [data, gameSettings, today]);
+
   return (
-    <View style={styles.container}>
-      <Text>Gamical</Text>
-    </View>
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <Calendar lanes={lanes} holidays={data.holidays} today={today} />
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-  },
+  container: { flex: 1, backgroundColor: colors.surface },
 });

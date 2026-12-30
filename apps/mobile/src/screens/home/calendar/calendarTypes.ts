@@ -16,6 +16,7 @@ export type DayCell = {
   day: number;
   isOutside: boolean;
   isOffday: boolean;
+  isToday: boolean;
   lanes: LaneCell[];
 };
 

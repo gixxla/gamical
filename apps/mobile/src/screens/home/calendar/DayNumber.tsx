@@ -1,10 +1,9 @@
 import { StyleSheet, Text } from 'react-native';
 
 import { colors } from '../../../theme/colors';
-import { DAY_NUMBER_FONT_SIZE, DAY_NUMBER_HEIGHT } from './calendarMetrics';
+import { DAY_NUMBER_FONT_SIZE, DAY_NUMBER_HEIGHT, TODAY_PILL_RADIUS } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 
-// outside는 정해지기 전까지 쓰는 임시 색
 const TEXT_COLOR = { weekday: colors.black, offday: colors.gray2, outside: colors.gray4 };
 
 function textColor(day: DayCell) {
@@ -13,7 +12,7 @@ function textColor(day: DayCell) {
 }
 
 export function DayNumber({ day }: { day: DayCell }) {
-  return <Text style={[styles.number, { color: textColor(day) }]}>{day.day}</Text>;
+  return <Text style={[styles.number, { color: textColor(day) }, day.isToday && styles.today]}>{day.day}</Text>;
 }
 
 const styles = StyleSheet.create({
@@ -24,4 +23,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: DAY_NUMBER_FONT_SIZE,
   },
+  today: { backgroundColor: colors.gray4, borderRadius: TODAY_PILL_RADIUS, overflow: 'hidden' },
 });

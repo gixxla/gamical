@@ -1,4 +1,4 @@
-import { calendarDateOf, endGameDay, gameDayOf, startGameDay, todayGameDay } from '../gameDay';
+import { calendarDateOf, endGameDay, gameDayOf, nextTodayTime, startGameDay, todayGameDay } from '../gameDay';
 import { dateOf, timeOf } from '../testing/sampleGame';
 
 const startDate = (kst: string, reset = '05:00') => dateOf(startGameDay(timeOf(kst), reset));
@@ -36,6 +36,11 @@ describe('오늘(design-rules.md 달력: 가장 늦은 리셋 시각에 전환)'
     expect(dateOf(todayGameDay(timeOf('2026-11-05 00:00'), games))).toBe('2026-11-04');
     expect(dateOf(todayGameDay(timeOf('2026-11-05 04:30'), games))).toBe('2026-11-04');
     expect(dateOf(todayGameDay(timeOf('2026-11-05 05:00'), games))).toBe('2026-11-05');
+  });
+
+  it('다음 전환은 05:00', () => {
+    expect(nextTodayTime(timeOf('2026-11-05 04:59'), games)).toBe(timeOf('2026-11-05 05:00'));
+    expect(nextTodayTime(timeOf('2026-11-05 05:00'), games)).toBe(timeOf('2026-11-06 05:00'));
   });
 });
 
