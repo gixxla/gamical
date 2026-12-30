@@ -1,17 +1,19 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { AppText } from '../../../components/AppText';
 import { COLORS } from '../../../theme/colors';
+import { FONTS } from '../../../theme/fonts';
 
-import { WEEKDAY_FONT_SIZE, WEEKDAY_GAP } from './calendarMetrics';
+import { WEEKDAY_FONT_SIZE, WEEKDAY_FONT_WEIGHT, WEEKDAY_GAP } from './calendarMetrics';
 import { isWeekend, WEEKDAY_LABELS } from './weekdays';
 
 export function WeekdayRow() {
   return (
     <View style={styles.row}>
       {WEEKDAY_LABELS.map((label, weekday) => (
-        <Text key={weekday} style={[styles.weekday, isWeekend(weekday) && styles.weekend]}>
+        <AppText key={weekday} style={[styles.weekday, isWeekend(weekday) && styles.weekend]}>
           {label}
-        </Text>
+        </AppText>
       ))}
     </View>
   );
@@ -19,6 +21,13 @@ export function WeekdayRow() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', marginBottom: WEEKDAY_GAP },
-  weekday: { flex: 1, textAlign: 'center', fontSize: WEEKDAY_FONT_SIZE, fontWeight: '600', color: COLORS.black },
+  weekday: {
+    flex: 1,
+    textAlign: 'center',
+    fontFamily: FONTS.rubik,
+    fontSize: WEEKDAY_FONT_SIZE,
+    fontWeight: WEEKDAY_FONT_WEIGHT,
+    color: COLORS.black,
+  },
   weekend: { color: COLORS.gray2 },
 });

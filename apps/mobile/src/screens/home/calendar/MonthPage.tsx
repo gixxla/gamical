@@ -1,8 +1,17 @@
 import { memo, useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { AppText } from '../../../components/AppText';
+import { FONTS } from '../../../theme/fonts';
 
 import { BandLayer } from './BandLayer';
-import { DAY_NUMBER_GAP, MONTH_LABEL_FONT_SIZE, MONTH_LABEL_PADDING, WEEK_GAP } from './calendarMetrics';
+import {
+  DAY_NUMBER_GAP,
+  MONTH_LABEL_FONT_SIZE,
+  MONTH_LABEL_FONT_WEIGHT,
+  MONTH_LABEL_PADDING,
+  WEEK_GAP,
+} from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 import { DayNumber } from './DayNumber';
 import { MarkerLayer } from './MarkerLayer';
@@ -42,7 +51,7 @@ export const MonthPage = memo(function MonthPage({ year, month, lanes, holidays,
   );
   return (
     <View style={{ width }}>
-      <Text style={styles.monthLabel}>{month}</Text>
+      <AppText style={styles.monthLabel}>{month}</AppText>
       <WeekdayRow />
       {weeks.map((week) => (
         <Week key={week[0].key} week={week} cellWidth={width / week.length} />
@@ -52,7 +61,12 @@ export const MonthPage = memo(function MonthPage({ year, month, lanes, holidays,
 });
 
 const styles = StyleSheet.create({
-  monthLabel: { fontSize: MONTH_LABEL_FONT_SIZE, fontWeight: '700', padding: MONTH_LABEL_PADDING },
+  monthLabel: {
+    fontFamily: FONTS.rubik,
+    fontSize: MONTH_LABEL_FONT_SIZE,
+    fontWeight: MONTH_LABEL_FONT_WEIGHT,
+    padding: MONTH_LABEL_PADDING,
+  },
   week: { paddingBottom: WEEK_GAP },
   dayNumbers: { flexDirection: 'row', marginBottom: DAY_NUMBER_GAP },
 });
