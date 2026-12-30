@@ -13,7 +13,7 @@ export const MONTH_LABEL_PADDING = 12;
 
 // 요일 줄(임시 값)
 export const WEEKDAY_FONT_SIZE = 8;
-export const WEEKDAY_FONT_WEIGHT = '600';
+export const WEEKDAY_FONT_WEIGHT = '700';
 export const WEEKDAY_GAP = 9; // 요일과 첫 주 숫자 사이
 
 // 날짜 숫자
