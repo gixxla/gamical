@@ -10,7 +10,7 @@ export const DATE_SECTION_GAP = 16; // 날짜와 첫 섹션 사이
 
 // 섹션 제목(오늘 종료, 오늘 시작)
 export const SECTION_GAP = 16; // 섹션과 섹션 사이
-export const SECTION_HEADER_HEIGHT = 16;
+export const SECTION_HEADER_HEIGHT = 15; // 개수 배지와 같은 높이
 export const SECTION_HEADER_PADDING = 4; // 목록 왼쪽 끝과 삼각형 사이
 export const SECTION_HEADER_GAP = 6; // 삼각형, 제목, 선, 개수 배지 사이
 export const SECTION_CARET_WIDTH = 10;
@@ -24,6 +24,7 @@ export const SECTION_ROWS_GAP = 8; // 섹션 제목과 첫 일정 사이
 export const BADGE_PADDING_HORIZONTAL = 5;
 export const BADGE_PADDING_VERTICAL = 4;
 export const BADGE_NUMBER_HEIGHT = 7; // 글꼴의 위아래 빈 공간을 뺀 숫자의 키
+export const BADGE_LINE_HEIGHT = 13; // 글꼴의 빈 공간까지 포함한 높이. 배지 높이와의 차이가 짝수여야 숫자가 정가운데에 옴
 export const BADGE_FONT_SIZE = 10;
 export const BADGE_FONT_WEIGHT = '500';
 

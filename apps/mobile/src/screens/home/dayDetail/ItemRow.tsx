@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '../../../components/AppText';
-import type { ItemKind } from '../../../schedule/gameTimeline';
 import { COLORS } from '../../../theme/colors';
 import { FONTS } from '../../../theme/fonts';
 
@@ -20,25 +19,20 @@ import {
   TIME_LABEL_GAP,
   TIME_WITH_DATE_FONT_WEIGHT,
 } from './dayDetailMetrics';
-import { RailIcon, type RailIconVariant } from './RailIcon';
+import type { RailVariant } from './GameRail';
 
 const HANGUL_PATTERN = /[가-힣]/;
 
 interface Props {
-  kind: ItemKind;
-  variant: RailIconVariant;
-  color: string;
+  variant: RailVariant;
   name: string;
   subtitle: string;
   time: string;
 }
 
-export function ItemRow({ kind, variant, color, name, subtitle, time }: Props) {
+export function ItemRow({ variant, name, subtitle, time }: Props) {
   return (
     <View style={styles.row} accessible>
-      <View style={styles.rail}>
-        <RailIcon kind={kind} variant={variant} color={color} />
-      </View>
       <View style={styles.texts}>
         <AppText style={styles.name} numberOfLines={1}>
           {name}
@@ -57,14 +51,7 @@ export function ItemRow({ kind, variant, color, name, subtitle, time }: Props) {
 }
 
 const styles = StyleSheet.create({
-  row: { height: ROW_HEIGHT, flexDirection: 'row', alignItems: 'center' },
-  rail: {
-    width: RAIL_WIDTH,
-    height: ROW_HEIGHT,
-    marginRight: RAIL_TEXT_GAP,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  row: { height: ROW_HEIGHT, paddingLeft: RAIL_WIDTH + RAIL_TEXT_GAP, flexDirection: 'row', alignItems: 'center' },
   texts: { flex: 1, gap: NAME_SUBTITLE_GAP },
   timeColumn: { marginLeft: TEXT_TIME_GAP, alignItems: 'flex-end', gap: TIME_LABEL_GAP },
   name: {

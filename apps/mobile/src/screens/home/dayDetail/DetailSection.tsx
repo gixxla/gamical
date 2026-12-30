@@ -9,13 +9,11 @@ import { FONTS } from '../../../theme/fonts';
 import {
   BADGE_FONT_SIZE,
   BADGE_FONT_WEIGHT,
+  BADGE_LINE_HEIGHT,
   BADGE_NUMBER_HEIGHT,
   BADGE_PADDING_HORIZONTAL,
   BADGE_PADDING_VERTICAL,
   GAME_GAP,
-  RAIL_LINE_WIDTH,
-  RAIL_WIDTH,
-  ROW_HEIGHT,
   SECTION_CARET_HEIGHT,
   SECTION_CARET_WIDTH,
   SECTION_FONT_SIZE,
@@ -28,25 +26,23 @@ import {
 } from './dayDetailMetrics';
 import { formatEndTime, formatItemSubtitle, formatStartTime } from './dayDetailText';
 import type { DayItemGroup } from './dayItems';
+import { GameRail, type RailVariant } from './GameRail';
 import { ItemRow } from './ItemRow';
-import type { RailIconVariant } from './RailIcon';
 
 interface GameItemsProps {
   group: DayItemGroup;
-  variant: RailIconVariant;
+  variant: RailVariant;
 }
 
 function GameItems({ group: { color, items }, variant }: GameItemsProps) {
   const formatItemTime = variant === 'end' ? formatEndTime : formatStartTime;
   return (
     <View>
-      <View style={[styles.rail, { backgroundColor: color }]} />
+      <GameRail kinds={items.map(({ kind }) => kind)} variant={variant} color={color} />
       {items.map((item) => (
         <ItemRow
           key={item.schedule.id}
-          kind={item.kind}
           variant={variant}
-          color={color}
           name={item.schedule.name}
           subtitle={formatItemSubtitle(item)}
           time={formatItemTime(item)}
@@ -133,15 +129,8 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.rubik,
     fontSize: BADGE_FONT_SIZE,
     fontWeight: BADGE_FONT_WEIGHT,
+    lineHeight: BADGE_LINE_HEIGHT,
     color: COLORS.white,
   },
   games: { gap: GAME_GAP },
-  // 첫 아이콘의 가운데부터 마지막 아이콘의 가운데까지. 일정이 하나면 높이가 0(design-rules.md 날짜 상세 목록)
-  rail: {
-    position: 'absolute',
-    top: ROW_HEIGHT / 2,
-    bottom: ROW_HEIGHT / 2,
-    left: (RAIL_WIDTH - RAIL_LINE_WIDTH) / 2,
-    width: RAIL_LINE_WIDTH,
-  },
 });
