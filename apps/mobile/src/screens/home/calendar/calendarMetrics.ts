@@ -1,4 +1,4 @@
-// 달력의 크기와 간격은 모두 이 파일에서 조정. 단위는 px(글자 크기 포함)
+// 달력의 크기와 간격은 모두 이 파일에서 조정. 단위는 px(글자 크기 포함). 글자 굵기도 여기서 조정
 
 // design-rules.md에 있는 값
 export const BAND_HEIGHT = 10;
@@ -6,16 +6,19 @@ export const BAND_END_INSET = 4; // 버전 사이 간격 8px의 절반
 
 // 아래는 시안 캡처와 아이콘에서 잰 값. 시안을 보며 조정
 
-// 달 제목(임시 값)
-export const MONTH_LABEL_FONT_SIZE = 24;
+// 달 제목. 여백은 임시 값
+export const MONTH_LABEL_FONT_SIZE = 40;
+export const MONTH_LABEL_FONT_WEIGHT = '700';
 export const MONTH_LABEL_PADDING = 12;
 
-// 요일 줄(임시 값)
+// 요일 줄. 간격은 임시 값
 export const WEEKDAY_FONT_SIZE = 8;
+export const WEEKDAY_FONT_WEIGHT = '700';
 export const WEEKDAY_GAP = 9; // 요일과 첫 주 숫자 사이
 
 // 날짜 숫자
 export const DAY_NUMBER_FONT_SIZE = 14;
+export const DAY_NUMBER_FONT_WEIGHT = '500';
 export const DAY_NUMBER_HEIGHT = 17;
 export const DAY_NUMBER_GAP = 3; // 숫자 칸과 첫 레인 사이
 export const TODAY_PILL_RADIUS = DAY_NUMBER_HEIGHT / 2;
