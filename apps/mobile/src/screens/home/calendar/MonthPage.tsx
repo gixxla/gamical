@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BandLayer } from './BandLayer';
-import { DAY_NUMBER_GAP, WEEK_GAP } from './calendarMetrics';
+import { DAY_CELL_MIN_HEIGHT, WEEK_GAP } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 import { DayNumber } from './DayNumber';
 import { MarkerLayer } from './MarkerLayer';
@@ -51,6 +51,6 @@ export const MonthPage = memo(function MonthPage({ year, month, lanes, holidays,
 });
 
 const styles = StyleSheet.create({
-  week: { paddingBottom: WEEK_GAP },
-  dayNumbers: { flexDirection: 'row', marginBottom: DAY_NUMBER_GAP },
+  week: { minHeight: DAY_CELL_MIN_HEIGHT, marginBottom: WEEK_GAP },
+  dayNumbers: { flexDirection: 'row' },
 });
