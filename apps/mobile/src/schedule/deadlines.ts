@@ -19,8 +19,12 @@ function isOngoing({ startTimestamp, endTimestamp }: TimelineItem, now: number) 
   return startTimestamp <= now && (endTimestamp === null || endTimestamp > now);
 }
 
+export function isUpcoming({ startTimestamp }: TimelineItem, now: number) {
+  return startTimestamp > now;
+}
+
 // 다음 버전 시작이 공지됐어도 endAt이 없으면 "미정"으로 표시하므로 종료일 없음으로 취급
-function getAnnouncedEndTimestamp({ schedule, endTimestamp }: TimelineItem) {
+export function getAnnouncedEndTimestamp({ schedule, endTimestamp }: TimelineItem) {
   return schedule.endAt === null ? null : endTimestamp;
 }
 
@@ -40,6 +44,14 @@ export function findDeadline(timeline: GameTimeline, now: number): Deadline {
   const [{ endTimestamp, item: first }] = dated;
   const items = dated.map(({ item }) => item).filter(({ endDay }) => endDay === first.endDay);
   return { gameId, endDay: first.endDay, endTimestamp, items };
+}
+
+// 시작 칸이 가장 빠른 날의 예정 일정. 진행 중인 일정이 없을 때 카드에 표시(design-rules.md 역 표지 카드)
+export function findNextItems({ items }: GameTimeline, now: number): TimelineItem[] {
+  const upcoming = items
+    .filter((item) => isUpcoming(item, now))
+    .sort((a, b) => a.startTimestamp - b.startTimestamp || getKindRank(a) - getKindRank(b));
+  return upcoming.filter(({ startDay }) => startDay === upcoming[0].startDay);
 }
 
 // 종료일이 있는 게임 → 종료일 없는 일정만 있는 게임 → 진행 중인 일정이 없는 게임

@@ -5,6 +5,7 @@ import {
   getStartDay,
   getToday,
   getTomorrowStart,
+  timestampToKstDateTime,
 } from '../calendarDay';
 import { formatDay, kstToTimestamp } from '../testing/sampleGame';
 
@@ -69,5 +70,15 @@ describe('달력 칸과 날짜 변환', () => {
 
   it('13월은 다음 해 1월', () => {
     expect(formatDay(dateToCalendarDay(2026, 13, 1))).toBe('2027-01-01');
+  });
+});
+
+it('실제 날짜와 시각은 리셋과 상관없이 KST(design-rules.md 표시 시간대)', () => {
+  expect(timestampToKstDateTime(kstToTimestamp('2026-11-06 03:05'))).toMatchObject({
+    month: 11,
+    day: 6,
+    weekday: 5,
+    hours: 3,
+    minutes: 5,
   });
 });

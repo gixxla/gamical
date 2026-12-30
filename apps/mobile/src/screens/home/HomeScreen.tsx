@@ -8,6 +8,7 @@ import { COLORS } from '../../theme/colors';
 
 import { Calendar } from './calendar/Calendar';
 import { createLanes, type GameSetting } from './calendar/lanes';
+import { StationCard } from './stationCard/StationCard';
 
 interface Props {
   data: ScheduleData;
@@ -20,6 +21,7 @@ export function HomeScreen({ data, gameSettings }: Props) {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
+      <StationCard lanes={lanes} today={today} />
       <Calendar lanes={lanes} holidays={data.holidays} today={today} />
     </SafeAreaView>
   );

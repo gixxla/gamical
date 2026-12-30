@@ -16,7 +16,7 @@ const data: ScheduleData = {
 };
 
 function listLaneGameIds(gameIds: string[]) {
-  const settings = gameIds.map((gameId): GameSetting => ({ gameId, color: '#7094C4' }));
+  const settings = gameIds.map((gameId): GameSetting => ({ gameId, nickname: gameId, color: '#7094C4' }));
   return createLanes(data, settings, parseDay('2026-11-15')).map(({ timeline }) => timeline.gameId);
 }
 

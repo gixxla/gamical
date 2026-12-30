@@ -3,7 +3,7 @@ import { createSchedule, createTimeline, parseDay } from '../../../../schedule/t
 import { getMonthKey, listMonths } from '../months';
 
 function listMonthKeys(schedules: Schedule[], today: string) {
-  const lanes = [{ timeline: createTimeline(schedules, { today }), color: '#7094C4' }];
+  const lanes = [{ timeline: createTimeline(schedules, { today }), nickname: '게임', color: '#7094C4' }];
   return listMonths(lanes, parseDay(today)).map(getMonthKey);
 }
 

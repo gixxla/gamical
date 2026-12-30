@@ -3,10 +3,15 @@ import type { Lane } from '../lanes';
 import { createMonthWeeks } from '../monthWeeks';
 
 const lanes: Lane[] = [
-  { timeline: createTimeline([createSchedule('version', '2026-11-05 12:00', '2026-12-17 07:00')]), color: '#7094C4' },
-  { timeline: createTimeline([]), color: '#D1939E' },
+  {
+    timeline: createTimeline([createSchedule('version', '2026-11-05 12:00', '2026-12-17 07:00')]),
+    nickname: '버전',
+    color: '#7094C4',
+  },
+  { timeline: createTimeline([]), nickname: '빈 게임', color: '#D1939E' },
   {
     timeline: createTimeline([createSchedule('story', '2026-11-10 16:00', '2026-11-12 03:59')], { resetTime: '04:00' }),
+    nickname: '스토리',
     color: '#5E8F93',
   },
 ];

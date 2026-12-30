@@ -1,4 +1,4 @@
-import { findDeadline, sortByDeadline } from '../deadlines';
+import { findDeadline, findNextItems, sortByDeadline } from '../deadlines';
 import type { Schedule } from '../scheduleData';
 import { createSchedule, createTimeline, formatDay, kstToTimestamp } from '../testing/sampleGame';
 
@@ -70,6 +70,23 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
       expect(endTimestamp).toBe(kstToTimestamp('2026-11-18 07:00'));
       expect(items[0].endTimestamp).toBe(kstToTimestamp('2026-11-18 07:00'));
     });
+  });
+});
+
+describe('예정 일정(design-rules.md 역 표지 카드)', () => {
+  it('시작 칸이 가장 빠른 날의 일정을 시작하는 순서로, 같으면 픽업 → 이벤트 → 주기 콘텐츠', () => {
+    const timeline = createTimeline([
+      createSchedule('event', '2026-11-08 12:00', '2026-11-20 13:00', '다음 날 시작'),
+      createSchedule('pickup', '2026-11-08 04:00', '2026-11-20 13:00', '새벽 시작'),
+      createSchedule('cycle', '2026-11-07 12:00', '2026-11-20 13:00', '주기 콘텐츠'),
+      createSchedule('pickup', '2026-11-07 12:00', '2026-11-20 13:00', '픽업'),
+    ]);
+    const names = findNextItems(timeline, NOW).map(({ schedule }) => schedule.name);
+    expect(names).toEqual(['픽업', '주기 콘텐츠', '새벽 시작']);
+  });
+
+  it('예정 일정이 없으면 빈 목록', () => {
+    expect(findNextItems(createTimeline([]), NOW)).toEqual([]);
   });
 });
 
