@@ -1,14 +1,12 @@
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ScheduleData } from '../../schedule/scheduleData';
 import { useToday } from '../../schedule/useToday';
 import { colors } from '../../theme/colors';
 import { Calendar } from './calendar/Calendar';
 import { createLanes, type GameSetting } from './calendar/lanes';
-
-// 상태 표시줄과 겹치지 않게 두는 임시 여백
-const SCREEN_TOP_PADDING = 60;
 
 type Props = { data: ScheduleData; gameSettings: GameSetting[] };
 
@@ -17,12 +15,12 @@ export function HomeScreen({ data, gameSettings }: Props) {
   const lanes = useMemo(() => createLanes(data, gameSettings, today), [data, gameSettings, today]);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <Calendar lanes={lanes} holidays={data.holidays} today={today} />
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingTop: SCREEN_TOP_PADDING, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.surface },
 });

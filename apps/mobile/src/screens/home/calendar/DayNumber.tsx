@@ -4,7 +4,6 @@ import { colors } from '../../../theme/colors';
 import { DAY_NUMBER_FONT_SIZE, DAY_NUMBER_HEIGHT, TODAY_PILL_RADIUS } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 
-// outside는 정해지기 전까지 쓰는 임시 색
 const TEXT_COLOR = { weekday: colors.black, offday: colors.gray2, outside: colors.gray4 };
 
 function textColor(day: DayCell) {
