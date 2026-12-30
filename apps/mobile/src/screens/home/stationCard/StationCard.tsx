@@ -14,7 +14,7 @@ import { StationCapsule } from './StationCapsule';
 import { CAPSULE_HEIGHT, CARD_BAND_HEIGHT, DOT_SIZE, DOTS_MARGIN_TOP } from './stationCardMetrics';
 
 // 게임 색이 없는 빈 화면의 띠와 캡슐 색
-const NO_GAME_COLOR = COLORS.gray3;
+const NO_GAME_COLOR = COLORS.gray2;
 
 interface Props {
   lanes: Lane[];
