@@ -5,7 +5,10 @@ import { LANE_HEIGHT, MARKER_LAYER_OVERFLOW } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 import { DayMarkers } from './DayMarkers';
 
-type Props = { week: DayCell[]; cellWidth: number };
+interface Props {
+  week: DayCell[];
+  cellWidth: number;
+}
 
 // 안드로이드의 react-native-svg는 Svg마다 비트맵을 만드므로 한 주에 하나만 사용(tech-decisions.md ADR-023)
 export function MarkerLayer({ week, cellWidth }: Props) {

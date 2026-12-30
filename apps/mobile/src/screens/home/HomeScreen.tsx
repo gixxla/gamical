@@ -4,11 +4,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ScheduleData } from '../../schedule/scheduleData';
 import { useToday } from '../../schedule/useToday';
-import { colors } from '../../theme/colors';
+import { COLORS } from '../../theme/colors';
+
 import { Calendar } from './calendar/Calendar';
 import { createLanes, type GameSetting } from './calendar/lanes';
 
-type Props = { data: ScheduleData; gameSettings: GameSetting[] };
+interface Props {
+  data: ScheduleData;
+  gameSettings: GameSetting[];
+}
 
 export function HomeScreen({ data, gameSettings }: Props) {
   const today = useToday(data.games);
@@ -22,5 +26,5 @@ export function HomeScreen({ data, gameSettings }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: COLORS.surface },
 });

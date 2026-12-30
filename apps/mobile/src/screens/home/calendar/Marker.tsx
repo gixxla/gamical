@@ -1,10 +1,17 @@
 import { Path } from 'react-native-svg';
 
-import type { MarkerKind } from './calendarTypes';
+import type { ItemKind } from '../../../schedule/gameTimeline';
+
 import { MARKER_SHAPES } from './markerShapes';
 
 // outline은 도형 바깥으로 넓히는 두께
-type Props = { kind: MarkerKind; color: string; x: number; y: number; outline?: number };
+interface Props {
+  kind: ItemKind;
+  color: string;
+  x: number;
+  y: number;
+  outline?: number;
+}
 
 export function Marker({ kind, color, x, y, outline = 0 }: Props) {
   return (

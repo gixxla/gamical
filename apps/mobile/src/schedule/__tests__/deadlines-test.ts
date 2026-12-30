@@ -1,10 +1,12 @@
 import { findDeadline, sortByDeadline } from '../deadlines';
-import { dateOf, schedule, timelineOf, timeOf } from '../testing/sampleGame';
+import type { Schedule } from '../scheduleData';
+import { dateOf, schedule, timelineOf, timestampOf } from '../testing/sampleGame';
 
-const NOW = timeOf('2026-11-05 12:00');
+const NOW = timestampOf('2026-11-05 12:00');
 
-const namesOf = (schedules: Parameters<typeof timelineOf>[0], now = NOW) =>
-  findDeadline(timelineOf(schedules), now).items.map((item) => item.schedule.name);
+function namesOf(schedules: Schedule[], now = NOW) {
+  return findDeadline(timelineOf(schedules), now).items.map((item) => item.schedule.name);
+}
 
 describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => {
   const early = schedule('event', '2026-11-01 12:00', '2026-11-08 13:00', '낮 종료');
@@ -25,7 +27,7 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
   });
 
   it('이미 끝난 일정은 제외', () => {
-    expect(namesOf([later, dawn, early], timeOf('2026-11-08 13:00'))).toEqual(['새벽 종료']);
+    expect(namesOf([later, dawn, early], timestampOf('2026-11-08 13:00'))).toEqual(['새벽 종료']);
   });
 
   it('아직 시작하지 않은 일정은 제외', () => {
@@ -60,22 +62,23 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
       ['2026-11-18 06:00', '2026-11-17', ['07시 종료']],
       ['2026-11-18 07:00', '2026-11-18', ['22시 종료']],
     ])('%s에는 %s 묶음의 남은 일정', (now, endDay, names) => {
-      const deadline = findDeadline(timeline, timeOf(now));
+      const deadline = findDeadline(timeline, timestampOf(now));
       expect(dateOf(deadline.endDay)).toBe(endDay);
       expect(deadline.items.map((item) => item.schedule.name)).toEqual(names);
     });
 
     it('카운트다운의 기준은 당긴 날짜가 아니라 실제 종료 시각', () => {
-      const { endTime, items } = findDeadline(timeline, timeOf('2026-11-18 06:00'));
-      expect(endTime).toBe(timeOf('2026-11-18 07:00'));
-      expect(items[0].endTime).toBe(timeOf('2026-11-18 07:00'));
+      const { endTimestamp, items } = findDeadline(timeline, timestampOf('2026-11-18 06:00'));
+      expect(endTimestamp).toBe(timestampOf('2026-11-18 07:00'));
+      expect(items[0].endTimestamp).toBe(timestampOf('2026-11-18 07:00'));
     });
   });
 });
 
 describe('마감 순 정렬(design-rules.md 게임 전환)', () => {
-  const game = (gameId: string, end: string | null) =>
-    timelineOf([schedule('pickup', '2026-11-01 12:00', end)], { gameId });
+  function game(gameId: string, end: string | null) {
+    return timelineOf([schedule('pickup', '2026-11-01 12:00', end)], { gameId });
+  }
 
   it('빨리 끝나는 게임부터, 마감이 같으면 우선순위 순', () => {
     const games = [game('a', '2026-11-20 13:00'), game('b', '2026-11-07 13:00'), game('c', '2026-11-07 13:00')];

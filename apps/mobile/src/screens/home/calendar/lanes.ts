@@ -1,10 +1,18 @@
+import type { GameColor } from '@gamical/shared';
+
 import type { GameDay } from '../../../schedule/gameDay';
 import { createGameTimeline, type GameTimeline } from '../../../schedule/gameTimeline';
 import type { ScheduleData } from '../../../schedule/scheduleData';
 
 // 배열 순서가 레인 순서(사용자가 정한 게임 우선순위)
-export type Lane = { timeline: GameTimeline; color: string };
-export type GameSetting = { gameId: string; color: string };
+export interface Lane {
+  timeline: GameTimeline;
+  color: string;
+}
+export interface GameSetting {
+  gameId: string;
+  color: GameColor;
+}
 
 // 지원 목록에서 빠진 게임은 레인을 만들지 않음(design-rules.md 빈 화면)
 export function createLanes({ games, bundles }: ScheduleData, settings: GameSetting[], today: GameDay): Lane[] {

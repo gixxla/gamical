@@ -1,21 +1,26 @@
-import { calendarDateOf, gameDayOf, type GameDay } from '../../../schedule/gameDay';
+import { calendarDateOf, gameDayOfDate, type GameDay } from '../../../schedule/gameDay';
 import type { Holiday } from '../../../schedule/scheduleData';
-import type { DayCell, MonthPageData } from './calendarTypes';
+
+import type { DayCell } from './calendarTypes';
 import { createLaneCell } from './laneCell';
 import type { Lane } from './lanes';
-import { monthKey, type Month } from './months';
+import type { Month } from './months';
 import { isWeekend } from './weekdays';
+
+export interface CalendarData {
+  lanes: Lane[];
+  holidays: Holiday[];
+  today: GameDay;
+}
+
+interface MonthInput extends CalendarData, Month {}
 
 const DAYS_PER_WEEK = 7;
 
-export type CalendarData = { lanes: Lane[]; holidays: Holiday[]; today: GameDay };
-
-type MonthInput = CalendarData & Month;
-
 // 그 달의 날짜가 있는 주의 일요일들(design-rules.md 달력: 달마다 4~6주)
 function findWeekStarts(year: number, month: number): GameDay[] {
-  const firstDay = gameDayOf(year, month, 1);
-  const nextMonthDay = gameDayOf(year, month + 1, 1);
+  const firstDay = gameDayOfDate(year, month, 1);
+  const nextMonthDay = gameDayOfDate(year, month + 1, 1);
   const weekStarts: GameDay[] = [];
   for (let day = firstDay - calendarDateOf(firstDay).weekday; day < nextMonthDay; day += DAYS_PER_WEEK) {
     weekStarts.push(day);
@@ -36,11 +41,9 @@ function createDayCell(gameDay: GameDay, { month, lanes, today }: MonthInput, ho
   };
 }
 
-export function createMonthPage(input: MonthInput): MonthPageData {
-  const { year, month } = input;
+export function createMonthWeeks(input: MonthInput): DayCell[][] {
   const holidayKeys = new Set(input.holidays.map(({ date }) => date));
-  const weeks = findWeekStarts(year, month).map((weekStart) =>
+  return findWeekStarts(input.year, input.month).map((weekStart) =>
     Array.from({ length: DAYS_PER_WEEK }, (_, offset) => createDayCell(weekStart + offset, input, holidayKeys)),
   );
-  return { key: monthKey(input), label: String(month), weeks };
 }

@@ -2,8 +2,8 @@ import { useCallback, useMemo } from 'react';
 import { FlatList, useWindowDimensions, type ListRenderItem } from 'react-native';
 
 import { MonthPage } from './MonthPage';
-import type { CalendarData } from './monthPageData';
 import { listMonths, monthKey, monthOf, type Month } from './months';
+import type { CalendarData } from './monthWeeks';
 
 // 보이는 달과 앞뒤 두 달(tech-decisions.md ADR-023)
 const RENDERED_MONTHS = 5;

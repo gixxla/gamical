@@ -1,8 +1,9 @@
 import type { Schedule } from '../scheduleData';
 import { dateOf, schedule, timelineOf } from '../testing/sampleGame';
 
-const itemsOf = (schedules: Schedule[]) =>
-  timelineOf(schedules).items.map(({ schedule: { name }, endDay }) => [name, dateOf(endDay)]);
+function itemsOf(schedules: Schedule[]) {
+  return timelineOf(schedules).items.map(({ schedule: { name }, endDay }) => [name, dateOf(endDay)]);
+}
 
 describe('일정의 끝 칸(design-rules.md 버전이 바뀔 때)', () => {
   const versions = [

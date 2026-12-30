@@ -1,7 +1,10 @@
 import type { Game, GameBundle, Holiday, ScheduleData } from './scheduleData';
 
 // 게임별·공휴일 파일의 현재 이름(api-spec.md GET /data/manifest.json)
-type Manifest = { games: Record<string, string>; holiday: string };
+interface Manifest {
+  games: Record<string, string>;
+  holiday: string;
+}
 
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -12,7 +15,9 @@ async function fetchJson<T>(url: string): Promise<T> {
 
 // baseUrl은 manifest.json이 있는 폴더 주소(끝에 / 없음)
 export async function fetchSchedule(baseUrl: string): Promise<ScheduleData> {
-  const fetchFile = <T>(fileName: string) => fetchJson<T>(`${baseUrl}/${fileName}`);
+  function fetchFile<T>(fileName: string) {
+    return fetchJson<T>(`${baseUrl}/${fileName}`);
+  }
 
   const manifest = await fetchFile<Manifest>('manifest.json');
   const [games, holidays, bundles] = await Promise.all([

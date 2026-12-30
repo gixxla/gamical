@@ -1,16 +1,21 @@
 import { BAND_END_INSET } from './calendarMetrics';
 import type { BandState } from './calendarTypes';
 
-export type BandSegment = {
+export interface BandSegment {
   firstColumn: number;
   columnCount: number;
   hasRoundStart: boolean;
   hasRoundEnd: boolean;
   isFade: boolean;
-};
+}
 
-const opensBand = (state: BandState) => state === 'start' || state === 'single' || state === 'fade-end';
-const closesBand = (state: BandState) => state === 'end' || state === 'single' || state === 'fade-end';
+function opensBand(state: BandState) {
+  return state === 'start' || state === 'single' || state === 'fade-end';
+}
+
+function closesBand(state: BandState) {
+  return state === 'end' || state === 'single' || state === 'fade-end';
+}
 
 // 한 레인의 7일치 상태에서 이어진 칸을 띠 하나로 합침
 export function mergeBandStates(states: BandState[]): BandSegment[] {

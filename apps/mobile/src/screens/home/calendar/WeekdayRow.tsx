@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../../../theme/colors';
+import { COLORS } from '../../../theme/colors';
+
 import { WEEKDAY_FONT_SIZE, WEEKDAY_GAP } from './calendarMetrics';
 import { isWeekend, WEEKDAY_LABELS } from './weekdays';
 
@@ -18,6 +19,6 @@ export function WeekdayRow() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', marginBottom: WEEKDAY_GAP },
-  weekday: { flex: 1, textAlign: 'center', fontSize: WEEKDAY_FONT_SIZE, fontWeight: '600', color: colors.black },
-  weekend: { color: colors.gray2 },
+  weekday: { flex: 1, textAlign: 'center', fontSize: WEEKDAY_FONT_SIZE, fontWeight: '600', color: COLORS.black },
+  weekend: { color: COLORS.gray2 },
 });

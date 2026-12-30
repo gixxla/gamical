@@ -1,17 +1,22 @@
 import { StyleSheet, Text } from 'react-native';
 
-import { colors } from '../../../theme/colors';
+import { COLORS } from '../../../theme/colors';
+
 import { DAY_NUMBER_FONT_SIZE, DAY_NUMBER_HEIGHT, TODAY_PILL_RADIUS } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 
-const TEXT_COLOR = { weekday: colors.black, offday: colors.gray2, outside: colors.gray4 };
+const TEXT_COLOR = { weekday: COLORS.black, offday: COLORS.gray2, outside: COLORS.gray4 };
 
 function textColor(day: DayCell) {
   if (day.isOutside) return TEXT_COLOR.outside;
   return day.isOffday ? TEXT_COLOR.offday : TEXT_COLOR.weekday;
 }
 
-export function DayNumber({ day }: { day: DayCell }) {
+interface Props {
+  day: DayCell;
+}
+
+export function DayNumber({ day }: Props) {
   return <Text style={[styles.number, { color: textColor(day) }, day.isToday && styles.today]}>{day.day}</Text>;
 }
 
@@ -23,5 +28,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: DAY_NUMBER_FONT_SIZE,
   },
-  today: { backgroundColor: colors.gray4, borderRadius: TODAY_PILL_RADIUS, overflow: 'hidden' },
+  today: { backgroundColor: COLORS.gray4, borderRadius: TODAY_PILL_RADIUS, overflow: 'hidden' },
 });

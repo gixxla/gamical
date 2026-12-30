@@ -1,5 +1,5 @@
 // 이름과 값은 피그마 색 변수를 따름. 게임 색(Band)은 packages/shared의 GAME_COLORS
-export const colors = {
+export const COLORS = {
   accent: '#000000',
   surface: '#FFFFFF',
   urgent: '#CE615E',

@@ -1,9 +1,9 @@
-import type { MarkerKind } from './calendarTypes';
+import type { ItemKind } from '../../../schedule/gameTimeline';
 
 export const MARKER_HEIGHT = 8;
 
 // 피그마 ic-pickup-start, ic-event-start, ic-cycle-start의 도형. 끝 아이콘도 같은 도형에 테두리를 두른 것
-export const MARKER_SHAPES: Record<MarkerKind, { width: number; path: string }> = {
+export const MARKER_SHAPES: Record<ItemKind, { width: number; path: string }> = {
   pickup: { width: 8, path: 'M0 4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z' },
   event: {
     width: 8,

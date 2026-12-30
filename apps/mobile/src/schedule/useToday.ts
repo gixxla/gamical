@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { nextTodayTime, todayGameDay, type GameDay } from './gameDay';
+import { nextDayChangeTimestamp, todayGameDay, type GameDay } from './gameDay';
 import type { Game } from './scheduleData';
 
 // '오늘'을 앱 시작, 앱 복귀, 가장 늦은 리셋 시각에 다시 계산(design-rules.md 달력)
@@ -17,7 +17,7 @@ export function useToday(games: Game[]): GameDay {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setNow(Date.now()), nextTodayTime(now, games) - now);
+    const timer = setTimeout(() => setNow(Date.now()), nextDayChangeTimestamp(now, games) - now);
     return () => clearTimeout(timer);
   }, [now, games]);
 

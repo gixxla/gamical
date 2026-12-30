@@ -2,10 +2,10 @@ import type { Schedule } from '../scheduleData';
 import { dateOf, estimated, schedule, timelineOf } from '../testing/sampleGame';
 
 function bandsOf(schedules: Schedule[], today?: string) {
-  return timelineOf(schedules, { today }).bands.map(({ startDay, endDay, isFade }) => [
+  return timelineOf(schedules, { today }).bands.map(({ startDay, endDay, hasFadeEnd }) => [
     dateOf(startDay),
     dateOf(endDay),
-    isFade ? 'fade' : 'round',
+    hasFadeEnd ? 'fade' : 'round',
   ]);
 }
 
