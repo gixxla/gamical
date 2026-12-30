@@ -42,7 +42,7 @@ export const DOT_GAP = 2;
 export const DOTS_MARGIN_TOP = 6; // 캡슐과 점 사이
 
 // 게임 전환 팝업
-export const SWITCHER_WIDTH = 176;
+export const SWITCHER_WIDTH = 192;
 export const SWITCHER_GAP = 6; // 게임 이름 알약과 팝업 사이(임시 값)
 export const SWITCHER_PADDING = 8;
 export const SWITCHER_RADIUS = 16;
