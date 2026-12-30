@@ -24,7 +24,7 @@ interface Props {
 export function StationCard({ lanes, today }: Props) {
   const now = useNow();
   const cards = createGameCards(lanes, now);
-  // 처음에는 마감이 가장 가까운 게임. 그 뒤에는 다른 게임의 마감이 더 가까워져도 보던 게임 유지
+  // 처음에는 마감이 가장 가까운 게임. 그날은 다른 게임의 마감이 더 가까워져도 보던 게임 유지
   const [selectedGameId, setSelectedGameId] = useState(cards[0]?.gameId);
   // null이면 게임 전환 팝업이 닫힌 상태
   const [pillPosition, setPillPosition] = useState<PillPosition | null>(null);

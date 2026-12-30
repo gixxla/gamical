@@ -21,7 +21,8 @@ export function HomeScreen({ data, gameSettings }: Props) {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <StationCard lanes={lanes} today={today} />
+      {/* key가 바뀌면 카드가 새로 만들어져, 날짜가 바뀔 때 마감이 가장 가까운 게임을 다시 고름(design-rules.md 역 표지 카드) */}
+      <StationCard key={today} lanes={lanes} today={today} />
       <Calendar lanes={lanes} holidays={data.holidays} today={today} />
     </SafeAreaView>
   );

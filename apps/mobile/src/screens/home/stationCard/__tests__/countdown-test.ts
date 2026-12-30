@@ -22,8 +22,8 @@ describe('카운트다운 단계(design-rules.md 카운트다운 단계)', () =>
     expect(getPickupCountdown('2026-11-14 03:00', '2026-11-05 12:00')?.text).toBe('D-8');
   });
 
-  it('종료일이 없으면 미정', () => {
-    expect(getPickupCountdown(null, '2026-11-05 12:00')).toEqual({ text: '미정', stage: 'undecided' });
+  it('종료일이 없으면 표시 없음', () => {
+    expect(getPickupCountdown(null, '2026-11-05 12:00')).toBeNull();
   });
 
   it('예정 일정은 표시 없음(design-rules.md 역 표지 카드)', () => {

@@ -23,7 +23,7 @@ export function isUpcoming({ startTimestamp }: TimelineItem, now: number) {
   return startTimestamp > now;
 }
 
-// 다음 버전 시작이 공지됐어도 endAt이 없으면 "미정"으로 표시하므로 종료일 없음으로 취급
+// 다음 버전 시작이 공지됐어도 endAt이 없으면 카운트다운을 표시하지 않으므로 종료일 없음으로 취급
 export function getAnnouncedEndTimestamp({ schedule, endTimestamp }: TimelineItem) {
   return schedule.endAt === null ? null : endTimestamp;
 }

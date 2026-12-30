@@ -26,5 +26,4 @@ const styles = StyleSheet.create({
   urgent: { color: COLORS.urgent },
   soon: { color: COLORS.black },
   later: { color: COLORS.gray2 },
-  undecided: { color: COLORS.gray2, fontFamily: FONTS.wantedSans }, // "미정"은 한글(design-rules.md 글꼴)
 });
