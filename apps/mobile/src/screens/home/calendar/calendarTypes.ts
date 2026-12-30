@@ -1,3 +1,4 @@
+import type { CalendarDay } from '../../../schedule/calendarDay';
 import type { ItemKind } from '../../../schedule/gameTimeline';
 
 // 띠 칸 상태의 뜻은 design-rules.md 띠 칸 상태(band-cell)
@@ -14,6 +15,7 @@ export interface LaneCell {
 
 export interface DayCell {
   key: string;
+  calendarDay: CalendarDay;
   day: number;
   isOutside: boolean;
   isOffday: boolean;

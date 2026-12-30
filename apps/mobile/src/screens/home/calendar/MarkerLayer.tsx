@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { StyleSheet } from 'react-native';
 import Svg from 'react-native-svg';
 
@@ -11,7 +12,7 @@ interface Props {
 }
 
 // 안드로이드의 react-native-svg는 Svg마다 비트맵을 만드므로 한 주에 하나만 사용(tech-decisions.md ADR-023)
-export function MarkerLayer({ week, cellWidth }: Props) {
+export const MarkerLayer = memo(function MarkerLayer({ week, cellWidth }: Props) {
   return (
     <Svg
       style={styles.layer}
@@ -30,7 +31,7 @@ export function MarkerLayer({ week, cellWidth }: Props) {
       )}
     </Svg>
   );
-}
+});
 
 const styles = StyleSheet.create({
   layer: { position: 'absolute', top: 0 },

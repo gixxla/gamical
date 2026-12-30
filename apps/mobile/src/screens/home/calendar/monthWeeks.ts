@@ -28,6 +28,10 @@ function findWeekStarts(year: number, month: number): CalendarDay[] {
   return weekStarts;
 }
 
+export function countWeeks({ year, month }: Month) {
+  return findWeekStarts(year, month).length;
+}
+
 function createDayCell(
   calendarDay: CalendarDay,
   { month, lanes, today }: MonthInput,
@@ -37,6 +41,7 @@ function createDayCell(
   const isOutside = date.month !== month;
   return {
     key: date.key,
+    calendarDay,
     day: date.day,
     isOutside,
     isOffday: isWeekend(date.weekday) || holidayKeys.has(date.key),

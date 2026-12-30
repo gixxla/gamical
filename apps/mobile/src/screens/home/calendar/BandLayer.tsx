@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getBandFrame, mergeBandStates, type BandSegment } from './bandSegments';
@@ -32,7 +33,7 @@ interface Props {
   cellWidth: number;
 }
 
-export function BandLayer({ week, cellWidth }: Props) {
+export const BandLayer = memo(function BandLayer({ week, cellWidth }: Props) {
   return week[0].lanes.map(({ color }, laneIndex) => (
     <View key={color} style={styles.lane}>
       {mergeBandStates(week.map((day) => day.lanes[laneIndex].bandState)).map((segment) => (
@@ -40,7 +41,7 @@ export function BandLayer({ week, cellWidth }: Props) {
       ))}
     </View>
   ));
-}
+});
 
 const styles = StyleSheet.create({
   lane: { height: LANE_HEIGHT, justifyContent: 'flex-end' },

@@ -15,7 +15,14 @@ afterEach(() => jest.restoreAllMocks());
 
 describe('일정 데이터 받기(api-spec.md GET /data/manifest.json 응답)', () => {
   const games = [{ id: 'sample', resetTime: '05:00' }];
-  const bundle = { gameId: 'sample', scheduleTypes: [], pickupTargetTypes: [], pickupTargets: [], schedules: [] };
+  const bundle = {
+    gameId: 'sample',
+    scheduleTypes: [],
+    pickupTargetTypes: [],
+    attributes: [],
+    pickupTargets: [],
+    schedules: [],
+  };
   const holidays = [{ date: '2027-01-01' }];
   const manifest = { games: { sample: 'sample.a1.json' }, holiday: 'holiday.b2.json' };
 
