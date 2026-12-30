@@ -10,10 +10,10 @@ import { CountdownText } from './CountdownText';
 import type { GameCard } from './gameCards';
 import type { PillPosition } from './GameNamePill';
 import {
+  SUBTITLE_FONT_WEIGHT,
   SWITCHER_COUNTDOWN_FONT_SIZE,
   SWITCHER_GAP,
   SWITCHER_NICKNAME_FONT_SIZE,
-  SWITCHER_NICKNAME_FONT_WEIGHT,
   SWITCHER_PADDING,
   SWITCHER_RADIUS,
   SWITCHER_ROW_GAP,
@@ -22,10 +22,10 @@ import {
   SWITCHER_ROW_RADIUS,
   SWITCHER_SHADOW,
   SWITCHER_SUMMARY_FONT_SIZE,
-  SWITCHER_SUMMARY_FONT_WEIGHT,
   SWITCHER_SWATCH_HEIGHT,
   SWITCHER_SWATCH_WIDTH,
   SWITCHER_WIDTH,
+  TITLE_FONT_WEIGHT,
 } from './stationCardMetrics';
 import { formatGroupSummary } from './stationCardText';
 
@@ -117,14 +117,14 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
     fontFamily: FONTS.wantedSans,
     fontSize: SWITCHER_NICKNAME_FONT_SIZE,
-    fontWeight: SWITCHER_NICKNAME_FONT_WEIGHT,
+    fontWeight: TITLE_FONT_WEIGHT,
     color: COLORS.black,
   },
   summary: {
     includeFontPadding: false,
     fontFamily: FONTS.wantedSans,
     fontSize: SWITCHER_SUMMARY_FONT_SIZE,
-    fontWeight: SWITCHER_SUMMARY_FONT_WEIGHT,
+    fontWeight: SUBTITLE_FONT_WEIGHT,
     color: COLORS.gray2,
   },
 });

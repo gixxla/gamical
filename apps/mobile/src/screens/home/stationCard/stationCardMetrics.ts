@@ -22,19 +22,19 @@ export const CAPSULE_CONTENT_GAP = 6; // 게임 이름, 제목, 카운트다운 
 export const PILL_PADDING = 8; // 게임 이름과 알약 양 끝 사이. 알약 너비는 별명 길이에 따라 달라짐
 export const PILL_HEIGHT = 19;
 export const PILL_FONT_SIZE = 10;
-export const PILL_FONT_WEIGHT = '600';
+export const PILL_FONT_WEIGHT = '700';
 export const PILL_CARET_GAP = 5; // 게임 이름과 아래 삼각형 사이
 export const PILL_CARET_WIDTH = 8;
 export const PILL_CARET_HEIGHT = 6;
 
-// 제목, 부제, 카운트다운
+// 제목, 부제, 카운트다운. 굵기는 게임 전환 팝업의 별명, 일정 요약, 카운트다운에도 사용
 export const TITLE_FONT_SIZE = 12;
-export const TITLE_FONT_WEIGHT = '600';
+export const TITLE_FONT_WEIGHT = '700';
 export const SUBTITLE_FONT_SIZE = 10;
-export const SUBTITLE_FONT_WEIGHT = '400';
+export const SUBTITLE_FONT_WEIGHT = '600';
 export const TITLE_SUBTITLE_GAP = 2;
 export const COUNTDOWN_FONT_SIZE = 12;
-export const COUNTDOWN_FONT_WEIGHT = '500'; // 팝업의 카운트다운도 같은 굵기
+export const COUNTDOWN_FONT_WEIGHT = '500';
 
 // page-indicator
 export const DOT_SIZE = 4;
@@ -55,7 +55,5 @@ export const SWITCHER_ROW_GAP = 8; // 띠 색 견본, 별명, 카운트다운 �
 export const SWITCHER_SWATCH_WIDTH = 16;
 export const SWITCHER_SWATCH_HEIGHT = 6;
 export const SWITCHER_NICKNAME_FONT_SIZE = 10;
-export const SWITCHER_NICKNAME_FONT_WEIGHT = '600';
 export const SWITCHER_SUMMARY_FONT_SIZE = 8;
-export const SWITCHER_SUMMARY_FONT_WEIGHT = '400';
 export const SWITCHER_COUNTDOWN_FONT_SIZE = 10;
