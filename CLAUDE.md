@@ -129,10 +129,11 @@ type: 제목
 
 - 코드 스타일은 [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) 기준. 검사할 수 있는 규칙은 `eslint.config.js`에 두고 `npm run lint`로 확인
   - 예외: 파일 이름은 camelCase, 컴포넌트 파일은 PascalCase, 테스트는 대상 파일 이름에 `-test`
+  - 함수 이름은 동사로 시작(예: `getStartDay`, `createBands`). 참·거짓은 `is`·`has`·`needs`, 변환은 `aToB`(예: `dateToCalendarDay`), 훅은 `use`. 컴포넌트는 제외
   - 파일 안 순서: import, 타입, 상수, 함수. 컴포넌트의 Props는 컴포넌트 바로 위, `styles`는 맨 아래
 - 주석은 한국어
 - 변경 내용을 설명하는 주석 금지. 무엇을 왜 바꿨는지는 커밋 메시지에 작성
-- 주석은 지금 코드만 봐서는 알 수 없는 이유가 있을 때만 작성, 근거 문서 위치 함께 기록(예: 종료 시각에서 1분을 빼는 이유 → design-rules.md 게임일)
+- 주석은 지금 코드만 봐서는 알 수 없는 이유가 있을 때만 작성, 근거 문서 위치 함께 기록(예: 종료 시각에서 1분을 빼는 이유 → design-rules.md 달력 칸)
 - 테스트 설명 문자열에 지키려는 명세 위치 기록
 - 패키지 매니저는 모든 저장소에서 npm 사용(tech-decisions.md ADR-021)
 - 명령(저장소 루트에서 실행): `npm run lint` 린트·코드 모양 검사, `npm run format` 코드 모양 자동 정리, `npm run typecheck` 타입 검사, `npm test` 테스트, `npm run mobile` 앱 개발 서버

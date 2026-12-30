@@ -1,5 +1,5 @@
 import { createBands, type Band } from './bands';
-import type { GameDay } from './gameDay';
+import type { CalendarDay } from './calendarDay';
 import { createPeriods, type Period } from './periods';
 import type { Game, GameBundle, ScheduleKind } from './scheduleData';
 
@@ -24,7 +24,7 @@ function isTimelineItem(period: Period): period is TimelineItem {
   return period.kind !== 'version';
 }
 
-export function createGameTimeline(game: Game, bundle: GameBundle, today: GameDay): GameTimeline {
+export function createGameTimeline(game: Game, bundle: GameBundle, today: CalendarDay): GameTimeline {
   const periods = createPeriods(bundle, game.resetTime);
   return {
     gameId: game.id,

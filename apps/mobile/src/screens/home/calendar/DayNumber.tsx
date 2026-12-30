@@ -7,7 +7,7 @@ import type { DayCell } from './calendarTypes';
 
 const TEXT_COLOR = { weekday: COLORS.black, offday: COLORS.gray2, outside: COLORS.gray4 };
 
-function textColor(day: DayCell) {
+function getTextColor(day: DayCell) {
   if (day.isOutside) return TEXT_COLOR.outside;
   return day.isOffday ? TEXT_COLOR.offday : TEXT_COLOR.weekday;
 }
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function DayNumber({ day }: Props) {
-  return <Text style={[styles.number, { color: textColor(day) }, day.isToday && styles.today]}>{day.day}</Text>;
+  return <Text style={[styles.number, { color: getTextColor(day) }, day.isToday && styles.today]}>{day.day}</Text>;
 }
 
 const styles = StyleSheet.create({

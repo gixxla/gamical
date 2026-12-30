@@ -1,4 +1,4 @@
-import { gameDayOfEnd, gameDayOfStart, type GameDay } from './gameDay';
+import { getEndDay, getStartDay, type CalendarDay } from './calendarDay';
 import type { GameBundle, Schedule, ScheduleKind } from './scheduleData';
 
 // 일정 하나에 달력 계산 결과를 붙인 것. 실제 종료 시각은 endTimestamp, 달력에서 끝을 표시할 칸은 endDay
@@ -9,8 +9,8 @@ export interface Period {
   startTimestamp: number;
   // null이면 종료일도 다음 버전도 공지되지 않음
   endTimestamp: number | null;
-  startDay: GameDay;
-  endDay: GameDay | null;
+  startDay: CalendarDay;
+  endDay: CalendarDay | null;
 }
 
 function findVersionStarts({ scheduleTypes, schedules }: GameBundle) {
@@ -54,8 +54,8 @@ export function createPeriods(bundle: GameBundle, resetTime: string): Period[] {
         isBand: type.isBand,
         startTimestamp,
         endTimestamp,
-        startDay: gameDayOfStart(startTimestamp, resetTime),
-        endDay: endTimestamp === null ? null : gameDayOfEnd(endTimestamp, resetTime),
+        startDay: getStartDay(startTimestamp, resetTime),
+        endDay: endTimestamp === null ? null : getEndDay(endTimestamp, resetTime),
       },
     ];
   });

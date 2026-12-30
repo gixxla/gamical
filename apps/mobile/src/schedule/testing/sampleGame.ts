@@ -1,4 +1,4 @@
-import { calendarDateOf, gameDayOfDate, type GameDay } from '../gameDay';
+import { calendarDayToDate, dateToCalendarDay, type CalendarDay } from '../calendarDay';
 import { createGameTimeline } from '../gameTimeline';
 import type { Schedule, ScheduleType } from '../scheduleData';
 
@@ -20,45 +20,45 @@ const SCHEDULE_TYPES: ScheduleType[] = [
 ];
 
 // 시각은 KST '2026-11-05 13:00' 형식
-function toIso(kst: string) {
+function kstToIso(kst: string) {
   return `${kst.replace(' ', 'T')}+09:00`;
 }
 
-export function timestampOf(kst: string) {
-  return Date.parse(toIso(kst));
+export function kstToTimestamp(kst: string) {
+  return Date.parse(kstToIso(kst));
 }
 
-export function dayOf(date: string): GameDay {
+export function parseDay(date: string): CalendarDay {
   const [year, month, day] = date.split('-').map(Number);
-  return gameDayOfDate(year, month, day);
+  return dateToCalendarDay(year, month, day);
 }
 
-export function dateOf(day: GameDay | null) {
-  return day === null ? null : calendarDateOf(day).key;
+export function formatDay(day: CalendarDay | null) {
+  return day === null ? null : calendarDayToDate(day).key;
 }
 
-export function schedule(type: SampleType, start: string, end: string | null, name: string = type): Schedule {
+export function createSchedule(type: SampleType, start: string, end: string | null, name: string = type): Schedule {
   return {
     id: `${type}.${start}.${name}`,
     scheduleTypeId: type,
     name,
-    startAt: toIso(start),
-    endAt: end === null ? null : toIso(end),
+    startAt: kstToIso(start),
+    endAt: end === null ? null : kstToIso(end),
     isEstimated: false,
   };
 }
 
-export function estimated(item: Schedule): Schedule {
+export function markEstimated(item: Schedule): Schedule {
   return { ...item, isEstimated: true };
 }
 
-export function timelineOf(
+export function createTimeline(
   schedules: Schedule[],
   { today = '2026-11-15', resetTime = '05:00', gameId = 'sample' }: TimelineOptions = {},
 ) {
   return createGameTimeline(
     { id: gameId, resetTime },
     { gameId, scheduleTypes: SCHEDULE_TYPES, schedules },
-    dayOf(today),
+    parseDay(today),
   );
 }

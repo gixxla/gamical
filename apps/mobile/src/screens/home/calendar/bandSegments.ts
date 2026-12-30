@@ -9,11 +9,11 @@ export interface BandSegment {
   isFade: boolean;
 }
 
-function opensBand(state: BandState) {
+function isBandStart(state: BandState) {
   return state === 'start' || state === 'single' || state === 'fade-end';
 }
 
-function closesBand(state: BandState) {
+function isBandEnd(state: BandState) {
   return state === 'end' || state === 'single' || state === 'fade-end';
 }
 
@@ -28,7 +28,7 @@ export function mergeBandStates(states: BandState[]): BandSegment[] {
       return;
     }
 
-    if (current === null || opensBand(state)) {
+    if (current === null || isBandStart(state)) {
       current = {
         firstColumn: column,
         columnCount: 0,
@@ -41,7 +41,7 @@ export function mergeBandStates(states: BandState[]): BandSegment[] {
 
     current.columnCount += 1;
 
-    if (closesBand(state)) {
+    if (isBandEnd(state)) {
       current.hasRoundEnd = state !== 'fade-end';
       current = null;
     }
@@ -50,7 +50,7 @@ export function mergeBandStates(states: BandState[]): BandSegment[] {
   return segments;
 }
 
-export function bandFrame(segment: BandSegment, cellWidth: number) {
+export function getBandFrame(segment: BandSegment, cellWidth: number) {
   const startInset = segment.hasRoundStart ? BAND_END_INSET : 0;
   const endInset = segment.hasRoundEnd ? BAND_END_INSET : 0;
   return {

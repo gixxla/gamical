@@ -1,6 +1,6 @@
 import type { GameColor } from '@gamical/shared';
 
-import type { GameDay } from '../../../schedule/gameDay';
+import type { CalendarDay } from '../../../schedule/calendarDay';
 import { createGameTimeline, type GameTimeline } from '../../../schedule/gameTimeline';
 import type { ScheduleData } from '../../../schedule/scheduleData';
 
@@ -15,7 +15,7 @@ export interface GameSetting {
 }
 
 // 지원 목록에서 빠진 게임은 레인을 만들지 않음(design-rules.md 빈 화면)
-export function createLanes({ games, bundles }: ScheduleData, settings: GameSetting[], today: GameDay): Lane[] {
+export function createLanes({ games, bundles }: ScheduleData, settings: GameSetting[], today: CalendarDay): Lane[] {
   return settings.flatMap(({ gameId, color }) => {
     const game = games.find(({ id }) => id === gameId);
     const bundle = bundles.find((candidate) => candidate.gameId === gameId);

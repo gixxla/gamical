@@ -1,59 +1,57 @@
 import { findDeadline, sortByDeadline } from '../deadlines';
 import type { Schedule } from '../scheduleData';
-import { dateOf, schedule, timelineOf, timestampOf } from '../testing/sampleGame';
+import { createSchedule, createTimeline, formatDay, kstToTimestamp } from '../testing/sampleGame';
 
-const NOW = timestampOf('2026-11-05 12:00');
+const NOW = kstToTimestamp('2026-11-05 12:00');
 
-function namesOf(schedules: Schedule[], now = NOW) {
-  return findDeadline(timelineOf(schedules), now).items.map((item) => item.schedule.name);
+function findDeadlineNames(schedules: Schedule[], now = NOW) {
+  return findDeadline(createTimeline(schedules), now).items.map((item) => item.schedule.name);
 }
 
 describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => {
-  const early = schedule('event', '2026-11-01 12:00', '2026-11-08 13:00', '낮 종료');
-  const dawn = schedule('pickup', '2026-11-01 12:00', '2026-11-09 03:00', '새벽 종료');
-  const later = schedule('cycle', '2026-11-01 12:00', '2026-11-09 13:00', '다음 날 종료');
+  const early = createSchedule('event', '2026-11-01 12:00', '2026-11-08 13:00', '낮 종료');
+  const dawn = createSchedule('pickup', '2026-11-01 12:00', '2026-11-09 03:00', '새벽 종료');
+  const later = createSchedule('cycle', '2026-11-01 12:00', '2026-11-09 13:00', '다음 날 종료');
 
   it('끝 칸이 가장 빠른 일정을 모두, 끝나는 순서로', () => {
-    expect(namesOf([later, dawn, early])).toEqual(['낮 종료', '새벽 종료']);
+    expect(findDeadlineNames([later, dawn, early])).toEqual(['낮 종료', '새벽 종료']);
   });
 
   it('같은 시각에 끝나면 픽업 → 이벤트 → 주기 콘텐츠', () => {
     const kinds = ['cycle', 'event', 'pickup'] as const;
-    expect(namesOf(kinds.map((kind) => schedule(kind, '2026-11-01 12:00', '2026-11-08 13:00')))).toEqual([
-      'pickup',
-      'event',
-      'cycle',
-    ]);
+    expect(
+      findDeadlineNames(kinds.map((kind) => createSchedule(kind, '2026-11-01 12:00', '2026-11-08 13:00'))),
+    ).toEqual(['pickup', 'event', 'cycle']);
   });
 
   it('이미 끝난 일정은 제외', () => {
-    expect(namesOf([later, dawn, early], timestampOf('2026-11-08 13:00'))).toEqual(['새벽 종료']);
+    expect(findDeadlineNames([later, dawn, early], kstToTimestamp('2026-11-08 13:00'))).toEqual(['새벽 종료']);
   });
 
   it('아직 시작하지 않은 일정은 제외', () => {
-    const upcoming = schedule('event', '2026-11-06 12:00', '2026-11-07 12:00', '시작 전');
-    expect(namesOf([upcoming, later])).toEqual(['다음 날 종료']);
+    const upcoming = createSchedule('event', '2026-11-06 12:00', '2026-11-07 12:00', '시작 전');
+    expect(findDeadlineNames([upcoming, later])).toEqual(['다음 날 종료']);
   });
 
   it('종료일 없는 일정은 종료일이 있는 일정이 없을 때만', () => {
-    const open = schedule('cycle', '2026-11-01 12:00', null, '종료일 없음');
-    expect(namesOf([open, later])).toEqual(['다음 날 종료']);
-    expect(namesOf([open])).toEqual(['종료일 없음']);
+    const open = createSchedule('cycle', '2026-11-01 12:00', null, '종료일 없음');
+    expect(findDeadlineNames([open, later])).toEqual(['다음 날 종료']);
+    expect(findDeadlineNames([open])).toEqual(['종료일 없음']);
   });
 
   it('종료일 없는 일정은 다음 버전이 시작되면 제외', () => {
-    const open = schedule('cycle', '2026-11-01 12:00', null);
-    expect(namesOf([open, schedule('version', '2026-11-04 12:00', null)])).toEqual([]);
+    const open = createSchedule('cycle', '2026-11-01 12:00', null);
+    expect(findDeadlineNames([open, createSchedule('version', '2026-11-04 12:00', null)])).toEqual([]);
   });
 
   describe('새 버전이 11/18 12:00에 시작하고 11/18 07:00에 끝나는 이벤트가 있을 때', () => {
-    const timeline = timelineOf([
-      schedule('version', '2026-10-07 12:00', '2026-11-18 07:00'),
-      schedule('version', '2026-11-18 12:00', null),
-      schedule('pickup', '2026-11-01 12:00', '2026-11-17 16:00', '16시 종료'),
-      schedule('cycle', '2026-11-01 12:00', '2026-11-18 04:00', '04시 종료'),
-      schedule('event', '2026-11-01 12:00', '2026-11-18 07:00', '07시 종료'),
-      schedule('pickup', '2026-11-01 12:00', '2026-11-18 22:00', '22시 종료'),
+    const timeline = createTimeline([
+      createSchedule('version', '2026-10-07 12:00', '2026-11-18 07:00'),
+      createSchedule('version', '2026-11-18 12:00', null),
+      createSchedule('pickup', '2026-11-01 12:00', '2026-11-17 16:00', '16시 종료'),
+      createSchedule('cycle', '2026-11-01 12:00', '2026-11-18 04:00', '04시 종료'),
+      createSchedule('event', '2026-11-01 12:00', '2026-11-18 07:00', '07시 종료'),
+      createSchedule('pickup', '2026-11-01 12:00', '2026-11-18 22:00', '22시 종료'),
     ]);
 
     it.each([
@@ -62,31 +60,39 @@ describe('카드에 보여줄 일정(design-rules.md 역 표지 카드)', () => 
       ['2026-11-18 06:00', '2026-11-17', ['07시 종료']],
       ['2026-11-18 07:00', '2026-11-18', ['22시 종료']],
     ])('%s에는 %s 묶음의 남은 일정', (now, endDay, names) => {
-      const deadline = findDeadline(timeline, timestampOf(now));
-      expect(dateOf(deadline.endDay)).toBe(endDay);
+      const deadline = findDeadline(timeline, kstToTimestamp(now));
+      expect(formatDay(deadline.endDay)).toBe(endDay);
       expect(deadline.items.map((item) => item.schedule.name)).toEqual(names);
     });
 
     it('카운트다운의 기준은 당긴 날짜가 아니라 실제 종료 시각', () => {
-      const { endTimestamp, items } = findDeadline(timeline, timestampOf('2026-11-18 06:00'));
-      expect(endTimestamp).toBe(timestampOf('2026-11-18 07:00'));
-      expect(items[0].endTimestamp).toBe(timestampOf('2026-11-18 07:00'));
+      const { endTimestamp, items } = findDeadline(timeline, kstToTimestamp('2026-11-18 06:00'));
+      expect(endTimestamp).toBe(kstToTimestamp('2026-11-18 07:00'));
+      expect(items[0].endTimestamp).toBe(kstToTimestamp('2026-11-18 07:00'));
     });
   });
 });
 
 describe('마감 순 정렬(design-rules.md 게임 전환)', () => {
-  function game(gameId: string, end: string | null) {
-    return timelineOf([schedule('pickup', '2026-11-01 12:00', end)], { gameId });
+  function createPickupTimeline(gameId: string, end: string | null) {
+    return createTimeline([createSchedule('pickup', '2026-11-01 12:00', end)], { gameId });
   }
 
   it('빨리 끝나는 게임부터, 마감이 같으면 우선순위 순', () => {
-    const games = [game('a', '2026-11-20 13:00'), game('b', '2026-11-07 13:00'), game('c', '2026-11-07 13:00')];
+    const games = [
+      createPickupTimeline('a', '2026-11-20 13:00'),
+      createPickupTimeline('b', '2026-11-07 13:00'),
+      createPickupTimeline('c', '2026-11-07 13:00'),
+    ];
     expect(sortByDeadline(games, NOW).map(({ gameId }) => gameId)).toEqual(['b', 'c', 'a']);
   });
 
   it('종료일이 없는 게임은 뒤, 진행 중인 일정이 없는 게임은 맨 뒤', () => {
-    const games = [timelineOf([], { gameId: 'none' }), game('open', null), game('dated', '2026-11-20 13:00')];
+    const games = [
+      createTimeline([], { gameId: 'none' }),
+      createPickupTimeline('open', null),
+      createPickupTimeline('dated', '2026-11-20 13:00'),
+    ];
     expect(sortByDeadline(games, NOW).map(({ gameId }) => gameId)).toEqual(['dated', 'open', 'none']);
   });
 });

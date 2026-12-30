@@ -1,4 +1,4 @@
-import { calendarDateOf, gameDayOfDate, type GameDay } from '../../../schedule/gameDay';
+import { calendarDayToDate, dateToCalendarDay, type CalendarDay } from '../../../schedule/calendarDay';
 import type { Holiday } from '../../../schedule/scheduleData';
 
 import type { DayCell } from './calendarTypes';
@@ -10,7 +10,7 @@ import { isWeekend } from './weekdays';
 export interface CalendarData {
   lanes: Lane[];
   holidays: Holiday[];
-  today: GameDay;
+  today: CalendarDay;
 }
 
 interface MonthInput extends CalendarData, Month {}
@@ -18,26 +18,30 @@ interface MonthInput extends CalendarData, Month {}
 const DAYS_PER_WEEK = 7;
 
 // 그 달의 날짜가 있는 주의 일요일들(design-rules.md 달력: 달마다 4~6주)
-function findWeekStarts(year: number, month: number): GameDay[] {
-  const firstDay = gameDayOfDate(year, month, 1);
-  const nextMonthDay = gameDayOfDate(year, month + 1, 1);
-  const weekStarts: GameDay[] = [];
-  for (let day = firstDay - calendarDateOf(firstDay).weekday; day < nextMonthDay; day += DAYS_PER_WEEK) {
+function findWeekStarts(year: number, month: number): CalendarDay[] {
+  const firstDay = dateToCalendarDay(year, month, 1);
+  const nextMonthDay = dateToCalendarDay(year, month + 1, 1);
+  const weekStarts: CalendarDay[] = [];
+  for (let day = firstDay - calendarDayToDate(firstDay).weekday; day < nextMonthDay; day += DAYS_PER_WEEK) {
     weekStarts.push(day);
   }
   return weekStarts;
 }
 
-function createDayCell(gameDay: GameDay, { month, lanes, today }: MonthInput, holidayKeys: Set<string>): DayCell {
-  const date = calendarDateOf(gameDay);
+function createDayCell(
+  calendarDay: CalendarDay,
+  { month, lanes, today }: MonthInput,
+  holidayKeys: Set<string>,
+): DayCell {
+  const date = calendarDayToDate(calendarDay);
   const isOutside = date.month !== month;
   return {
     key: date.key,
     day: date.day,
     isOutside,
     isOffday: isWeekend(date.weekday) || holidayKeys.has(date.key),
-    isToday: gameDay === today && !isOutside,
-    lanes: lanes.map(({ timeline, color }) => createLaneCell(timeline, color, gameDay)),
+    isToday: calendarDay === today && !isOutside,
+    lanes: lanes.map(({ timeline, color }) => createLaneCell(timeline, color, calendarDay)),
   };
 }
 

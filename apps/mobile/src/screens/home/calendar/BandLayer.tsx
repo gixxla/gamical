@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { bandFrame, mergeBandStates, type BandSegment } from './bandSegments';
+import { getBandFrame, mergeBandStates, type BandSegment } from './bandSegments';
 import { BAND_HEIGHT, LANE_HEIGHT } from './calendarMetrics';
 import type { DayCell } from './calendarTypes';
 
@@ -18,7 +18,7 @@ function Band({ segment, color, cellWidth }: BandProps) {
     <View
       style={[
         styles.band,
-        bandFrame(segment, cellWidth),
+        getBandFrame(segment, cellWidth),
         fill,
         segment.hasRoundStart && styles.roundStart,
         segment.hasRoundEnd && styles.roundEnd,
